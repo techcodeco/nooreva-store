@@ -197,6 +197,12 @@ export class GlassesScene {
     this.render();
   }
 
+  /**
+   * Update the virtual frame using the latest face landmarks.
+   * @param {Float32Array | null} landmarks
+   * @param {number | null} [yawDegrees]
+   * @returns {void}
+   */
   update(landmarks, yawDegrees = null) {
     this.lastLandmarks = landmarks ? new Float32Array(landmarks) : null;
     this.lastYawDegrees = Number.isFinite(yawDegrees) ? yawDegrees : null;

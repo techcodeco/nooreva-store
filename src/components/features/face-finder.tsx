@@ -41,18 +41,83 @@ type FinderStatus = 'idle' | 'starting' | 'loading' | 'scanning' | 'complete' | 
 type FaceWorker = Worker;
 type FaceBounds = { x: number; y: number; width: number; height: number };
 
-function buildDirectionArrowPath(step: FaceScanStep, bounds: FaceBounds | null, width: number, height: number) {
-  if (!bounds || step === 'front' || step === 'recenter') return '';
+type DirectionArrowParts = { shaft: string; head: string };
+
+type ArrowPoint = { x: number; y: number };
+
+function createDirectionArrowParts(start: ArrowPoint, control1: ArrowPoint, control2: ArrowPoint, tip: ArrowPoint, width: number, height: number): DirectionArrowParts {
+  const tangentX = tip.x - control2.x;
+  const tangentY = tip.y - control2.y;
+  const tangentLength = Math.hypot(tangentX, tangentY) || 1;
+  const ux = tangentX / tangentLength;
+  const uy = tangentY / tangentLength;
+  const minDimension = Math.min(width, height);
+  // The head is deliberately larger than the shaft and sits a little ahead of it.
+  // A separate path leaves a clear optical gap, so the stem never runs through the chevron.
+  const headLength = Math.min(42, Math.max(30, minDimension * 0.085));
+  const headHalfWidth = Math.min(29, Math.max(21, minDimension * 0.058));
+  const gap = Math.min(10, Math.max(7, minDimension * 0.018));
+  const shaftRetreat = headLength + gap;
+  const shaftEnd = { x: tip.x - ux * shaftRetreat, y: tip.y - uy * shaftRetreat };
+  const shaftControl2 = { x: control2.x - ux * shaftRetreat, y: control2.y - uy * shaftRetreat };
+  const base = { x: tip.x - ux * headLength, y: tip.y - uy * headLength };
+  const nx = -uy;
+  const ny = ux;
+  const wingA = { x: base.x + nx * headHalfWidth, y: base.y + ny * headHalfWidth };
+  const wingB = { x: base.x - nx * headHalfWidth, y: base.y - ny * headHalfWidth };
+  const controlA = { x: tip.x - ux * headLength * 0.40 + nx * headHalfWidth * 0.28, y: tip.y - uy * headLength * 0.40 + ny * headHalfWidth * 0.28 };
+  const controlB = { x: tip.x - ux * headLength * 0.40 - nx * headHalfWidth * 0.28, y: tip.y - uy * headLength * 0.40 - ny * headHalfWidth * 0.28 };
+  const n = (point: ArrowPoint) => `${point.x.toFixed(2)} ${point.y.toFixed(2)}`;
+  return {
+    shaft: `M ${n(start)} C ${n(control1)}, ${n(shaftControl2)}, ${n(shaftEnd)}`,
+    head: `M ${n(wingA)} Q ${n(controlA)} ${n(tip)} Q ${n(controlB)} ${n(wingB)}`
+  };
+}
+
+function buildDirectionArrow(step: FaceScanStep, bounds: FaceBounds | null, width: number, height: number): DirectionArrowParts | null {
+  if (!bounds || step === 'front' || step === 'recenter') return null;
   const cx = (bounds.x + bounds.width / 2) * width;
   const cy = (bounds.y + bounds.height / 2) * height;
   const rx = Math.max(54, bounds.width * width * 0.66);
   const ry = Math.max(62, bounds.height * height * 0.68);
-  // The camera preview is mirrored with scaleX(-1): raw-left is the user's
-  // visible right, so the arrow stays aligned with the user's physical direction.
-  if (step === 'turn-left') return `M ${cx - rx * 0.82} ${cy + ry * 0.08} C ${cx - rx * 1.06} ${cy + ry * 0.20}, ${cx - rx * 1.24} ${cy + ry * 0.12}, ${cx - rx * 1.55} ${cy + ry * 0.02}`;
-  if (step === 'turn-right') return `M ${cx + rx * 0.82} ${cy + ry * 0.08} C ${cx + rx * 1.06} ${cy + ry * 0.20}, ${cx + rx * 1.24} ${cy + ry * 0.12}, ${cx + rx * 1.55} ${cy + ry * 0.02}`;
-  if (step === 'look-up') return `M ${cx - rx * 0.92} ${cy + ry * 0.58} C ${cx - rx * 1.26} ${cy + ry * 0.14}, ${cx - rx * 1.26} ${cy - ry * 0.22}, ${cx - rx * 0.92} ${cy - ry * 0.64}`;
-  return `M ${cx + rx * 0.92} ${cy - ry * 0.64} C ${cx + rx * 1.26} ${cy - ry * 0.22}, ${cx + rx * 1.26} ${cy + ry * 0.14}, ${cx + rx * 0.92} ${cy + ry * 0.58}`;
+  // Keep the stem compact beside the face. The arrowhead is drawn separately,
+  // larger and slightly forward, instead of being attached over the stem endpoint.
+  if (step === 'turn-left' || step === 'turn-right') {
+    const sign = step === 'turn-left' ? -1 : 1;
+    const startOffset = rx * 0.86;
+    const available = Math.max(0, (sign < 0 ? cx - startOffset : width - cx - startOffset) - 12);
+    const tailLength = Math.min(width * 0.16, 84, available);
+    if (tailLength < 46) return null;
+    const start = { x: cx + sign * startOffset, y: cy + ry * 0.06 };
+    const control1 = { x: cx + sign * (startOffset + tailLength * 0.28), y: cy + ry * 0.18 };
+    const control2 = { x: cx + sign * (startOffset + tailLength * 0.70), y: cy + ry * 0.09 };
+    const tip = { x: cx + sign * (startOffset + tailLength), y: cy - ry * 0.01 };
+    return createDirectionArrowParts(start, control1, control2, tip, width, height);
+  }
+  if (step === 'look-up') {
+    return createDirectionArrowParts(
+      { x: cx - rx * 0.82, y: cy + ry * 0.48 },
+      { x: cx - rx * 1.08, y: cy + ry * 0.12 },
+      { x: cx - rx * 1.08, y: cy - ry * 0.18 },
+      { x: cx - rx * 0.82, y: cy - ry * 0.52 },
+      width,
+      height
+    );
+  }
+  return createDirectionArrowParts(
+    { x: cx + rx * 0.82, y: cy - ry * 0.52 },
+    { x: cx + rx * 1.08, y: cy - ry * 0.18 },
+    { x: cx + rx * 1.08, y: cy + ry * 0.12 },
+    { x: cx + rx * 0.82, y: cy + ry * 0.48 },
+    width,
+    height
+  );
+}
+
+function scrollToMobileElement(element: HTMLElement | null, block: ScrollLogicalPosition = 'center') {
+  if (!element || typeof window === 'undefined' || !window.matchMedia('(max-width: 800px)').matches) return;
+  const behavior: ScrollBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  window.requestAnimationFrame(() => element.scrollIntoView({ behavior, block, inline: 'nearest' }));
 }
 
 const scanCopy: Record<FaceScanStep, { fa: string; en: string; instructionFa: string; instructionEn: string }> = {
@@ -103,6 +168,9 @@ const FRAME_STYLE_ORDER = Object.keys(FRAME_STYLE_COMPATIBILITY) as (keyof typeo
 export function FaceFinder({ locale }: { locale: 'fa' | 'en' }) {
   const fa = locale === 'fa';
   const videoRef = useRef<HTMLVideoElement>(null);
+  const cameraVisualRef = useRef<HTMLDivElement>(null);
+  const resultSummaryRef = useRef<HTMLDivElement>(null);
+  const matrixScrollRef = useRef<HTMLDivElement>(null);
   const workerRef = useRef<FaceWorker | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const rafRef = useRef<number | null>(null);
@@ -153,7 +221,7 @@ export function FaceFinder({ locale }: { locale: 'fa' | 'en' }) {
   const isActive = ACTIVE_STATUSES.includes(status);
   const currentStep = FACE_SCAN_STEPS[Math.min(stepIndex, FACE_SCAN_STEPS.length - 1)];
   const currentStepCopy = scanCopy[currentStep];
-  const directionArrowPath = buildDirectionArrowPath(currentStep, guideBounds, cameraSize.width, cameraSize.height);
+  const directionArrow = buildDirectionArrow(currentStep, guideBounds, cameraSize.width, cameraSize.height);
 
   const speakInstruction = useCallback((text: string, force = false) => {
     if ((!voiceGuidanceRef.current && !force) || typeof window === 'undefined' || !('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) return;
@@ -327,6 +395,30 @@ export function FaceFinder({ locale }: { locale: 'fa' | 'en' }) {
     releaseResources();
   }, [releaseResources]);
 
+  useEffect(() => {
+    if (status !== 'complete' || !shape || typeof window === 'undefined') return;
+    if (!window.matchMedia('(max-width: 800px)').matches) return;
+
+    const timer = window.setTimeout(() => {
+      scrollToMobileElement(resultSummaryRef.current, 'start');
+
+      // Keep the table's language direction while making the scroll viewport
+      // itself LTR, so the selected face-shape column can be centered reliably
+      // across browsers with different RTL scrollLeft implementations.
+      const viewport = matrixScrollRef.current;
+      const selectedColumn = viewport?.querySelector<HTMLElement>(`[data-face-shape="${shape}"]`);
+      if (viewport && selectedColumn) {
+        const viewportRect = viewport.getBoundingClientRect();
+        const columnRect = selectedColumn.getBoundingClientRect();
+        const delta = (columnRect.left + columnRect.width / 2) - (viewportRect.left + viewportRect.width / 2);
+        const behavior: ScrollBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        viewport.scrollBy({ left: delta, behavior });
+      }
+    }, 220);
+
+    return () => window.clearTimeout(timer);
+  }, [shape, status]);
+
   const resetScanProgress = () => {
     stepStartedAtRef.current = null;
     stepFrameCountRef.current = 0;
@@ -386,6 +478,7 @@ export function FaceFinder({ locale }: { locale: 'fa' | 'en' }) {
   const startAnalysis = async () => {
     if (!gender) { setMessage(fa ? 'ابتدا جنسیت موردنظر را انتخاب کن.' : 'Choose a shopping preference first.'); return; }
     if (statusRef.current === 'starting' || statusRef.current === 'loading' || statusRef.current === 'scanning') return;
+    scrollToMobileElement(cameraVisualRef.current, 'center');
     releaseResources();
     setAudioPlaybackError(false);
     announceStep('front');
@@ -771,11 +864,11 @@ export function FaceFinder({ locale }: { locale: 'fa' | 'en' }) {
 
       <div className="finder-live-layout">
         <div className={`finder-camera-panel ${status === 'scanning' ? 'is-scanning' : ''}`}>
-          <div className="finder-camera-visual">
+          <div className="finder-camera-visual" ref={cameraVisualRef}>
             {snapshot ? <Image className="finder-captured-image" src={snapshot} alt={fa ? 'تصویر ثبت‌شده در دستگاه برای تحلیل فرم صورت' : 'Local preview captured for face-shape analysis'} fill unoptimized sizes="(max-width: 700px) 100vw, 45vw"/> : <video ref={videoRef} autoPlay muted playsInline/>}
             {status === 'scanning' && <div className="finder-camera-overlay">
-              <div className="finder-pose-prompt" aria-live="polite"><small>{fa ? `مرحله ${stepIndex + 1} از ${FACE_SCAN_STEPS.length}` : `STEP ${stepIndex + 1} OF ${FACE_SCAN_STEPS.length}`}</small><strong>{fa ? currentStepCopy.fa : currentStepCopy.en}</strong><span>{fa ? currentStepCopy.instructionFa : currentStepCopy.instructionEn}</span><em>{directionArrowPath ? (fa ? 'فلش متحرک جهت حرکت را نشان می‌دهد' : 'Follow the animated arrow') : (fa ? 'صورت را داخل کادر نگه دار' : 'Keep your face inside the guide')}</em></div>
-              <svg className={`finder-face-svg ${scanHint === 'ready' ? 'is-locked' : ''}`} viewBox={`0 0 ${cameraSize.width} ${cameraSize.height}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><marker id="finder-direction-arrow-head" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#e8c98d"/></marker></defs><path className="finder-face-glow" d={guidePath || fallbackGuidePath}/><path className="finder-face-outline" d={guidePath || fallbackGuidePath}/>{directionArrowPath && <path className="finder-direction-arrow" d={directionArrowPath} markerEnd="url(#finder-direction-arrow-head)"/>}</svg>
+              <div className="finder-pose-prompt" aria-live="polite"><small>{fa ? `مرحله ${stepIndex + 1} از ${FACE_SCAN_STEPS.length}` : `STEP ${stepIndex + 1} OF ${FACE_SCAN_STEPS.length}`}</small><strong>{fa ? currentStepCopy.fa : currentStepCopy.en}</strong><span>{fa ? currentStepCopy.instructionFa : currentStepCopy.instructionEn}</span><em>{directionArrow ? (fa ? 'فلش متحرک جهت حرکت را نشان می‌دهد' : 'Follow the animated arrow') : (fa ? 'صورت را داخل کادر نگه دار' : 'Keep your face inside the guide')}</em></div>
+              <svg className={`finder-face-svg ${scanHint === 'ready' ? 'is-locked' : ''}`} viewBox={`0 0 ${cameraSize.width} ${cameraSize.height}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path className="finder-face-glow" d={guidePath || fallbackGuidePath}/><path className="finder-face-outline" d={guidePath || fallbackGuidePath}/>{directionArrow && <><path className="finder-direction-arrow" d={directionArrow.shaft}/><path className="finder-direction-arrow-head" d={directionArrow.head}/></>}</svg>
               <div className="finder-scan-line"/>
               <div className="finder-scan-hud"><div className="finder-scan-progress"><i style={{ width: `${scanProgress}%` }}/></div><small>{fa ? `مرحله ${stepProgress}% · کل اسکن ${scanProgress}%` : `Step ${stepProgress}% · Total ${scanProgress}%`}</small></div>
             </div>}
@@ -808,7 +901,7 @@ export function FaceFinder({ locale }: { locale: 'fa' | 'en' }) {
           </div>
           <button type="button" className={`finder-voice-toggle ${voiceGuidance ? 'is-enabled' : ''}`} disabled={!speechSupported} aria-pressed={voiceGuidance} onClick={toggleVoiceGuidance}><span className="finder-voice-toggle-icon">{voiceGuidance ? <Volume2 size={17}/> : <VolumeX size={17}/>}</span><span><strong>{fa ? 'راهنمای صوتی' : 'Voice guidance'}</strong><small>{!speechSupported ? (fa ? 'پخش صدا در این مرورگر در دسترس نیست' : 'Speech is not supported in this browser') : voiceGuidance ? (fa ? audioPlaybackError ? 'خطا در پخش فایل صوتی؛ دوباره فعالش کن' : 'صدای فارسی همراه پروژه · بدون نیاز به صدای دستگاه' : 'On · browser voice') : (fa ? 'خاموش' : 'Off')}</small></span><i>{voiceGuidance ? (fa ? 'روشن' : 'ON') : (fa ? 'خاموش' : 'OFF')}</i></button>
           <div className="finder-model-note"><ShieldCheck size={16}/><span>{fa ? 'پردازش نقاط چهره روی دستگاه انجام می‌شود. هیچ تصویر یا ویدیویی به سرور ارسال نمی‌شود.' : 'Facial landmarks are processed on this device. No camera image or video is uploaded.'}</span></div>
-          {status === 'complete' && shape && shapeLabel ? <div className="finder-result-summary"><span>{fa ? 'نزدیک‌ترین فرم هندسی' : 'Closest geometric match'}</span><strong>{fa ? shapeLabel.fa : shapeLabel.en}</strong><p>{fa ? 'این امتیازها میزان نزدیکی اندازه‌گیری‌های چهره به الگوهای هندسی را نشان می‌دهند؛ احتمال قطعی یا دقت علمی تشخیص نیستند.' : 'These scores show geometric similarity to reference profiles; they are not calibrated probabilities or validated accuracy.'}</p>{analysisConsistency === 'borderline' ? <p className="finder-ambiguous-note">{fa ? 'اندازه‌گیری‌ها کمی اختلاف داشتند؛ نتیجه از ترکیب دو برداشت روبه‌رو محاسبه شده است.' : 'The two frontal captures differed slightly; this result is based on their combined measurements.'}</p> : null}<div className="finder-shape-match-list"><h4>{fa ? 'سه فرم نزدیک به چهره تو' : 'Your three closest face-shape matches'}</h4>{matches.map((match, index) => { const label = FACE_SHAPE_LABELS[match.shape]; return <div className={`finder-shape-match ${index === 0 ? 'is-top-match' : ''}`} key={match.shape}><div className="finder-shape-match-meta"><span>{fa ? label.fa : label.en}{index === 0 ? <b>{fa ? 'نزدیک‌ترین' : 'Closest'}</b> : null}</span><strong>{fa ? `${match.score.toLocaleString('fa-IR')}٪` : `${match.score}%`}</strong></div><div className="finder-shape-match-track"><i style={{ width: `${match.score}%` }}/></div></div>; })}</div>{matches.length > 1 && matches[0].score - matches[1].score <= 4 ? <p className="finder-ambiguous-note">{fa ? `نتیجه نزدیک به مرز دو فرم است؛ ${FACE_SHAPE_LABELS[matches[0].shape].fa} و ${FACE_SHAPE_LABELS[matches[1].shape].fa} شباهت هندسی بسیار نزدیکی دارند.` : `This result is borderline: ${FACE_SHAPE_LABELS[matches[0].shape].en} and ${FACE_SHAPE_LABELS[matches[1].shape].en} have very similar geometric scores.`}</p> : null}<button className="button button-outline full" onClick={reset}>{fa ? 'تحلیل دوباره' : 'Analyse again'}</button></div> : !isActive ? <button className="button button-dark full finder-start-button" type="button" onClick={startAnalysis} disabled={!gender}><Camera size={17}/>{fa ? status === 'error' ? 'تلاش دوباره برای اسکن' : 'فعال‌سازی دوربین و تحلیل' : status === 'error' ? 'Try face scan again' : 'Enable camera & analyse'} <ArrowLeft size={16}/></button> : <div className="finder-scan-locked-note"><LoaderCircle className="tryon-spin" size={16}/><span>{fa ? 'در زمان اسکن انتخاب جنسیت قفل است. برای تغییر، ابتدا اسکن را لغو کن.' : 'Gender selection is locked during scanning. Cancel the scan to change it.'}</span></div>}
+          {status === 'complete' && shape && shapeLabel ? <div className="finder-result-summary" ref={resultSummaryRef}><span>{fa ? 'نزدیک‌ترین فرم هندسی' : 'Closest geometric match'}</span><strong>{fa ? shapeLabel.fa : shapeLabel.en}</strong><p>{fa ? 'این امتیازها میزان نزدیکی اندازه‌گیری‌های چهره به الگوهای هندسی را نشان می‌دهند؛ احتمال قطعی یا دقت علمی تشخیص نیستند.' : 'These scores show geometric similarity to reference profiles; they are not calibrated probabilities or validated accuracy.'}</p>{analysisConsistency === 'borderline' ? <p className="finder-ambiguous-note">{fa ? 'اندازه‌گیری‌ها کمی اختلاف داشتند؛ نتیجه از ترکیب دو برداشت روبه‌رو محاسبه شده است.' : 'The two frontal captures differed slightly; this result is based on their combined measurements.'}</p> : null}<div className="finder-shape-match-list"><h4>{fa ? 'سه فرم نزدیک به چهره تو' : 'Your three closest face-shape matches'}</h4>{matches.map((match, index) => { const label = FACE_SHAPE_LABELS[match.shape]; return <div className={`finder-shape-match ${index === 0 ? 'is-top-match' : ''}`} key={match.shape}><div className="finder-shape-match-meta"><span>{fa ? label.fa : label.en}{index === 0 ? <b>{fa ? 'نزدیک‌ترین' : 'Closest'}</b> : null}</span><strong>{fa ? `${match.score.toLocaleString('fa-IR')}٪` : `${match.score}%`}</strong></div><div className="finder-shape-match-track"><i style={{ width: `${match.score}%` }}/></div></div>; })}</div>{matches.length > 1 && matches[0].score - matches[1].score <= 4 ? <p className="finder-ambiguous-note">{fa ? `نتیجه نزدیک به مرز دو فرم است؛ ${FACE_SHAPE_LABELS[matches[0].shape].fa} و ${FACE_SHAPE_LABELS[matches[1].shape].fa} شباهت هندسی بسیار نزدیکی دارند.` : `This result is borderline: ${FACE_SHAPE_LABELS[matches[0].shape].en} and ${FACE_SHAPE_LABELS[matches[1].shape].en} have very similar geometric scores.`}</p> : null}<button className="button button-outline full" onClick={reset}>{fa ? 'تحلیل دوباره' : 'Analyse again'}</button></div> : !isActive ? <button className="button button-dark full finder-start-button" type="button" onClick={startAnalysis} disabled={!gender}><Camera size={17}/>{fa ? status === 'error' ? 'تلاش دوباره برای اسکن' : 'فعال‌سازی دوربین و تحلیل' : status === 'error' ? 'Try face scan again' : 'Enable camera & analyse'} <ArrowLeft size={16}/></button> : <div className="finder-scan-locked-note"><LoaderCircle className="tryon-spin" size={16}/><span>{fa ? 'در زمان اسکن انتخاب جنسیت قفل است. برای تغییر، ابتدا اسکن را لغو کن.' : 'Gender selection is locked during scanning. Cancel the scan to change it.'}</span></div>}
         </div>
       </div>
 
@@ -818,13 +911,13 @@ export function FaceFinder({ locale }: { locale: 'fa' | 'en' }) {
         {suggestions.length ? <div className="product-grid finder-product-grid">{suggestions.map((product) => <ProductCard key={product.id} product={product} locale={locale}/>)}</div> : <p className="notice-box">{fa ? 'در محصولات نمونه فعلی فریمی با این ترکیب پیدا نشد.' : 'No sample frame currently matches this combination.'}</p>}
         <div className="finder-compatibility-block">
           <div className="finder-compatibility-heading"><span className="section-kicker">FRAME / FACE GUIDE</span><h3>{fa ? 'جدول تطبیق فرم چهره و سبک فریم' : 'Face shape and frame style guide'}</h3><p>{fa ? 'این جدول مطابق تصویر مرجع ارسالی توست. ستون فرم چهره تشخیص‌داده‌شده برجسته شده است.' : 'This matrix follows the reference chart you supplied. Your detected face-shape column is highlighted.'}</p></div>
-          <div className="finder-matrix-scroll" role="region" aria-label={fa ? 'جدول تطبیق فریم و فرم چهره' : 'Frame and face-shape compatibility matrix'} tabIndex={0}>
-            <table className="finder-compatibility-table">
-              <thead><tr><th>{fa ? 'سبک فریم' : 'Frame style'}</th>{(Object.keys(FACE_SHAPE_LABELS) as Exclude<FaceShape, 'oblong'>[]).map((faceShape) => <th key={faceShape} className={shape === faceShape ? 'is-current-shape' : ''}>{fa ? FACE_SHAPE_LABELS[faceShape].fa : FACE_SHAPE_LABELS[faceShape].en}</th>)}</tr></thead>
+          <div className="finder-matrix-scroll" ref={matrixScrollRef} dir="ltr" role="region" aria-label={fa ? 'جدول تطبیق فریم و فرم چهره' : 'Frame and face-shape compatibility matrix'} tabIndex={0}>
+            <table className="finder-compatibility-table" dir={fa ? 'rtl' : 'ltr'}>
+              <thead><tr><th>{fa ? 'سبک فریم' : 'Frame style'}</th>{(Object.keys(FACE_SHAPE_LABELS) as Exclude<FaceShape, 'oblong'>[]).map((faceShape) => <th key={faceShape} data-face-shape={faceShape} className={shape === faceShape ? 'is-current-shape' : ''}>{fa ? FACE_SHAPE_LABELS[faceShape].fa : FACE_SHAPE_LABELS[faceShape].en}</th>)}</tr></thead>
               <tbody>{FRAME_STYLE_ORDER.map((style) => {
                 return <tr key={style}><th>{fa ? FRAME_STYLE_LABELS[style].fa : FRAME_STYLE_LABELS[style].en}</th>{(Object.keys(FACE_SHAPE_LABELS) as Exclude<FaceShape, 'oblong'>[]).map((faceShape) => {
                   const match = FRAME_STYLE_COMPATIBILITY[style].includes(faceShape);
-                  return <td key={faceShape} className={`${shape === faceShape ? 'is-current-shape ' : ''}${match ? 'is-compatible' : 'is-not-compatible'}`}>{match ? <Check size={17} aria-label={fa ? 'مناسب' : 'Recommended'}/> : <XCircle size={16} aria-label={fa ? 'کمتر پیشنهاد می‌شود' : 'Less suggested'}/>}</td>;
+                  return <td key={faceShape} data-face-shape={faceShape} className={`${shape === faceShape ? 'is-current-shape ' : ''}${match ? 'is-compatible' : 'is-not-compatible'}`}>{match ? <Check size={17} aria-label={fa ? 'مناسب' : 'Recommended'}/> : <XCircle size={16} aria-label={fa ? 'کمتر پیشنهاد می‌شود' : 'Less suggested'}/>}</td>;
                 })}</tr>;
               })}</tbody>
             </table>

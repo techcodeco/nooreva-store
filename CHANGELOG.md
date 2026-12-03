@@ -1,3 +1,17 @@
+## 4.3.1 — Larger separated Smart Finder arrowheads
+
+- Replaced the attached SVG marker arrowhead with a separately drawn curved chevron path.
+- Enlarged the arrowhead and moved its tip forward while leaving a deliberate visual gap between the shaft and the head, preventing the animated stem from crossing the arrowhead.
+- Kept the horizontal guide tail compact and retained the mobile-specific stroke balance and reduced-motion support.
+- Updated regression tests to verify the independent head geometry, forward placement and shaft gap.
+
+## 4.2.8 — Virtual Try-On renderer type contract fix
+
+- Explicitly typed the WebGL and Canvas 2D renderer `update` parameters so both accept nullable face landmarks and numeric head-yaw values consistently.
+- Unified the renderer contract to require `resize(width, height)` on both implementations.
+- Reworked renderer initialization to use a non-null selected renderer before calling `resize` and publishing it to the runtime ref, fixing TypeScript nullable/optional invocation errors.
+- Added regression tests for both renderer method signatures and initialization flow.
+
 ## 4.2.6 — Smart Finder progress placement
 - Moved the six-segment face-scan progress bar from the top of the page to immediately below the camera status and start guidance.
 - Highlighted the active scan step separately from completed steps.

@@ -39,6 +39,12 @@ export class Fallback2D {
     this.canvas.style.height = '100%';
   }
 
+  /**
+   * Update the virtual frame using the latest face landmarks.
+   * @param {Float32Array | null} landmarks
+   * @param {number | null} [yawDegrees]
+   * @returns {void}
+   */
   update(landmarks, yawDegrees = null) {
     const { ctx, canvas } = this;
     ctx.clearRect(0, 0, canvas.width, canvas.height);

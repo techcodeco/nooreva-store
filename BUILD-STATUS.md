@@ -1,3 +1,13 @@
+## v4.2.8 Virtual Try-On Renderer TypeScript fix (2026-12-04)
+
+- Fixed the renderer method contract reported by the user's production build: both WebGL and Canvas 2D `update` methods explicitly accept `Float32Array | null` landmarks and optional `number | null` yaw values.
+- Both renderer implementations expose the same required `resize(width, height)` method contract.
+- Virtual Try-On now constructs the selected renderer into a non-null `nextRenderer` constant, initializes Canvas 2D sizing before publishing it, then assigns it to the cleanup variable and ref. This removes nullable/possibly-undefined `resize` calls.
+- Added `tests/virtual-try-on-renderer-contract.test.mjs` and included it in `npm run check`.
+- Automated tests: 53/53 passed across the project's Node-based suites.
+- Targeted strict TypeScript contract harness using the source JS classes: passed.
+- `npm install` did not complete in the packaging environment (timed out), so a full Next.js Production Build remains unverified here. The exact TypeScript errors supplied by the user have been addressed at their source.
+
 ## v4.2.1 Smart Finder completion reliability (2026-12-04)
 
 - Improved final-result reliability by replacing the exact frame-label agreement gate with stable median-geometry summaries and bounded fusion of initial/final frontal captures.

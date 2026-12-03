@@ -63,7 +63,8 @@ test('face finder requires a final frontal verification before calling the resul
 
 test('face finder adds animated directional arrows and locale-specific voice guidance', () => {
   assert.match(finder, /finder-direction-arrow/);
-  assert.match(finder, /markerEnd=/);
+  assert.match(finder, /className="finder-direction-arrow-head" d=\{directionArrow\.head\}/);
+  assert.doesNotMatch(finder, /markerEnd=/);
   assert.match(finder, /fa-IR/);
   assert.match(finder, /en-US/);
   assert.match(finder, /window\.speechSynthesis/);

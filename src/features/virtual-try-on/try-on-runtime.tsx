@@ -9,7 +9,7 @@ import { createGlassesViews } from './engine/glasses-views.js';
 import { estimateHeadYawDegrees } from './engine/head-pose.js';
 
 type RuntimeStatus = 'idle' | 'requesting' | 'loading' | 'ready' | 'error';
-type Renderer = { update: (landmarks: Float32Array | null, yawDegrees?: number | null) => void; dispose: () => void; resize?: (width: number, height: number) => void };
+type Renderer = { update: (landmarks: Float32Array | null, yawDegrees?: number | null) => void; dispose: () => void; resize: (width: number, height: number) => void };
 type VideoWithFrameCallback = HTMLVideoElement & {
   requestVideoFrameCallback?: (callback: (now: number) => void) => number;
   cancelVideoFrameCallback?: (handle: number) => void;
@@ -192,15 +192,18 @@ export function VirtualTryOnRuntime({ variant, locale, onExit }: { variant: Prod
         canvas.width = width;
         canvas.height = height;
         const views = createGlassesViews(variant.tryOn, variant.tryOn.calibration);
-        if (supportsWebGL2()) {
-          renderer = new GlassesScene({ video, canvas, settings: settingsRef.current, views });
-          setRendererName('Three.js / WebGL 2');
-        } else {
-          renderer = new Fallback2D(canvas, video, settingsRef.current, views);
-          renderer.resize(width, height);
-          setRendererName('Canvas 2D');
-        }
-        rendererRef.current = renderer;
+        const useWebGL2 = supportsWebGL2();
+        const nextRenderer: Renderer = useWebGL2
+          ? new GlassesScene({ video, canvas, settings: settingsRef.current, views })
+          : new Fallback2D(canvas, video, settingsRef.current, views);
+
+        // Both renderer implementations expose resize; initialize the fallback
+        // canvas before publishing the renderer to refs and frame callbacks.
+        if (!useWebGL2) nextRenderer.resize(width, height);
+
+        renderer = nextRenderer;
+        rendererRef.current = nextRenderer;
+        setRendererName(useWebGL2 ? 'Three.js / WebGL 2' : 'Canvas 2D');
         worker = new Worker('/workers/nooreva-face.worker.js', { name: 'noreva-face-landmarker' });
         worker.addEventListener('message', handleWorkerMessage);
         worker.addEventListener('error', (event) => {
