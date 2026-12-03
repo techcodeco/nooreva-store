@@ -1,6 +1,6 @@
 {
   "name": "noreva-store",
-  "version": "4.2.4",
+  "version": "4.2.5",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -13,11 +13,12 @@
     "download:face-model": "node scripts/download-face-model.mjs",
     "test:face-pose": "node --test tests/face-pose.test.mjs",
     "check:assets": "node scripts/check-local-assets.mjs",
-    "check": "npm run typecheck && npm run lint && npm run check:assets && npm run test:face-pose && npm run test:face-runtime && npm run test:face-finder && npm run test:frame-compatibility && npm run test:face-guidance-audio",
+    "check": "npm run typecheck && npm run lint && npm run check:assets && npm run test:face-pose && npm run test:face-runtime && npm run test:face-finder && npm run test:frame-compatibility && npm run test:face-guidance-audio && npm run test:face-finder-ui",
     "test:face-runtime": "node --test tests/face-worker-runtime.test.mjs",
     "test:face-finder": "node --experimental-strip-types --test tests/face-finder-analysis.test.mjs",
     "test:frame-compatibility": "node --experimental-strip-types --test tests/frame-style-compatibility.test.mjs",
-    "test:face-guidance-audio": "node --test tests/persian-guidance-audio.test.mjs tests/persian-left-right-audio.test.mjs"
+    "test:face-guidance-audio": "node --test tests/persian-guidance-audio.test.mjs tests/persian-left-right-audio.test.mjs",
+    "test:face-finder-ui": "node --test tests/face-finder-ui.test.mjs"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "1.2.3",

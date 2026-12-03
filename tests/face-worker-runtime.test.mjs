@@ -76,7 +76,8 @@ test('no-result scan failures have a visible retry panel and explicit diagnostic
   assert.match(finder, /نتیجه اسکن آماده نشد/);
   assert.match(finder, /Try again/);
   assert.match(finder, /دو اندازه‌گیری روبه‌رو با هم سازگار نبودند/);
-  assert.match(finder, /completeScan\(video, resolution\.analysis, backendRef\.current\)/);
+  assert.match(finder, /completeScan\(video, resolution\.analysis\)/);
+  assert.doesNotMatch(finder, /پردازش:\\s*\\$\\{backend\\}|Processing:\\s*\\$\\{backend\\}/);
 });
 
 test('worker does not silently drop a frame when the landmarker is unavailable', () => {

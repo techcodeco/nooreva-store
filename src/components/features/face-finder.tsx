@@ -126,7 +126,6 @@ export function FaceFinder({ locale }: { locale: 'fa' | 'en' }) {
   const stepIndexRef = useRef(0);
   const lastMessageAtRef = useRef(0);
   const lastSpokenAtRef = useRef(0);
-  const backendRef = useRef('—');
   const baselinePoseRef = useRef<Pick<HeadPose, 'yawDeg' | 'pitchDeg' | 'rollDeg'> | null>(null);
   const frontPoseSamplesRef = useRef<HeadPose[]>([]);
 
@@ -135,7 +134,6 @@ export function FaceFinder({ locale }: { locale: 'fa' | 'en' }) {
   const [shape, setShape] = useState<FaceShape | null>(null);
   const [snapshot, setSnapshot] = useState('');
   const [message, setMessage] = useState(fa ? 'برای شروع، دوربین را فعال کن.' : 'Enable your camera when you are ready.');
-  const [backend, setBackend] = useState('—');
   const [scanProgress, setScanProgress] = useState(0);
   const [stepIndex, setStepIndex] = useState(0);
   const [stepProgress, setStepProgress] = useState(0);
@@ -365,7 +363,7 @@ export function FaceFinder({ locale }: { locale: 'fa' | 'en' }) {
       : (fa ? 'برای شروع، دوربین را فعال کن.' : 'Enable your camera when you are ready.'));
   };
 
-  const completeScan = (video: HTMLVideoElement, analysis: StableFaceAnalysis, scanBackend: string) => {
+  const completeScan = (video: HTMLVideoElement, analysis: StableFaceAnalysis) => {
     if (!analysis.shape || !Array.isArray(analysis.matches) || analysis.matches.length < 3) {
       throw new Error('Final face analysis did not contain a complete shape ranking.');
     }
@@ -381,7 +379,6 @@ export function FaceFinder({ locale }: { locale: 'fa' | 'en' }) {
     const context = previewCanvas.getContext('2d');
     context?.drawImage(video, 0, 0, previewCanvas.width, previewCanvas.height);
     try { setSnapshot(previewCanvas.toDataURL('image/jpeg', 0.72)); } catch { setSnapshot(''); }
-    setBackend(scanBackend);
     setFinderStatus('complete');
     releaseResources();
   };
@@ -399,8 +396,6 @@ export function FaceFinder({ locale }: { locale: 'fa' | 'en' }) {
     setAnalysisConsistency(null);
     setSnapshot('');
     setGuideBounds(null);
-    setBackend('—');
-    backendRef.current = '—';
     resetScanProgress();
     setGuidePath('');
     setScanHint('find-face');
@@ -447,9 +442,6 @@ export function FaceFinder({ locale }: { locale: 'fa' | 'en' }) {
           return;
         }
         if (data.type === 'READY') {
-          const readyBackend = data.backend || 'WASM';
-          setBackend(readyBackend);
-          backendRef.current = readyBackend;
           setFinderStatus('scanning');
           scanStartedAtRef.current = performance.now();
           lastMessageAtRef.current = 0;
@@ -497,11 +489,6 @@ export function FaceFinder({ locale }: { locale: 'fa' | 'en' }) {
             if (statusRef.current === 'scanning' && sessionId === scanSessionRef.current) rafRef.current = requestAnimationFrame(scanFrame);
           };
           rafRef.current = requestAnimationFrame(scanFrame);
-          return;
-        }
-        if (data.type === 'BACKEND_CHANGED') {
-          setBackend(data.backend || 'CPU');
-          backendRef.current = data.backend || 'CPU';
           return;
         }
         if (data.type === 'RESULT') {
@@ -720,7 +707,7 @@ export function FaceFinder({ locale }: { locale: 'fa' | 'en' }) {
                 return;
               }
               try {
-                completeScan(video, resolution.analysis, backendRef.current);
+                completeScan(video, resolution.analysis);
               } catch (error) {
                 console.error('[NOORÉVA Smart Finder] Could not render scan result:', error);
                 stopUnreliableScan('invalid-analysis');
@@ -817,7 +804,7 @@ export function FaceFinder({ locale }: { locale: 'fa' | 'en' }) {
           </div>
           <button type="button" className={`finder-voice-toggle ${voiceGuidance ? 'is-enabled' : ''}`} disabled={!speechSupported} aria-pressed={voiceGuidance} onClick={toggleVoiceGuidance}><span className="finder-voice-toggle-icon">{voiceGuidance ? <Volume2 size={17}/> : <VolumeX size={17}/>}</span><span><strong>{fa ? 'راهنمای صوتی' : 'Voice guidance'}</strong><small>{!speechSupported ? (fa ? 'پخش صدا در این مرورگر در دسترس نیست' : 'Speech is not supported in this browser') : voiceGuidance ? (fa ? audioPlaybackError ? 'خطا در پخش فایل صوتی؛ دوباره فعالش کن' : 'صدای فارسی همراه پروژه · بدون نیاز به صدای دستگاه' : 'On · browser voice') : (fa ? 'خاموش' : 'Off')}</small></span><i>{voiceGuidance ? (fa ? 'روشن' : 'ON') : (fa ? 'خاموش' : 'OFF')}</i></button>
           <div className="finder-model-note"><ShieldCheck size={16}/><span>{fa ? 'پردازش نقاط چهره روی دستگاه انجام می‌شود. هیچ تصویر یا ویدیویی به سرور ارسال نمی‌شود.' : 'Facial landmarks are processed on this device. No camera image or video is uploaded.'}</span></div>
-          {status === 'complete' && shape && shapeLabel ? <div className="finder-result-summary"><span>{fa ? 'نزدیک‌ترین فرم هندسی' : 'Closest geometric match'}</span><strong>{fa ? shapeLabel.fa : shapeLabel.en}</strong><p>{fa ? 'این امتیازها میزان نزدیکی اندازه‌گیری‌های چهره به الگوهای هندسی را نشان می‌دهند؛ احتمال قطعی یا دقت علمی تشخیص نیستند.' : 'These scores show geometric similarity to reference profiles; they are not calibrated probabilities or validated accuracy.'}</p>{analysisConsistency === 'borderline' ? <p className="finder-ambiguous-note">{fa ? 'اندازه‌گیری‌ها کمی اختلاف داشتند؛ نتیجه از ترکیب دو برداشت روبه‌رو محاسبه شده است.' : 'The two frontal captures differed slightly; this result is based on their combined measurements.'}</p> : null}<div className="finder-shape-match-list"><h4>{fa ? 'سه فرم نزدیک به چهره تو' : 'Your three closest face-shape matches'}</h4>{matches.map((match, index) => { const label = FACE_SHAPE_LABELS[match.shape]; return <div className={`finder-shape-match ${index === 0 ? 'is-top-match' : ''}`} key={match.shape}><div className="finder-shape-match-meta"><span>{fa ? label.fa : label.en}{index === 0 ? <b>{fa ? 'نزدیک‌ترین' : 'Closest'}</b> : null}</span><strong>{fa ? `${match.score.toLocaleString('fa-IR')}٪` : `${match.score}%`}</strong></div><div className="finder-shape-match-track"><i style={{ width: `${match.score}%` }}/></div></div>; })}</div>{matches.length > 1 && matches[0].score - matches[1].score <= 4 ? <p className="finder-ambiguous-note">{fa ? `نتیجه نزدیک به مرز دو فرم است؛ ${FACE_SHAPE_LABELS[matches[0].shape].fa} و ${FACE_SHAPE_LABELS[matches[1].shape].fa} شباهت هندسی بسیار نزدیکی دارند.` : `This result is borderline: ${FACE_SHAPE_LABELS[matches[0].shape].en} and ${FACE_SHAPE_LABELS[matches[1].shape].en} have very similar geometric scores.`}</p> : null}<small>{fa ? `پردازش: ${backend} · ۶ مرحله بررسی شد` : `Processing: ${backend} · 6 scan stages checked`}</small><button className="button button-outline full" onClick={reset}>{fa ? 'تحلیل دوباره' : 'Analyse again'}</button></div> : !isActive ? <button className="button button-dark full finder-start-button" type="button" onClick={startAnalysis} disabled={!gender}><Camera size={17}/>{fa ? status === 'error' ? 'تلاش دوباره برای اسکن' : 'فعال‌سازی دوربین و تحلیل' : status === 'error' ? 'Try face scan again' : 'Enable camera & analyse'} <ArrowLeft size={16}/></button> : <div className="finder-scan-locked-note"><LoaderCircle className="tryon-spin" size={16}/><span>{fa ? 'در زمان اسکن انتخاب جنسیت قفل است. برای تغییر، ابتدا اسکن را لغو کن.' : 'Gender selection is locked during scanning. Cancel the scan to change it.'}</span></div>}
+          {status === 'complete' && shape && shapeLabel ? <div className="finder-result-summary"><span>{fa ? 'نزدیک‌ترین فرم هندسی' : 'Closest geometric match'}</span><strong>{fa ? shapeLabel.fa : shapeLabel.en}</strong><p>{fa ? 'این امتیازها میزان نزدیکی اندازه‌گیری‌های چهره به الگوهای هندسی را نشان می‌دهند؛ احتمال قطعی یا دقت علمی تشخیص نیستند.' : 'These scores show geometric similarity to reference profiles; they are not calibrated probabilities or validated accuracy.'}</p>{analysisConsistency === 'borderline' ? <p className="finder-ambiguous-note">{fa ? 'اندازه‌گیری‌ها کمی اختلاف داشتند؛ نتیجه از ترکیب دو برداشت روبه‌رو محاسبه شده است.' : 'The two frontal captures differed slightly; this result is based on their combined measurements.'}</p> : null}<div className="finder-shape-match-list"><h4>{fa ? 'سه فرم نزدیک به چهره تو' : 'Your three closest face-shape matches'}</h4>{matches.map((match, index) => { const label = FACE_SHAPE_LABELS[match.shape]; return <div className={`finder-shape-match ${index === 0 ? 'is-top-match' : ''}`} key={match.shape}><div className="finder-shape-match-meta"><span>{fa ? label.fa : label.en}{index === 0 ? <b>{fa ? 'نزدیک‌ترین' : 'Closest'}</b> : null}</span><strong>{fa ? `${match.score.toLocaleString('fa-IR')}٪` : `${match.score}%`}</strong></div><div className="finder-shape-match-track"><i style={{ width: `${match.score}%` }}/></div></div>; })}</div>{matches.length > 1 && matches[0].score - matches[1].score <= 4 ? <p className="finder-ambiguous-note">{fa ? `نتیجه نزدیک به مرز دو فرم است؛ ${FACE_SHAPE_LABELS[matches[0].shape].fa} و ${FACE_SHAPE_LABELS[matches[1].shape].fa} شباهت هندسی بسیار نزدیکی دارند.` : `This result is borderline: ${FACE_SHAPE_LABELS[matches[0].shape].en} and ${FACE_SHAPE_LABELS[matches[1].shape].en} have very similar geometric scores.`}</p> : null}<button className="button button-outline full" onClick={reset}>{fa ? 'تحلیل دوباره' : 'Analyse again'}</button></div> : !isActive ? <button className="button button-dark full finder-start-button" type="button" onClick={startAnalysis} disabled={!gender}><Camera size={17}/>{fa ? status === 'error' ? 'تلاش دوباره برای اسکن' : 'فعال‌سازی دوربین و تحلیل' : status === 'error' ? 'Try face scan again' : 'Enable camera & analyse'} <ArrowLeft size={16}/></button> : <div className="finder-scan-locked-note"><LoaderCircle className="tryon-spin" size={16}/><span>{fa ? 'در زمان اسکن انتخاب جنسیت قفل است. برای تغییر، ابتدا اسکن را لغو کن.' : 'Gender selection is locked during scanning. Cancel the scan to change it.'}</span></div>}
         </div>
       </div>
 

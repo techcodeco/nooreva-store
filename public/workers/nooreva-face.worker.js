@@ -131,7 +131,7 @@ async function switchToCpu() {
 
 async function processFrame(bitmap, timestampMs) {
   try {
-    if (!landmarker) return;
+    if (!landmarker) throw new Error('FaceLandmarker is not initialized; cannot process a camera frame.');
     const safeTimestamp = Math.max(timestampMs, lastTimestamp + 0.001);
     lastTimestamp = safeTimestamp;
 

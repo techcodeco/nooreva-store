@@ -1,3 +1,7 @@
+## 4.2.5
+- Removed technical processing backend and scan-stage details from the face-finder result UI.
+- Kept face analysis, worker backend selection, results, and retry flow unchanged.
+
 ## 4.2.0 — More responsive multi-angle face scan
 
 - Lowered natural head-turn detection thresholds for yaw and pitch.
