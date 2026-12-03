@@ -1,0 +1,128 @@
+'use client';
+
+import Image from 'next/image';
+import Link from 'next/link';
+import { useState } from 'react';
+import { ArrowUpLeft, ArrowUpRight, Check, ChevronLeft, ChevronRight, ScanEye } from 'lucide-react';
+import type { Product } from '@/types';
+
+type StandProduct = Pick<Product, 'id' | 'slug' | 'title' | 'subtitle' | 'brandName' | 'frameShape' | 'images'>;
+
+export function InteractiveProductStand({ products, locale }: { products: Product[]; locale: 'fa' | 'en' }) {
+  const fa = locale === 'fa';
+  const items = products.filter((item) => item.category === 'eyewear' && item.images?.[0]).slice(0, 6) as StandProduct[];
+  const [selectedId, setSelectedId] = useState<string | null>(items[0]?.id ?? null);
+
+  if (!items.length) return null;
+
+  const selected = items.find((item) => item.id === selectedId) ?? items[0];
+  if (!selected) return null;
+
+  const selectedIndex = Math.max(0, items.findIndex((item) => item.id === selected.id));
+  const moveSelection = (direction: -1 | 1) => {
+    const next = (selectedIndex + direction + items.length) % items.length;
+    setSelectedId(items[next].id);
+  };
+  const DetailArrow = fa ? ArrowUpLeft : ArrowUpRight;
+  const PreviousIcon = fa ? ChevronRight : ChevronLeft;
+  const NextIcon = fa ? ChevronLeft : ChevronRight;
+
+  return (
+    <section className="wall-display-section" aria-labelledby="wall-display-title">
+      <header className="wall-display-heading">
+        <div>
+          <span className="section-kicker">NOORÉVA / THE SIGNATURE WALL</span>
+          <h2 id="wall-display-title">{fa ? 'ویترین امضای نوروا' : 'The NOORÉVA signature wall'}</h2>
+          <p>{fa ? 'هر فریم در یک جایگاه اختصاصی؛ انتخاب کن و از نزدیک جزئیات طراحی‌اش را ببین.' : 'Every frame has its own considered place. Select one to explore its design up close.'}</p>
+        </div>
+        <div className="wall-display-edition">
+          <span>01—{String(items.length).padStart(2, '0')}</span>
+          <small>{fa ? 'منتخب ویترین' : 'CURATED FRAMES'}</small>
+        </div>
+      </header>
+
+      <div className="wall-display-room">
+        <div className="wall-display-architecture" aria-label={fa ? 'ویترین دیواری عینک' : 'Architectural eyewear display'}>
+          <div className="wall-display-topline">
+            <span>NOORÉVA</span>
+            <span>{fa ? 'مجموعه منتخب · ۲۰۲۶' : 'THE FRAME EDIT · 2026'}</span>
+          </div>
+          <div className="wall-display-bays">
+            {items.map((item, index) => {
+              const active = item.id === selected.id;
+              return (
+                <button
+                  className={`wall-display-bay${active ? ' is-active' : ''}`}
+                  type="button"
+                  key={item.id}
+                  onClick={() => setSelectedId(item.id)}
+                  aria-pressed={active}
+                  aria-label={`${fa ? 'انتخاب فریم' : 'Select frame'}: ${item.title[locale]}`}
+                  style={{ animationDelay: `${index * 75}ms` }}
+                >
+                  <span className="wall-display-bay-number">{String(index + 1).padStart(2, '0')}</span>
+                  <span className="wall-display-light" aria-hidden="true" />
+                  <span className="wall-display-product-image">
+                    <Image
+                      src={item.images[0]}
+                      alt={item.title[locale]}
+                      fill
+                      sizes="(max-width: 700px) 42vw, (max-width: 1100px) 25vw, 16vw"
+                    />
+                  </span>
+                  <span className="wall-display-holder" aria-hidden="true"><i /><i /><b /></span>
+                  <span className="wall-display-bay-caption">
+                    <strong>{item.title[locale]}</strong>
+                    <small>{item.brandName}</small>
+                  </span>
+                  <span className="wall-display-selected-mark" aria-hidden="true"><Check size={12} strokeWidth={2.2} /></span>
+                </button>
+              );
+            })}
+          </div>
+          <div className="wall-display-bottomline">
+            <span>{fa ? 'نور دقیق · متریال اصیل · فرم ماندگار' : 'PRECISE LIGHT · HONEST MATERIALS · TIMELESS FORM'}</span>
+            <span>EST. NOORÉVA</span>
+          </div>
+          <div className="wall-display-plinth" aria-hidden="true" />
+        </div>
+
+        <aside className="wall-display-detail" aria-live="polite" aria-atomic="true">
+          <div className="wall-display-detail-top">
+            <span>{fa ? 'فریم انتخاب‌شده' : 'SELECTED FRAME'}</span>
+            <span>{String(selectedIndex + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}</span>
+          </div>
+          <div className="wall-display-detail-image" key={selected.id}>
+            <Image src={selected.images[0]} alt={selected.title[locale]} fill sizes="(max-width: 700px) 80vw, 28vw" />
+            <span><ScanEye size={14} /> {fa ? 'نمای نزدیک' : 'CLOSE-UP VIEW'}</span>
+          </div>
+          <div className="wall-display-detail-copy" key={`copy-${selected.id}`}>
+            <small>{selected.brandName} / {selected.frameShape || (fa ? 'عینک' : 'EYEWEAR')}</small>
+            <h3>{selected.title[locale]}</h3>
+            <p>{selected.subtitle[locale]}</p>
+            <Link href={`/${locale}/product/${selected.slug}`} className="wall-display-product-link">
+              {fa ? 'مشاهده جزئیات فریم' : 'Discover this frame'} <DetailArrow size={16} />
+            </Link>
+          </div>
+          <div className="wall-display-controls">
+            <button type="button" onClick={() => moveSelection(-1)} aria-label={fa ? 'فریم قبلی' : 'Previous frame'}><PreviousIcon size={18} /></button>
+            <div className="wall-display-progress" aria-label={`${selectedIndex + 1} / ${items.length}`}>
+              {items.map((item, index) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setSelectedId(item.id)}
+                  className={index === selectedIndex ? 'is-active' : ''}
+                  aria-label={`${fa ? 'فریم' : 'Frame'} ${index + 1}`}
+                  aria-current={index === selectedIndex ? 'true' : undefined}
+                />
+              ))}
+            </div>
+            <button type="button" onClick={() => moveSelection(1)} aria-label={fa ? 'فریم بعدی' : 'Next frame'}><NextIcon size={18} /></button>
+          </div>
+        </aside>
+      </div>
+      <p className="wall-display-footnote">{fa ? 'ویترین از تصاویر محلی محصولات استفاده می‌کند و برای تعامل با آن نیازی به بارگذاری صحنه سه‌بعدی سنگین نیست.' : 'The display uses local product photography and does not load a heavy 3D scene.'}</p>
+    </section>
+  );
+}

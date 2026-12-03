@@ -1,0 +1,5 @@
+import { localizedMetadata } from '@/lib/metadata';
+import type { Metadata } from 'next';
+import { getLocale } from 'next-intl/server'; import { mockFaqs } from '@/data/mock/content'; import { FAQAccordion } from '@/components/storefront/faq-accordion';
+export async function generateMetadata(): Promise<Metadata> { const locale=(await getLocale()) as 'fa'|'en'; return localizedMetadata({ locale, path:'/faq', title:locale==='fa'?'سؤالات متداول':'Frequently asked questions', description:locale==='fa'?'پاسخ پرسش‌های متداول درباره محصولات و تجربه خرید در نوروا.':'Answers to common questions about NOORÉVA products and the shopping experience.' }); }
+export default async function FAQPage(){const locale=(await getLocale()) as 'fa'|'en';const fa=locale==='fa';return <div className="page-wrap"><div className="page-hero"><span className="section-kicker">CLIENT CARE / FAQ</span><h1>{fa?'چطور می‌توانیم کمک کنیم؟':'How can we help?'}</h1><p>{fa?'پاسخ پرسش‌های متداول درباره محصولات و تجربه خرید در نوروا.':'Answers to common questions about products and the NOORÉVA experience.'}</p></div><FAQAccordion items={mockFaqs.filter(f=>f.published)} locale={locale}/></div>}

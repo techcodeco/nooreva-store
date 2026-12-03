@@ -1,0 +1,10 @@
+{
+  "name": "NOORÉVA Luxury Eyewear",
+  "short_name": "NOORÉVA",
+  "description": "A boutique beyond eyewear.",
+  "start_url": "/fa",
+  "display": "standalone",
+  "background_color": "#f4f1ea",
+  "theme_color": "#f4f1ea",
+  "icons": [{ "src": "/icons/brand-mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

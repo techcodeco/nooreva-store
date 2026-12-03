@@ -1,0 +1,5 @@
+{
+  "nav": { "home": "Home", "explore": "Explore", "eyewear": "Eyewear", "lenses": "Contact lenses", "accessories": "Accessories", "journal": "Journal", "find": "Find your frames", "store": "Virtual store" },
+  "common": { "search": "Search", "account": "Account", "cart": "Bag", "viewAll": "View all", "learnMore": "Learn more", "addToCart": "Add to bag", "tryOn": "Virtual try-on", "compare": "Compare", "toman": "Toman" },
+  "home": { "eyebrow": "Beyond a choice. An experience of seeing.", "title": "Define your point of view.", "description": "A considered edit of eyewear and essentials, curated with the feeling of a real boutique.", "discover": "Discover the collection", "visit": "Enter the boutique" }
+}

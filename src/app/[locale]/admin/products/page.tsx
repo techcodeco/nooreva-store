@@ -1,0 +1,2 @@
+import { getLocale } from 'next-intl/server'; import { ProductsTable } from '@/components/admin/products-table';
+export default async function AdminProductsPage(){const locale=(await getLocale()) as 'fa'|'en';return <div><div className="admin-page-heading"><div><span className="section-kicker">CATALOG / INVENTORY</span><h1>{locale==='fa'?'مدیریت محصولات':'Products'}</h1><p>{locale==='fa'?'مدیریت مشخصات، قیمت، موجودی، آمار بازدید و نظرات محصولات.':'Manage product details, pricing, stock, views and comments.'}</p></div></div><ProductsTable locale={locale}/></div>}
