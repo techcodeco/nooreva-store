@@ -2677,3 +2677,41 @@ html[lang="en"] .modern-section-heading h2 { font-weight: 400; }
   background: color-mix(in srgb, var(--gold) 12%, var(--surface-2));
   color: var(--text);
 }
+
+/* Smart Finder: keep the six-stage progress immediately below the camera status. */
+.finder-camera-panel > .finder-progress {
+  display: flex;
+  width: 100%;
+  max-width: none;
+  gap: 7px;
+  margin: 0;
+  padding: 13px 15px 15px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+.finder-camera-panel > .finder-progress span {
+  display: block;
+  min-width: 0;
+  height: 5px;
+  flex: 1 1 0;
+  border-radius: 999px;
+  background: var(--line-strong);
+  opacity: .78;
+  transition: background .22s ease, opacity .22s ease, box-shadow .22s ease;
+}
+.finder-camera-panel > .finder-progress span.done {
+  background: var(--gold);
+  opacity: 1;
+}
+.finder-camera-panel > .finder-progress span.active {
+  background: color-mix(in srgb, var(--gold) 56%, var(--surface-2));
+  opacity: 1;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 36%, transparent);
+}
+@media (max-width: 390px) {
+  .finder-camera-panel > .finder-progress { gap: 5px; padding: 11px 11px 13px; }
+  .finder-camera-panel > .finder-progress span { height: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .finder-camera-panel > .finder-progress span { transition: none; }
+}

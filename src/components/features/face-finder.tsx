@@ -761,9 +761,6 @@ export function FaceFinder({ locale }: { locale: 'fa' | 'en' }) {
 
   return (
     <div className="finder-flow section-wrap">
-      <div className="finder-progress" aria-label={fa ? 'پیشرفت مراحل تحلیل' : 'Analysis stages'}>
-        {FACE_SCAN_STEPS.map((step, index) => <span key={step} className={index < stepIndex || status === 'complete' ? 'done' : ''} title={scanCopy[step][fa ? 'fa' : 'en']}/>)}
-      </div>
       <div className="finder-intro-block">
         <div className="finder-step-icon"><Sparkles size={26}/></div>
         <span className="section-kicker">NOORÉVA / SMART FINDER</span>
@@ -792,10 +789,17 @@ export function FaceFinder({ locale }: { locale: 'fa' | 'en' }) {
             </div>}
           </div>
           <div className="finder-camera-footer"><span className={status === 'complete' ? 'is-success' : ''}>{status === 'complete' ? <CheckCircle2 size={15}/> : <CircleHelp size={15}/>} {message}</span>{isActive && <button className="finder-cancel-button" type="button" onClick={() => cancelScan(true)} aria-label={fa ? 'لغو کامل اسکن' : 'Cancel the full scan'}><X size={15}/><span>{fa ? 'لغو اسکن' : 'Cancel scan'}</span></button>}</div>
+          <div className="finder-progress" role="group" aria-label={fa ? 'پیشرفت شش مرحله تحلیل چهره' : 'Six face-analysis stages'}>
+            {FACE_SCAN_STEPS.map((step, index) => {
+              const completed = index < stepIndex || status === 'complete';
+              const active = status === 'scanning' && index === stepIndex;
+              return <span key={step} className={`${completed ? 'done' : ''}${active ? ' active' : ''}`} title={scanCopy[step][fa ? 'fa' : 'en']} aria-label={scanCopy[step][fa ? 'fa' : 'en']} aria-current={active ? 'step' : undefined}/>;
+            })}
+          </div>
         </div>
 
         <div className="finder-controls-panel">
-          <span className="section-kicker">STEP 01 / PERSONAL FIT</span>
+          <span className="section-kicker">NOORÉVA / PERSONAL FIT</span>
           <h2>{fa ? 'برای چه کسی دنبال فریم هستیم؟' : 'Who are you shopping for?'}</h2>
           <p>{fa ? 'این انتخاب فقط برای محدودکردن پیشنهادهای استایلی استفاده می‌شود.' : 'This preference only refines the styling suggestions.'}</p>
           <div className={`gender-options ${isActive ? 'is-disabled' : ''}`} aria-disabled={isActive}>

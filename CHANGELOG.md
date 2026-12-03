@@ -1,3 +1,8 @@
+## 4.2.6 — Smart Finder progress placement
+- Moved the six-segment face-scan progress bar from the top of the page to immediately below the camera status and start guidance.
+- Highlighted the active scan step separately from completed steps.
+- Kept the six-stage scan sequence, camera flow, voice guidance, and face-shape analysis unchanged.
+
 ## 4.2.5
 - Removed technical processing backend and scan-stage details from the face-finder result UI.
 - Kept face analysis, worker backend selection, results, and retry flow unchanged.
