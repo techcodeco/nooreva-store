@@ -5,21 +5,27 @@ import { readFile } from 'node:fs/promises';
 const component = await readFile(new URL('../src/components/features/face-finder.tsx', import.meta.url), 'utf8');
 const styles = await readFile(new URL('../src/app/globals.css', import.meta.url), 'utf8');
 
-test('mobile scan start scrolls the camera preview into view', () => {
+test('scan start scrolls the camera preview into view on desktop and mobile', () => {
   assert.match(component, /cameraVisualRef = useRef<HTMLDivElement>\(null\)/);
   assert.match(component, /ref=\{cameraVisualRef\}/);
-  assert.match(component, /scrollToMobileElement\(cameraVisualRef\.current, 'center'\)/);
-  assert.match(component, /max-width: 800px/);
+  assert.match(component, /scrollToElement\(cameraVisualRef\.current, 'center'\)/);
+  assert.match(component, /function scrollToElement\(element: HTMLElement \| null/);
+  const helper = component.slice(component.indexOf('function scrollToElement'), component.indexOf('const scanCopy'));
+  assert.doesNotMatch(helper, /max-width: 800px/);
 });
 
-test('completed mobile scan scrolls to the result summary', () => {
+test('completed scan scrolls to the result summary on desktop and mobile', () => {
   assert.match(component, /resultSummaryRef = useRef<HTMLDivElement>\(null\)/);
   assert.match(component, /ref=\{resultSummaryRef\}/);
-  assert.match(component, /scrollToMobileElement\(resultSummaryRef\.current, 'start'\)/);
+  assert.match(component, /scrollToElement\(resultSummaryRef\.current, 'start'\)/);
   assert.match(component, /status !== 'complete' \|\| !shape/);
+  const effectStart = component.indexOf("useEffect(() => {\n    if (status !== 'complete'");
+  const effectEnd = component.indexOf('const resetScanProgress', effectStart);
+  assert.ok(effectStart >= 0 && effectEnd > effectStart, 'completion scroll effect exists');
+  assert.doesNotMatch(component.slice(effectStart, effectEnd), /max-width: 800px/);
 });
 
-test('compatibility table centers the detected face-shape column after scan', () => {
+test('compatibility table centers the detected face-shape column after scan on desktop and mobile', () => {
   assert.match(component, /matrixScrollRef = useRef<HTMLDivElement>\(null\)/);
   assert.match(component, /data-face-shape=\{faceShape\}/);
   assert.match(component, /viewport\.scrollBy\(\{ left: delta, behavior \}\)/);

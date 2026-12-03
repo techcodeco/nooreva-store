@@ -1,3 +1,11 @@
+## 4.3.4 — Clearer Smart Finder camera layout and voice copy
+
+- Kept the six-segment scan progress bar above the camera canvas.
+- Moved live guidance/status messages (including distance prompts such as “Move a little closer”) and the Cancel scan button below the camera canvas, where they remain easy to reach without covering the preview.
+- Replaced technical audio implementation details with customer-facing wording: Persian “راهنمای صوتی انجام اسکن” and English “Voice guidance for the scan”.
+- Simplified unavailable-audio and playback-error messages in both locales.
+- Added regression coverage for progress/canvas/footer order and localized voice-guidance copy.
+
 ## 4.3.1 — Larger separated Smart Finder arrowheads
 
 - Replaced the attached SVG marker arrowhead with a separately drawn curved chevron path.
@@ -153,3 +161,16 @@ Accuracy note: this is a geometric styling estimator, not a validated 95%-accura
 
 ## 4.2.4
 - Corrected reversed Persian left/right voice recording contents while preserving semantic filenames and matching scan-stage mappings.
+
+## 4.3.2 — Smart Finder desktop scroll
+- Removed the viewport-width restriction from camera and result auto-scroll.
+- On scan start, all viewport sizes scroll to the live camera preview.
+- On successful completion, all viewport sizes scroll to the result summary.
+- The compatibility matrix now centers the detected face-shape column on both desktop and mobile.
+- Preserved reduced-motion preferences and the RTL/LTR direction handling of the matrix.
+## [4.3.3] - 2026-12-04
+### Changed
+- Moved the six-stage Smart Finder progress indicator above the camera canvas, immediately after the user-facing scan status.
+- Kept the completion message and scan-cancel control above the progress indicator so the full status context is visible before the live preview or captured image.
+- Preserved automatic scroll-to-camera at scan start and scroll-to-results after successful completion.
+

@@ -2688,7 +2688,7 @@ html[lang="en"] .modern-section-heading h2 { font-weight: 400; }
   color: var(--text);
 }
 
-/* Smart Finder: keep the six-stage progress immediately below the camera status. */
+/* Smart Finder: keep the six-stage progress immediately below the camera status and above the live preview. */
 .finder-camera-panel > .finder-progress {
   display: flex;
   width: 100%;
@@ -2698,6 +2698,7 @@ html[lang="en"] .modern-section-heading h2 { font-weight: 400; }
   padding: 13px 15px 15px;
   border-top: 1px solid var(--line);
   background: var(--surface);
+  border-bottom: 1px solid var(--line);
 }
 .finder-camera-panel > .finder-progress span {
   display: block;
