@@ -1036,7 +1036,7 @@ button, a, input, select, textarea { touch-action: manipulation; }
 .mega-menu-column b { margin-bottom: 5px; font-size: 11px; }
 .mega-menu-column a { color: var(--text-soft); font-size: 10px; transition: color .2s, transform .2s; }
 .mega-menu-column a:hover { color: var(--accent-strong); transform: translateX(-3px); }
-.nav-finder { display: inline-flex !important; align-items: center; gap: 7px; padding: 9px 13px; background: var(--mint); color: #24463d !important; border-radius: 99px; }
+.nav-finder { display: inline-flex !important; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 9px 19px; background: var(--mint); color: #24463d !important; border-radius: 99px; white-space: nowrap; }
 .nav-finder::after { display: none !important; }
 .modern-header-actions { flex: 0 0 auto; gap: 5px; }
 .modern-header-actions .icon-button { width: 35px; height: 35px; border-radius: 50%; transition: color .2s, background .2s, transform .2s; }
@@ -2745,3 +2745,162 @@ html[lang="en"] .modern-section-heading h2 { font-weight: 400; }
 @media (prefers-reduced-motion: reduce) {
   .finder-matrix-scroll { scroll-behavior: auto; }
 }
+
+/* NOORÉVA 4.4 — unified custom selects and a compact top catalogue filter */
+.custom-select { position: relative; display: block; width: 100%; min-width: 0; }
+.custom-select-trigger {
+  width: 100%; min-width: 0; min-height: 42px; padding: 0 13px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  border: 1px solid var(--line-strong); border-radius: 11px; background: var(--surface); color: var(--text); font: inherit; font-size: 11px; text-align: start;
+  transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.custom-select-trigger:hover, .custom-select-trigger[aria-expanded="true"] { border-color: var(--gold); background: var(--surface-2); }
+.custom-select-trigger[aria-expanded="true"] { box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 13%, transparent); }
+.custom-select-value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.custom-select-chevron { flex: 0 0 auto; color: var(--muted); transition: transform .2s ease; }
+.custom-select-chevron.is-open { transform: rotate(180deg); color: var(--gold); }
+.custom-select-menu {
+  position: fixed; z-index: 10000; overflow-y: auto; overscroll-behavior: contain; padding: 6px; border: 1px solid var(--line-strong); border-radius: 14px;
+  background: var(--surface); color: var(--text); box-shadow: 0 18px 48px rgba(20,25,20,.2); backdrop-filter: blur(18px); animation: custom-select-open .16s ease-out;
+}
+.custom-select-option { width: 100%; min-height: 38px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; border: 0; border-radius: 9px; background: transparent; color: var(--text-soft); font: inherit; font-size: 11px; text-align: start; cursor: pointer; transition: background .16s ease, color .16s ease; }
+.custom-select-option:hover, .custom-select-option.is-active { background: var(--surface-2); color: var(--text); }
+.custom-select-option.is-selected { color: var(--gold); font-weight: 700; }
+.custom-select-option:disabled { opacity: .4; cursor: not-allowed; }
+@keyframes custom-select-open { from { opacity: 0; transform: translateY(-4px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+.catalog-control-panel { width: 100%; margin: 0 0 24px; padding: clamp(14px,2vw,22px); border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: 0 12px 32px rgba(31,40,32,.045); }
+.catalog-filter-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+.catalog-filter-title, .catalog-filter-actions { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.catalog-filter-title { color: var(--text); font-size: 12px; }
+.catalog-filter-title svg { color: var(--gold); }
+.catalog-filter-title > span { color: var(--muted); font-size: 10px; }
+.catalog-filter-actions { flex: 0 0 auto; }
+.catalog-clear-filters { display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; color: var(--gold); font: inherit; font-size: 10px; }
+.catalog-filter-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; align-items: end; }
+.catalog-filter-field { display: flex; min-width: 0; flex-direction: column; gap: 6px; }
+.catalog-filter-field > span, .price-range-heading > span { color: var(--text-soft); font-size: 10px; font-weight: 700; }
+.catalog-filter-field .custom-select-trigger { min-height: 39px; border-radius: 10px; font-size: 10px; }
+.price-range-field { grid-column: span 2; gap: 5px; }
+.price-range-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.price-range-heading strong { color: var(--gold); font-size: 10px; font-weight: 700; direction: ltr; text-align: end; }
+.price-range-sliders { position: relative; height: 34px; direction: ltr; display: flex; align-items: center; }
+.price-range-track { position: absolute; inset-inline: 0; top: 50%; height: 4px; border-radius: 99px; transform: translateY(-50%); background: linear-gradient(to right,var(--line-strong) var(--range-start),var(--gold) var(--range-start),var(--gold) var(--range-end),var(--line-strong) var(--range-end)); }
+.price-range-sliders input[type="range"] { position: absolute; inset: 0; width: 100%; height: 34px; margin: 0; appearance: none; background: transparent; pointer-events: none; }
+.price-range-sliders input[type="range"]::-webkit-slider-runnable-track { height: 4px; background: transparent; }
+.price-range-sliders input[type="range"]::-moz-range-track { height: 4px; background: transparent; }
+.price-range-sliders input[type="range"]::-webkit-slider-thumb { width: 15px; height: 15px; margin-top: -5px; appearance: none; border: 2px solid var(--surface); border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 1px var(--gold),0 2px 6px rgba(0,0,0,.18); pointer-events: auto; cursor: grab; }
+.price-range-sliders input[type="range"]::-moz-range-thumb { width: 11px; height: 11px; border: 2px solid var(--surface); border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 1px var(--gold),0 2px 6px rgba(0,0,0,.18); pointer-events: auto; cursor: grab; }
+.explore-toolbar { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; padding: 12px 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; }
+.explore-toolbar .search-field { flex: 1 1 auto; min-width: 0; height: 42px; border: 1px solid var(--line); }
+.explore-toolbar .sort-select { flex: 0 0 205px; min-width: 0; }
+.explore-toolbar .sort-select .custom-select-trigger { min-height: 42px; }
+.filter-mobile-trigger { display: none; }
+.catalog-layout { display: block; min-width: 0; }
+.catalog-layout > .product-grid { width: 100%; }
+.product-card-traits { display: flex; flex-wrap: wrap; gap: 5px 9px; min-height: 0; margin-top: 5px; color: var(--muted); font-size: 9px; line-height: 1.6; }
+.product-card-traits span + span::before { content: "·"; margin-inline-end: 8px; color: var(--gold); }
+.store-quality-field, .checkout-select-field, .account-select-field, .auth-select-field, .contact-select-field, .editor-select-field { display: flex; min-width: 0; flex-direction: column; gap: 7px; }
+.store-quality-field > span, .checkout-select-field > span, .account-select-field > span, .auth-select-field > span, .contact-select-field > span, .editor-select-field > span { color: var(--text-soft); font-size: 11px; }
+.store-quality-field { min-width: 210px; }
+.checkout-select-field { grid-column: span 1; }
+.admin-table-select { width: 175px; }
+.admin-status-select { width: 132px; }
+.admin-status-select .custom-select-trigger { min-height: 32px; padding-inline: 8px; border-radius: 7px; font-size: 10px; }
+.admin-status-select .custom-select-chevron { width: 12px; }
+
+/* Full-width editorial eyewear introduction */
+.eyewear-page.page-wrap { width: min(1480px,calc(100% - 56px)); padding-block: 42px 92px; }
+.eyewear-hero { position: relative; display: grid; grid-template-columns: minmax(0,1.02fr) minmax(390px,.98fr); min-height: 480px; margin-bottom: 28px; overflow: hidden; isolation: isolate; background: #e7e2d7; color: #253a32; }
+.eyewear-hero-copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(38px,5.8vw,88px); }
+.eyewear-hero-kicker { display: inline-flex; align-items: center; gap: 12px; color: #967c51; font: 10px/1.3 Arial,sans-serif; letter-spacing: .2em; }
+.eyewear-hero-kicker::before { content: ""; width: 30px; height: 1px; background: #aa9162; }
+.eyewear-hero-copy h1 { margin: 22px 0 15px; font: 400 clamp(43px,5.1vw,76px)/1.11 Georgia,serif; letter-spacing: -.045em; }
+.eyewear-hero-copy h1 em { color: #8c7650; font-weight: 400; }
+html[dir="rtl"] .eyewear-hero-copy h1 { font: 800 clamp(36px,4.4vw,62px)/1.5 Tahoma,"Segoe UI",Arial,sans-serif; letter-spacing: 0; }
+html[dir="rtl"] .eyewear-hero-copy h1 em { font-style: normal; }
+.eyewear-hero-copy > p { max-width: 470px; margin: 0; color: #67766c; font-size: clamp(12px,1.1vw,14px); line-height: 2.15; }
+.eyewear-hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 22px; margin-top: 28px; }
+.eyewear-primary-action { min-height: 48px; padding: 0 21px; display: inline-flex; align-items: center; gap: 10px; border-radius: 99px; background: #263d34; color: #faf8f1; font-size: 11px; font-weight: 700; transition: background .22s,transform .22s,box-shadow .22s; }
+.eyewear-primary-action:hover { background: #92784e; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(41,55,42,.16); }
+.eyewear-primary-action svg:last-child { margin-inline-start: 8px; }
+.eyewear-secondary-action { color: #42584e; font-size: 11px; font-weight: 700; border-bottom: 1px solid rgba(146,120,78,.6); padding: 7px 0; }
+.eyewear-hero-signature { display: flex; align-items: center; gap: 13px; margin-top: 42px; color: #718077; font: 9px Arial,sans-serif; letter-spacing: .08em; }
+.eyewear-hero-signature span { display: inline-flex; align-items: center; gap: 7px; }
+.eyewear-hero-signature svg { color: #9c8055; }
+.eyewear-hero-signature i { width: 24px; height: 1px; background: #b8aa91; }
+.eyewear-hero-visual { position: relative; min-height: 480px; overflow: hidden; background: #b6aa97; }
+.eyewear-hero-photo { object-fit: cover; object-position: 52% 24%; transition: transform 1.1s cubic-bezier(.2,.7,.2,1); }
+.eyewear-hero:hover .eyewear-hero-photo { transform: scale(1.035); }
+.eyewear-hero-image-shade { position: absolute; inset: 0; background: linear-gradient(180deg,rgba(25,31,27,.02) 45%,rgba(23,31,26,.46)),linear-gradient(90deg,rgba(239,228,207,.18),transparent 42%); pointer-events: none; }
+.eyewear-image-index { position: absolute; inset-block-start: 25px; inset-inline-end: 26px; display: flex; align-items: center; gap: 15px; color: #fff8e9; font: 9px Arial,sans-serif; letter-spacing: .16em; }
+.eyewear-image-index strong { padding: 7px 9px; border: 1px solid rgba(255,255,255,.55); border-radius: 2px; font-weight: 400; }
+.eyewear-hero-stamp { position: absolute; inset-inline-start: 25px; inset-block-end: 28px; display: flex; flex-direction: column; gap: 5px; color: #fffaf0; }
+.eyewear-hero-stamp span { font: 17px Georgia,serif; letter-spacing: .13em; }
+.eyewear-hero-stamp small { font-size: 9px; color: rgba(255,250,240,.8); }
+.eyewear-hero-foot { position: absolute; z-index: 3; inset-inline: 0; inset-block-end: 0; padding: 13px clamp(38px,5.8vw,88px); display: flex; justify-content: space-between; gap: 12px; color: rgba(45,59,50,.65); font: 8px Arial,sans-serif; letter-spacing: .15em; pointer-events: none; }
+.eyewear-hero-copy { padding-bottom: 65px; }
+
+@media (max-width: 980px) {
+  .catalog-filter-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .eyewear-page.page-wrap { width: min(100% - 38px,1480px); }
+  .eyewear-hero { grid-template-columns: minmax(0,1fr) minmax(310px,.9fr); min-height: 430px; }
+  .eyewear-hero-visual { min-height: 430px; }
+  .eyewear-hero-copy { padding: 40px; padding-bottom: 62px; }
+}
+@media (max-width: 700px) {
+  .catalog-control-panel { margin-bottom: 18px; padding: 12px; border-radius: 15px; }
+  .catalog-filter-heading { margin-bottom: 10px; }
+  .catalog-filter-title { gap: 7px; font-size: 11px; }
+  .catalog-filter-title > span { font-size: 9px; }
+  .catalog-clear-filters { font-size: 9px; }
+  .filter-mobile-trigger { min-height: 33px; padding: 0 10px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface-2); color: var(--text); font-size: 9px; }
+  .filter-mobile-trigger > span { min-width: 16px; height: 16px; display: grid; place-items: center; border-radius: 50%; background: var(--gold); color: #fff; font-size: 8px; }
+  .catalog-filter-grid { display: none; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+  .catalog-filter-grid.is-open { display: grid; }
+  .catalog-filter-field > span, .price-range-heading > span { font-size: 9px; }
+  .catalog-filter-field .custom-select-trigger { min-height: 37px; padding-inline: 9px; font-size: 9px; }
+  .price-range-field { grid-column: span 2; }
+  .price-range-heading strong { font-size: 9px; }
+  .explore-toolbar { margin-top: 10px; padding-top: 10px; gap: 7px; }
+  .explore-toolbar .search-field { height: 39px; padding-inline: 10px; gap: 7px; }
+  .explore-toolbar .search-field input { font-size: 10px; }
+  .explore-toolbar .sort-select { flex: 0 0 128px; }
+  .explore-toolbar .sort-select .custom-select-trigger { min-height: 39px; padding-inline: 8px; font-size: 9px; }
+  .product-card-traits { font-size: 8px; }
+  .eyewear-page.page-wrap { width: calc(100% - 28px); padding-block: 19px 60px; }
+  .eyewear-hero { grid-template-columns: 1fr; grid-template-rows: auto minmax(270px,72vw); min-height: 0; margin-bottom: 17px; }
+  .eyewear-hero-copy { grid-row: 1; padding: 28px 22px 25px; }
+  .eyewear-hero-kicker { font-size: 8px; }
+  .eyewear-hero-copy h1 { margin: 14px 0 10px; font-size: 39px; }
+  html[dir="rtl"] .eyewear-hero-copy h1 { font-size: 30px; line-height: 1.55; }
+  .eyewear-hero-copy > p { font-size: 10px; line-height: 2; }
+  .eyewear-hero-actions { margin-top: 17px; gap: 12px; }
+  .eyewear-primary-action { min-height: 42px; padding-inline: 14px; font-size: 9px; }
+  .eyewear-secondary-action { font-size: 9px; }
+  .eyewear-hero-signature { margin-top: 20px; font-size: 8px; }
+  .eyewear-hero-visual { grid-row: 2; min-height: 0; }
+  .eyewear-image-index { inset-block-start: 15px; inset-inline-end: 14px; font-size: 7px; }
+  .eyewear-hero-stamp { inset-inline-start: 16px; inset-block-end: 18px; }
+  .eyewear-hero-stamp span { font-size: 14px; }
+  .eyewear-hero-foot { display: none; }
+  .custom-select-trigger { min-height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .custom-select-menu { animation: none; }
+  .eyewear-hero-photo, .eyewear-primary-action, .custom-select-trigger { transition: none; }
+}
+
+.main-nav .nav-finder { min-height: 40px; padding: 10px 20px; justify-content: center; gap: 8px; }
+
+.store-quality-field .custom-select-trigger, .checkout-select-field .custom-select-trigger, .account-select-field .custom-select-trigger, .auth-select-field .custom-select-trigger, .contact-select-field .custom-select-trigger, .editor-select-field .custom-select-trigger { width: 100%; }
+.store-quality-field { display:flex;flex-direction:column;gap:7px; }
+.profile-edit-form .custom-select-trigger, .auth-form .custom-select-trigger, .contact-form .custom-select-trigger, .checkout-steps .custom-select-trigger { min-height:43px; }
+.admin-form-dialog .editor-select-field { margin-block: 12px; }
+.table-toolbar > .custom-select { min-width: 165px; }
+.admin-status-select { z-index: 1; }
+@media (max-width: 700px) {
+  .main-nav .nav-finder { min-height: 42px; padding: 10px 18px; }
+}
+
+/* Keyboard focus remains visible on custom dropdown controls. */
+.custom-select-trigger:focus-visible, .custom-select-option:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }

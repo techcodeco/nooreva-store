@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { ArrowUpLeft, ArrowUpRight, Check, ChevronLeft, ChevronRight, ScanEye } from 'lucide-react';
 import type { Product } from '@/types';
+import { localizeFrameShape } from '@/lib/product-localization';
 
 type StandProduct = Pick<Product, 'id' | 'slug' | 'title' | 'subtitle' | 'brandName' | 'frameShape' | 'images'>;
 
@@ -97,7 +98,7 @@ export function InteractiveProductStand({ products, locale }: { products: Produc
             <span><ScanEye size={14} /> {fa ? 'نمای نزدیک' : 'CLOSE-UP VIEW'}</span>
           </div>
           <div className="wall-display-detail-copy" key={`copy-${selected.id}`}>
-            <small>{selected.brandName} / {selected.frameShape || (fa ? 'عینک' : 'EYEWEAR')}</small>
+            <small>{selected.brandName} / {selected.frameShape ? localizeFrameShape(selected.frameShape, locale) : (fa ? 'عینک' : 'EYEWEAR')}</small>
             <h3>{selected.title[locale]}</h3>
             <p>{selected.subtitle[locale]}</p>
             <Link href={`/${locale}/product/${selected.slug}`} className="wall-display-product-link">

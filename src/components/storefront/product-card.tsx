@@ -5,6 +5,7 @@ import { Heart, ArrowUpLeft, GitCompareArrows, ScanFace } from 'lucide-react';
 import { memo } from 'react';
 import type { Product } from '@/types';
 import { formatToman } from '@/lib/format';
+import { localizeColor, localizeFrameShape } from '@/lib/product-localization';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { toggleComparison, toggleWishlist } from '@/store/features/shopping/shoppingSlice';
 
@@ -32,7 +33,8 @@ function ProductCardView({ product, locale }: { product: Product; locale: 'fa'|'
       <div className="product-card-meta"><span>{product.brandName}</span><span>★ {product.rating.toFixed(1)}</span></div>
       <Link href={`/${locale}/product/${product.slug}`} className="product-title">{title}</Link>
       <p>{subtitle}</p>
-      <div className="product-card-bottom"><strong>{formatToman(product.price, locale)}</strong><div className="swatches">{product.variants.slice(0, 4).map((variant) => <i key={variant.id} style={{ background: variant.colorHex }} title={variant.colorName[locale]}/>)}</div></div>
+      {(product.frameShape && product.frameShape !== '—' || (product.lensColors?.length ?? 0) > 0) && <div className="product-card-traits">{product.frameShape && product.frameShape !== '—' && <span>{localizeFrameShape(product.frameShape, locale)}</span>}{(product.lensColors ?? []).length > 0 && <span>{product.lensColors?.map((color) => localizeColor(color, locale)).join(locale === 'fa' ? '، ' : ' · ')}</span>}</div>}
+      <div className="product-card-bottom"><strong>{formatToman(product.price, locale)}</strong><div className="swatches">{product.variants.slice(0, 4).map((variant) => <i key={variant.id} style={{ background: variant.colorHex }} title={variant.colorName[locale]} aria-label={variant.colorName[locale]}/>)}</div></div>
     </div>
   </article>;
 }

@@ -8,6 +8,7 @@ import { ProductCard } from '@/components/storefront/product-card';
 import { ProductGallery } from '@/components/storefront/product-gallery';
 import { ProductReviews } from '@/components/storefront/product-reviews';
 import type { Locale } from '@/types';
+import { localizeAudience, localizeColor, localizeFaceShape, localizeFrameShape, localizeSpecValue } from '@/lib/product-localization';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://noreva.example';
 
@@ -70,6 +71,11 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     }
   };
 
+  const specEntries: Array<[string, string | number | string[]]> = Object.entries(product.specs)
+    .filter((entry): entry is [string, string | number | string[]] => entry[1] !== undefined);
+  if (product.frameShape && product.frameShape !== '—') specEntries.push(['frameShape', product.frameShape]);
+  if (product.lensColors?.length) specEntries.push(['lensColors', product.lensColors]);
+
   return (
     <div className="page-wrap product-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd).replace(/</g, '\\u003c') }}/>
@@ -87,17 +93,18 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </div>
           <div className="product-fit-notes">
             <span>{fa ? 'مناسب برای' : 'Designed for'}</span>
-            <strong>{product.audience === 'women' ? (fa ? 'زنانه' : 'Women') : product.audience === 'men' ? (fa ? 'مردانه' : 'Men') : 'Unisex'}</strong>
-            <small>{fa ? 'فرم‌های پیشنهادی صورت: ' : 'Suggested face shapes: '}{product.suitableFaceShapes.length ? product.suitableFaceShapes.join(' · ') : (fa ? 'بدون محدودیت تعریف‌شده' : 'Not specified')}</small>
+            <strong>{localizeAudience(product.audience, locale)}</strong>
+            <small>{fa ? 'فرم‌های پیشنهادی صورت: ' : 'Suggested face shapes: '}{product.suitableFaceShapes.length ? product.suitableFaceShapes.map((shape) => localizeFaceShape(shape, locale)).join(' · ') : (fa ? 'بدون محدودیت تعریف‌شده' : 'Not specified')}</small>
           </div>
           <div className="product-specs">
             <h3>{fa ? 'مشخصات فنی' : 'Specifications'}</h3>
-            {Object.entries(product.specs).filter(([, value]) => value !== undefined).map(([key, value]) => {
+            {specEntries.map(([key, value]) => {
+
               const labels: Record<string, { fa: string; en: string }> = {
-                lensWidth: { fa: 'عرض عدسی', en: 'Lens width' }, lensHeight: { fa: 'ارتفاع عدسی', en: 'Lens height' }, bridgeWidth: { fa: 'عرض پل بینی', en: 'Bridge width' }, templeLength: { fa: 'طول دسته', en: 'Temple length' }, frameWidth: { fa: 'عرض کلی فریم', en: 'Frame width' }, weight: { fa: 'وزن', en: 'Weight' }, frameMaterial: { fa: 'جنس فریم', en: 'Frame material' }, lensMaterial: { fa: 'جنس لنز', en: 'Lens material' }, hingeType: { fa: 'نوع لولا', en: 'Hinge type' }, lensFeatures: { fa: 'ویژگی‌های لنز', en: 'Lens features' }, uvProtection: { fa: 'محافظت UV', en: 'UV protection' }
+                lensWidth: { fa: 'عرض عدسی', en: 'Lens width' }, lensHeight: { fa: 'ارتفاع عدسی', en: 'Lens height' }, bridgeWidth: { fa: 'عرض پل بینی', en: 'Bridge width' }, templeLength: { fa: 'طول دسته', en: 'Temple length' }, frameWidth: { fa: 'عرض کلی فریم', en: 'Frame width' }, weight: { fa: 'وزن', en: 'Weight' }, frameMaterial: { fa: 'جنس فریم', en: 'Frame material' }, lensMaterial: { fa: 'جنس لنز', en: 'Lens material' }, hingeType: { fa: 'نوع لولا', en: 'Hinge type' }, lensFeatures: { fa: 'ویژگی‌های لنز', en: 'Lens features' }, uvProtection: { fa: 'محافظت UV', en: 'UV protection' }, frameShape: { fa: 'نوع فریم', en: 'Frame shape' }, lensColors: { fa: 'رنگ لنز', en: 'Lens colours' }
               };
               const unit = ['lensWidth','lensHeight','bridgeWidth','templeLength','frameWidth'].includes(key) ? ' mm' : key === 'weight' ? ' g' : '';
-              return <div key={key}><span>{labels[key]?.[locale] ?? key}</span><strong>{Array.isArray(value) ? value.join(', ') : `${String(value)}${unit}`}</strong></div>;
+              return <div key={key}><span>{labels[key]?.[locale] ?? key}</span><strong>{key === 'frameShape' ? localizeFrameShape(String(value), locale) : key === 'lensColors' ? (value as string[]).map((color) => localizeColor(color, locale)).join(fa ? '، ' : ', ') : `${localizeSpecValue(key, value, locale)}${unit}`}</strong></div>;
             })}
           </div>
         </div>

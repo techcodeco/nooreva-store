@@ -8,6 +8,7 @@ import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { productRemoved, productStatusChanged, productPatched, variantStockChanged, productSelectors } from '@/store/features/products/productsSlice';
 import { formatToman } from '@/lib/format';
 import type { Locale, Product } from '@/types';
+import { CustomSelect } from '@/components/ui/custom-select';
 
 export function ProductsTable({ locale }: { locale: Locale }) {
   const fa = locale === 'fa';
@@ -42,12 +43,12 @@ export function ProductsTable({ locale }: { locale: Locale }) {
     <div className="admin-card table-card">
       <div className="table-toolbar">
         <label className="admin-search"><Search size={15}/><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={fa ? 'جست‌وجوی محصول یا برند' : 'Search products or brands'}/></label>
-        <select value={filter} onChange={(event) => setFilter(event.target.value)}>
-          <option value="all">{fa ? 'همه وضعیت‌ها' : 'All statuses'}</option>
-          <option value="published">{fa ? 'منتشرشده' : 'Published'}</option>
-          <option value="draft">{fa ? 'پیش‌نویس' : 'Draft'}</option>
-          <option value="out-of-stock">{fa ? 'ناموجود' : 'Out of stock'}</option>
-        </select>
+        <CustomSelect ariaLabel={fa ? 'وضعیت محصولات' : 'Product status'} value={filter} onChange={setFilter} className="admin-table-select" options={[
+          { value: 'all', label: fa ? 'همه وضعیت‌ها' : 'All statuses' },
+          { value: 'published', label: fa ? 'منتشرشده' : 'Published' },
+          { value: 'draft', label: fa ? 'پیش‌نویس' : 'Draft' },
+          { value: 'out-of-stock', label: fa ? 'ناموجود' : 'Out of stock' },
+        ]}/>
         <Link href={`/${locale}/admin/products/new`} className="button button-dark"><Plus size={16}/>{fa ? 'افزودن محصول' : 'Add product'}</Link>
       </div>
       <div className="responsive-table">
@@ -62,7 +63,7 @@ export function ProductsTable({ locale }: { locale: Locale }) {
                 <td><button className="stock-manage-button" onClick={() => openStockEditor(product)}><Boxes size={14}/><strong>{totalStock.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')}</strong><small>{fa ? 'مدیریت رنگ‌ها' : 'Manage variants'}</small></button></td>
                 <td><span className="table-stat"><Eye size={14}/>{product.views.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')}</span></td>
                 <td><span className="table-stat"><MessageSquare size={14}/>{product.comments}</span></td>
-                <td><select className="status-select" value={product.status} onChange={(event) => dispatch(productStatusChanged({ id: product.id, status: event.target.value as Product['status'] }))}><option value="published">{fa ? 'منتشرشده' : 'Published'}</option><option value="draft">{fa ? 'پیش‌نویس' : 'Draft'}</option><option value="out-of-stock">{fa ? 'ناموجود' : 'Out of stock'}</option></select></td>
+                <td><CustomSelect ariaLabel={fa ? `وضعیت ${product.title.fa}` : `${product.title.en} status`} value={product.status} className="admin-status-select" onChange={(value) => dispatch(productStatusChanged({ id: product.id, status: value as Product['status'] }))} options={[{value:'published',label:fa?'منتشرشده':'Published'},{value:'draft',label:fa?'پیش‌نویس':'Draft'},{value:'out-of-stock',label:fa?'ناموجود':'Out of stock'}]}/></td>
                 <td><div className="row-actions"><Link href={`/${locale}/admin/products/${product.id}/edit`} aria-label={fa ? 'ویرایش' : 'Edit'}><Pencil size={15}/></Link><button onClick={() => setConfirm(product.id)} aria-label={fa ? 'حذف' : 'Delete'}><Trash2 size={15}/></button><Link href={`/${locale}/product/${product.slug}`} target="_blank" aria-label={fa ? 'مشاهده' : 'View'}><ExternalLink size={15}/></Link></div></td>
               </tr>;
             })}
