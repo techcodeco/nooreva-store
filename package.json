@@ -1,11 +1,11 @@
 {
   "name": "noreva-store",
-  "version": "4.4.7",
+  "version": "4.4.8",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "dev": "node ./node_modules/next/dist/bin/next dev",
+    "build": "node ./node_modules/next/dist/bin/next build",
+    "start": "node ./node_modules/next/dist/bin/next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "predev": "node scripts/copy-mediapipe-wasm.mjs",
@@ -25,7 +25,8 @@
     "test:face-finder-arrow-style": "node --test tests/face-finder-arrow-style.test.mjs",
     "test:face-finder-voice-copy": "node --test tests/face-finder-voice-copy.test.mjs",
     "test:catalog-experience": "node --experimental-strip-types --test tests/storefront-catalog-experience.test.mjs",
-    "test:eyewear-entry": "node --test tests/eyewear-boutique-entry.test.mjs"
+    "test:eyewear-entry": "node --test tests/eyewear-boutique-entry.test.mjs",
+    "verify:next-cli": "node -e \"const fs=require('node:fs'); const p='./node_modules/next/dist/bin/next'; if(!fs.existsSync(p)){console.error('Next.js CLI was not found at '+p); process.exit(1)} console.log('Next.js JavaScript CLI is present.')\""
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "1.2.3",
