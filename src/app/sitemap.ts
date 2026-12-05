@@ -3,7 +3,7 @@ import { mockProducts } from '@/data/mock/products';
 import { mockBrands, mockArticles } from '@/data/mock/content';
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = process.env.NEXT_PUBLIC_SITE_URL || 'https://noreva.example';
-  const staticPaths = ['', '/explore', '/brands', '/stands', '/services', '/privacy', '/terms', '/contact-lenses', '/accessories', '/eyewear', '/lens-care', '/journal', '/faq', '/contact', '/find-your-frame', '/virtual-store'];
+  const staticPaths = ['', '/brands', '/stands', '/services', '/privacy', '/terms', '/contact-lenses', '/accessories', '/eyewear', '/lens-care', '/journal', '/faq', '/contact', '/find-your-frame', '/virtual-store'];
   const entries: MetadataRoute.Sitemap = [];
   for (const locale of ['fa','en']) {
     staticPaths.forEach((path)=>entries.push({ url: `${base}/${locale}${path}`, lastModified: new Date(), changeFrequency: path===''?'weekly':'monthly', priority: path===''?1:.7 }));

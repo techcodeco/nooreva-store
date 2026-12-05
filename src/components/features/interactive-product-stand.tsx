@@ -34,7 +34,7 @@ export function InteractiveProductStand({ products, locale }: { products: Produc
         <div>
           <span className="section-kicker">NOORÉVA / THE SIGNATURE WALL</span>
           <h2 id="wall-display-title">{fa ? 'ویترین امضای نوروا' : 'The NOORÉVA signature wall'}</h2>
-          <p>{fa ? 'هر فریم در یک جایگاه اختصاصی؛ انتخاب کن و از نزدیک جزئیات طراحی‌اش را ببین.' : 'Every frame has its own considered place. Select one to explore its design up close.'}</p>
+          <p>{fa ? 'هر فریم در یک جایگاه اختصاصی؛ انتخاب کن و از نزدیک جزئیات طراحی‌اش را ببین.' : 'A considered frame for every point of view. Select one to explore its details.'}</p>
         </div>
         <div className="wall-display-edition">
           <span>01—{String(items.length).padStart(2, '0')}</span>
@@ -48,7 +48,7 @@ export function InteractiveProductStand({ products, locale }: { products: Produc
             <span>NOORÉVA</span>
             <span>{fa ? 'مجموعه منتخب · ۲۰۲۶' : 'THE FRAME EDIT · 2026'}</span>
           </div>
-          <div className="wall-display-bays">
+          <div className="wall-display-bays" data-count={items.length}>
             {items.map((item, index) => {
               const active = item.id === selected.id;
               return (
@@ -89,9 +89,27 @@ export function InteractiveProductStand({ products, locale }: { products: Produc
         </div>
 
         <aside className="wall-display-detail" aria-live="polite" aria-atomic="true">
-          <div className="wall-display-detail-top">
-            <span>{fa ? 'فریم انتخاب‌شده' : 'SELECTED FRAME'}</span>
-            <span>{String(selectedIndex + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}</span>
+          <div className="wall-display-detail-head">
+            <div className="wall-display-detail-top">
+              <span>{fa ? 'فریم انتخاب‌شده' : 'SELECTED FRAME'}</span>
+              <span>{String(selectedIndex + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}</span>
+            </div>
+            <div className="wall-display-controls">
+              <button type="button" onClick={() => moveSelection(-1)} aria-label={fa ? 'فریم قبلی' : 'Previous frame'}><PreviousIcon size={18} /></button>
+              <div className="wall-display-progress" aria-label={`${selectedIndex + 1} / ${items.length}`}>
+                {items.map((item, index) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setSelectedId(item.id)}
+                    className={index === selectedIndex ? 'is-active' : ''}
+                    aria-label={`${fa ? 'فریم' : 'Frame'} ${index + 1}`}
+                    aria-current={index === selectedIndex ? 'true' : undefined}
+                  />
+                ))}
+              </div>
+              <button type="button" onClick={() => moveSelection(1)} aria-label={fa ? 'فریم بعدی' : 'Next frame'}><NextIcon size={18} /></button>
+            </div>
           </div>
           <div className="wall-display-detail-image" key={selected.id}>
             <Image src={selected.images[0]} alt={selected.title[locale]} fill sizes="(max-width: 700px) 80vw, 28vw" />
@@ -105,25 +123,9 @@ export function InteractiveProductStand({ products, locale }: { products: Produc
               {fa ? 'مشاهده جزئیات فریم' : 'Discover this frame'} <DetailArrow size={16} />
             </Link>
           </div>
-          <div className="wall-display-controls">
-            <button type="button" onClick={() => moveSelection(-1)} aria-label={fa ? 'فریم قبلی' : 'Previous frame'}><PreviousIcon size={18} /></button>
-            <div className="wall-display-progress" aria-label={`${selectedIndex + 1} / ${items.length}`}>
-              {items.map((item, index) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setSelectedId(item.id)}
-                  className={index === selectedIndex ? 'is-active' : ''}
-                  aria-label={`${fa ? 'فریم' : 'Frame'} ${index + 1}`}
-                  aria-current={index === selectedIndex ? 'true' : undefined}
-                />
-              ))}
-            </div>
-            <button type="button" onClick={() => moveSelection(1)} aria-label={fa ? 'فریم بعدی' : 'Next frame'}><NextIcon size={18} /></button>
-          </div>
         </aside>
       </div>
-      <p className="wall-display-footnote">{fa ? 'ویترین از تصاویر محلی محصولات استفاده می‌کند و برای تعامل با آن نیازی به بارگذاری صحنه سه‌بعدی سنگین نیست.' : 'The display uses local product photography and does not load a heavy 3D scene.'}</p>
+      <p className="wall-display-footnote">{fa ? 'هر فریم، با دقت انتخاب شده تا جزئیاتش را از نزدیک کشف کنی.' : 'A considered selection, made to be explored up close.'}</p>
     </section>
   );
 }

@@ -8,6 +8,7 @@ import {
   ScanFace, ShieldCheck, Sparkles, Truck
 } from 'lucide-react';
 import type { Product } from '@/types';
+import type { StorefrontAvailability } from '@/types/storefront';
 import { CinematicEntrance } from './cinematic-entrance';
 import { ProductCard } from './product-card';
 import { InteractiveProductStand } from '@/components/features/interactive-product-stand';
@@ -54,7 +55,7 @@ function FrameSilhouette({ type }: { type: FrameType }) {
   );
 }
 
-export function ModernHome({ locale, products }: { locale: Locale; products: Product[] }) {
+export function ModernHome({ locale, products, storefrontAvailability = { status: 'open' } }: { locale: Locale; products: Product[]; storefrontAvailability?: StorefrontAvailability }) {
   const fa = locale === 'fa';
   const [shapeIndex, setShapeIndex] = useState(0);
   const [activeTab, setActiveTab] = useState<'all' | 'sun' | 'optical' | 'new'>('all');
@@ -75,7 +76,10 @@ export function ModernHome({ locale, products }: { locale: Locale; products: Pro
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-revealed');
-          observer.unobserve(entry.target);
+        } else {
+          // Remove the reveal state when a section leaves the viewport so its
+          // entrance animation can replay the next time the visitor reaches it.
+          entry.target.classList.remove('is-revealed');
         }
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
@@ -92,7 +96,7 @@ export function ModernHome({ locale, products }: { locale: Locale; products: Pro
   ] as const;
 
   const categories = [
-    { title: fa ? 'عینک آفتابی' : 'Sunglasses', sub: fa ? 'برای نور و حرکت' : 'Made for brighter days', href: `/${locale}/explore?category=eyewear`, image: '/images/products/nooreva-studio.webp', tint: 'coral', mark: '01' },
+    { title: fa ? 'عینک آفتابی' : 'Sunglasses', sub: fa ? 'برای نور و حرکت' : 'Made for brighter days', href: `/${locale}/eyewear`, image: '/images/products/nooreva-studio.webp', tint: 'coral', mark: '01' },
     { title: fa ? 'فریم طبی' : 'Optical frames', sub: fa ? 'دید واضح، استایل شخصی' : 'Clarity with character', href: `/${locale}/eyewear`, image: '/images/products/nooreva-gold-round.webp', tint: 'mint', mark: '02' },
     { title: fa ? 'لنز تماسی' : 'Contact lenses', sub: fa ? 'رنگ و وضوح در انتخاب تو' : 'A different point of view', href: `/${locale}/contact-lenses`, image: '/images/products/aura-contact-hazel.svg', tint: 'lilac', mark: '03' },
     { title: fa ? 'اکسسوری و مراقبت' : 'Accessories & care', sub: fa ? 'جزئیات کوچک، تفاوت بزرگ' : 'The details that matter', href: `/${locale}/accessories`, image: '/images/products/nooreva-case.svg', tint: 'sand', mark: '04' },
@@ -100,7 +104,7 @@ export function ModernHome({ locale, products }: { locale: Locale; products: Pro
 
   return (
     <>
-      <CinematicEntrance locale={locale} />
+      <CinematicEntrance locale={locale} availability={storefrontAvailability} />
       <main className="modern-storefront">
         <div className="motion-marquee" aria-label={fa ? 'دنیای نوروا' : 'The NOORÉVA edit'}>
           <div className="motion-marquee-track">
@@ -114,7 +118,7 @@ export function ModernHome({ locale, products }: { locale: Locale; products: Pro
             <h1>{fa ? <>ببین <em>متفاوت‌تر.</em><br/>انتخاب کن هوشمندانه‌تر.</> : <>See things<br/><em>differently.</em></>}</h1>
             <p>{fa ? 'از فریم‌های روزمره تا انتخاب‌های خاص؛ عینکی پیدا کن که فقط برای تو ساخته شده به نظر برسد.' : 'From everyday icons to statement frames, discover the pair that feels unmistakably you.'}</p>
             <div className="modern-hero-actions">
-              <Link href={`/${locale}/explore`} className="button button-accent">{fa ? 'مشاهده مجموعه' : 'Explore collection'} <ArrowUpLeft size={17}/></Link>
+              <Link href={`/${locale}/eyewear`} className="button button-accent">{fa ? 'مشاهده مجموعه' : 'Explore collection'} <ArrowUpLeft size={17}/></Link>
               <Link href={`/${locale}/find-your-frame`} className="modern-quiet-link"><ScanFace size={17}/>{fa ? 'پیدا کردن فریم مناسب من' : 'Find my perfect frame'}</Link>
             </div>
             <div className="modern-hero-proof"><span><b>4.9/5</b> {fa ? 'رضایت مشتریان' : 'client rating'}</span><i/><span>{fa ? 'انتخاب‌شده با دقت' : 'Thoughtfully curated'}</span></div>
@@ -139,10 +143,10 @@ export function ModernHome({ locale, products }: { locale: Locale; products: Pro
         <section className="quick-discovery-strip" data-reveal aria-label={fa ? 'کشف سریع محصولات' : 'Quick product discovery'}>
           <span className="quick-discovery-label">{fa ? 'دنبال چی هستی؟' : 'I AM LOOKING FOR'}</span>
           <div className="quick-discovery-links">
-            <Link href={`/${locale}/explore?frame=Aviator`}>{fa ? 'فریم خلبانی' : 'Aviator frames'} <i>↗</i></Link>
-            <Link href={`/${locale}/explore?feature=Polarized`}>{fa ? 'عدسی پلاریزه' : 'Polarized lenses'} <i>↗</i></Link>
-            <Link href={`/${locale}/explore?feature=Photochromic`}>{fa ? 'فوتوکرومیک' : 'Photochromic'} <i>↗</i></Link>
-            <Link href={`/${locale}/explore?category=accessory`}>{fa ? 'اکسسوری' : 'Accessories'} <i>↗</i></Link>
+            <Link href={`/${locale}/eyewear?frame=Aviator`}>{fa ? 'فریم خلبانی' : 'Aviator frames'} <i>↗</i></Link>
+            <Link href={`/${locale}/eyewear?feature=Polarized`}>{fa ? 'عدسی پلاریزه' : 'Polarized lenses'} <i>↗</i></Link>
+            <Link href={`/${locale}/eyewear?feature=Photochromic`}>{fa ? 'فوتوکرومیک' : 'Photochromic'} <i>↗</i></Link>
+            <Link href={`/${locale}/accessories`}>{fa ? 'اکسسوری' : 'Accessories'} <i>↗</i></Link>
             <Link href={`/${locale}/find-your-frame`}>{fa ? 'پیشنهاد برای فرم صورتم' : 'For my face shape'} <i>↗</i></Link>
           </div>
         </section>
@@ -150,13 +154,15 @@ export function ModernHome({ locale, products }: { locale: Locale; products: Pro
         <section className="category-explorer section-wrap" data-reveal>
           <div className="modern-section-heading">
             <div><span className="modern-kicker"><i/> {fa ? 'از کجا شروع کنیم؟' : 'FIND YOUR WAY'}</span><h2>{fa ? 'دنیای عینک، به سبک تو' : 'Your eyewear world, your way'}</h2></div>
-            <Link href={`/${locale}/explore`} className="modern-arrow-link">{fa ? 'همه دسته‌بندی‌ها' : 'All categories'} <ArrowUpLeft size={17}/></Link>
+            <Link href={`/${locale}/eyewear`} className="modern-arrow-link">{fa ? 'همه دسته‌بندی‌ها' : 'All categories'} <ArrowUpLeft size={17}/></Link>
           </div>
           <div className="category-card-grid">
             {categories.map((item, index) => <Link href={item.href} className={`category-feature-card ${item.tint}`} key={item.title} style={{'--card-order': index} as CSSProperties & { '--card-order': number }}>
-              <span className="category-card-number">{item.mark} / NOORÉVA</span>
-              <div className="category-card-image"><Image src={item.image} alt="" fill sizes="(max-width: 650px) 46vw, 25vw"/></div>
-              <div className="category-card-copy"><span>{item.sub}</span><h3>{item.title}</h3><i><ArrowUpLeft size={17}/></i></div>
+              <div className="category-card-depth">
+                <span className="category-card-number">{item.mark} / NOORÉVA</span>
+                <div className="category-card-image"><Image src={item.image} alt="" fill sizes="(max-width: 650px) 46vw, 25vw"/></div>
+                <div className="category-card-copy"><span>{item.sub}</span><h3>{item.title}</h3><i><ArrowUpLeft size={17}/></i></div>
+              </div>
             </Link>)}
           </div>
         </section>
@@ -167,7 +173,7 @@ export function ModernHome({ locale, products }: { locale: Locale; products: Pro
             <div className="shape-arrows"><button onClick={() => setShapeIndex((v) => (v - 1 + shapes.length) % shapes.length)} aria-label={fa ? 'فرم قبلی' : 'Previous shape'}><ChevronRight size={19}/></button><button onClick={() => setShapeIndex((v) => (v + 1) % shapes.length)} aria-label={fa ? 'فرم بعدی' : 'Next shape'}><ChevronLeft size={19}/></button></div>
           </div>
           <div className="shape-stage">
-            {shapes.map((shape, index) => <Link key={shape.type} href={`/${locale}/explore?frame=${encodeURIComponent(shape.en)}`} className={`shape-tile ${shape.type} ${index === shapeIndex ? 'is-current' : ''}`} onMouseEnter={() => setShapeIndex(index)}>
+            {shapes.map((shape, index) => <Link key={shape.type} href={`/${locale}/eyewear?frame=${encodeURIComponent(shape.en)}`} className={`shape-tile ${shape.type} ${index === shapeIndex ? 'is-current' : ''}`} onMouseEnter={() => setShapeIndex(index)}>
               <span className="shape-tile-index">0{index + 1}</span><FrameSilhouette type={shape.type} /><strong>{fa ? shape.fa : shape.en}</strong><small>{shape.hint}</small><span className="shape-tile-arrow"><ArrowUpLeft size={17}/></span>
             </Link>)}
           </div>
@@ -177,24 +183,24 @@ export function ModernHome({ locale, products }: { locale: Locale; products: Pro
         <section className="products-edit section-wrap" data-reveal>
           <div className="modern-section-heading products-head">
             <div><span className="modern-kicker"><i/> {fa ? 'محبوب‌های نوروا' : 'THE PEOPLE’S PICKS'}</span><h2>{fa ? 'انتخاب‌هایی که دوستشان دارند' : 'Frames worth a second look'}</h2><p>{fa ? 'پرفروش‌ها و تازه‌رسیده‌های این روزهای بوتیک.' : 'Best-loved pieces and new arrivals from the boutique.'}</p></div>
-            <div className="products-head-actions"><div className="product-tabs" role="tablist" aria-label={fa ? 'فیلتر محصولات منتخب' : 'Featured product filters'}><button role="tab" aria-selected={activeTab === 'all'} className={activeTab === 'all' ? 'active' : ''} onClick={() => setActiveTab('all')}>{fa ? 'همه' : 'All'}</button><button role="tab" aria-selected={activeTab === 'sun'} className={activeTab === 'sun' ? 'active' : ''} onClick={() => setActiveTab('sun')}>{fa ? 'آفتابی' : 'Sunglasses'}</button><button role="tab" aria-selected={activeTab === 'optical'} className={activeTab === 'optical' ? 'active' : ''} onClick={() => setActiveTab('optical')}>{fa ? 'طبی' : 'Optical'}</button><button role="tab" aria-selected={activeTab === 'new'} className={activeTab === 'new' ? 'active' : ''} onClick={() => setActiveTab('new')}>{fa ? 'تازه‌رسیده' : 'New in'}</button></div><Link href={`/${locale}/explore`} className="modern-arrow-link">{fa ? 'مشاهده فروشگاه' : 'Shop all'} <ArrowUpLeft size={17}/></Link></div>
+            <div className="products-head-actions"><div className="product-tabs" role="tablist" aria-label={fa ? 'فیلتر محصولات منتخب' : 'Featured product filters'}><button role="tab" aria-selected={activeTab === 'all'} className={activeTab === 'all' ? 'active' : ''} onClick={() => setActiveTab('all')}>{fa ? 'همه' : 'All'}</button><button role="tab" aria-selected={activeTab === 'sun'} className={activeTab === 'sun' ? 'active' : ''} onClick={() => setActiveTab('sun')}>{fa ? 'آفتابی' : 'Sunglasses'}</button><button role="tab" aria-selected={activeTab === 'optical'} className={activeTab === 'optical' ? 'active' : ''} onClick={() => setActiveTab('optical')}>{fa ? 'طبی' : 'Optical'}</button><button role="tab" aria-selected={activeTab === 'new'} className={activeTab === 'new' ? 'active' : ''} onClick={() => setActiveTab('new')}>{fa ? 'تازه‌رسیده' : 'New in'}</button></div><Link href={`/${locale}/eyewear`} className="modern-arrow-link">{fa ? 'مشاهده فروشگاه' : 'Shop all'} <ArrowUpLeft size={17}/></Link></div>
           </div>
-          <div className="product-grid modern-product-grid">{shownProducts.map((product) => <ProductCard key={product.id} product={product} locale={locale}/>)}</div>
+          <div className="product-grid modern-product-grid">{shownProducts.map((product, index) => <div className="modern-product-entry" key={`${activeTab}-${product.id}`} style={{ "--product-order": index } as CSSProperties & { "--product-order": number }}><ProductCard product={product} locale={locale}/></div>)}</div>
         </section>
 
         <section className="campaign-split section-wrap" data-reveal>
-          <div className="campaign-image"><Image src="/images/editorial/nooreva-model.webp" alt={fa ? 'استایل عینک نوروا' : 'NOORÉVA eyewear editorial'} fill sizes="(max-width: 760px) 100vw, 52vw"/><span className="campaign-sticker">STYLE<br/>NOT RULES</span></div>
+          <div className="campaign-image"><Image src="/images/editorial/nooreva-model.webp" alt={fa ? 'استایل عینک نوروا' : 'NOORÉVA eyewear editorial'} fill sizes="(max-width: 760px) 100vw, 52vw"/><span className="campaign-sticker" aria-label={fa ? "استایل، نه قانون" : "Style, not rules"}>{fa ? <>استایل،<br/>نه قانون</> : <>STYLE<br/>NOT RULES</>}</span></div>
           <div className="campaign-copy"><span className="modern-kicker"><i/> {fa ? 'استایل، فقط یک انتخاب نیست' : 'MORE THAN AN ACCESSORY'}</span><h2>{fa ? <>عینکی که<br/><em>داستان تو را بگوید.</em></> : <>A frame that<br/><em>speaks your language.</em></>}</h2><p>{fa ? 'به‌جای دنبال‌کردن ترندها، فرمی را پیدا کن که با چهره، شخصیت و روزمرگی تو هماهنگ باشد.' : 'Look beyond trends. Find a shape that works with your face, your character and your everyday.'}</p><Link href={`/${locale}/find-your-frame`} className="button button-dark">{fa ? 'راهنمای انتخاب فریم' : 'Find your fit'} <ArrowUpLeft size={17}/></Link><div className="campaign-counter"><b>NOORÉVA</b><span>02 / 04</span></div></div>
         </section>
 
         <div data-reveal><InteractiveProductStand locale={locale} products={eyewear.filter((p) => p.featured).slice(0, 6)}/></div>
 
         <section className="lens-feature-section section-wrap" data-reveal>
-          <div className="modern-section-heading"><div><span className="modern-kicker"><i/> {fa ? 'انتخاب دقیق‌تر' : 'DETAILS THAT MATTER'}</span><h2>{fa ? 'جزئیات عدسی را بشناس' : 'Get to know your lenses'}</h2><p>{fa ? 'فقط فریم مهم نیست؛ ویژگی عدسی تجربه دید تو را می‌سازد.' : 'The right lenses make the difference between looking good and seeing well.'}</p></div><Link href={`/${locale}/explore`} className="modern-arrow-link">{fa ? 'راهنمای عدسی' : 'Lens guide'} <ArrowUpLeft size={17}/></Link></div>
+          <div className="modern-section-heading"><div><span className="modern-kicker"><i/> {fa ? 'انتخاب دقیق‌تر' : 'DETAILS THAT MATTER'}</span><h2>{fa ? 'جزئیات عدسی را بشناس' : 'Get to know your lenses'}</h2><p>{fa ? 'فقط فریم مهم نیست؛ ویژگی عدسی تجربه دید تو را می‌سازد.' : 'The right lenses make the difference between looking good and seeing well.'}</p></div><Link href={`/${locale}/eyewear`} className="modern-arrow-link">{fa ? 'راهنمای عدسی' : 'Lens guide'} <ArrowUpLeft size={17}/></Link></div>
           <div className="lens-feature-grid">
-            <Link href={`/${locale}/explore?feature=Polarized`} className="lens-feature-card lens-polarized"><span>01 / POLARIZED</span><div className="lens-orb orb-one"/><h3>{fa ? 'پلاریزه' : 'Polarized'}</h3><p>{fa ? 'برای روزهای روشن و بازتاب کمتر' : 'For brighter days and reduced glare'}</p><ArrowUpLeft size={18}/></Link>
-            <Link href={`/${locale}/explore?feature=Photochromic`} className="lens-feature-card lens-photo"><span>02 / PHOTOCHROMIC</span><div className="lens-orb orb-two"/><h3>{fa ? 'فوتوکرومیک' : 'Photochromic'}</h3><p>{fa ? 'هماهنگ با تغییر نور محیط' : 'Adapts as the light changes'}</p><ArrowUpLeft size={18}/></Link>
-            <Link href={`/${locale}/explore?feature=Gradient`} className="lens-feature-card lens-gradient"><span>03 / GRADIENT</span><div className="lens-orb orb-three"/><h3>{fa ? 'گرادیانی' : 'Gradient'}</h3><p>{fa ? 'تعادل نور و جلوه‌ای متفاوت' : 'A softer transition of tint'}</p><ArrowUpLeft size={18}/></Link>
+            <Link href={`/${locale}/eyewear?feature=Polarized`} className="lens-feature-card lens-polarized"><span>01 / POLARIZED</span><div className="lens-orb orb-one"/><h3>{fa ? 'پلاریزه' : 'Polarized'}</h3><p>{fa ? 'برای روزهای روشن و بازتاب کمتر' : 'For brighter days and reduced glare'}</p><ArrowUpLeft size={18}/></Link>
+            <Link href={`/${locale}/eyewear?feature=Photochromic`} className="lens-feature-card lens-photo"><span>02 / PHOTOCHROMIC</span><div className="lens-orb orb-two"/><h3>{fa ? 'فوتوکرومیک' : 'Photochromic'}</h3><p>{fa ? 'هماهنگ با تغییر نور محیط' : 'Adapts as the light changes'}</p><ArrowUpLeft size={18}/></Link>
+            <Link href={`/${locale}/eyewear?feature=Gradient`} className="lens-feature-card lens-gradient"><span>03 / GRADIENT</span><div className="lens-orb orb-three"/><h3>{fa ? 'گرادیانی' : 'Gradient'}</h3><p>{fa ? 'تعادل نور و جلوه‌ای متفاوت' : 'A softer transition of tint'}</p><ArrowUpLeft size={18}/></Link>
           </div>
         </section>
 
@@ -209,7 +215,7 @@ export function ModernHome({ locale, products }: { locale: Locale; products: Pro
         <div data-reveal><JournalTeaser locale={locale}/></div>
 
         <section className="closing-cta section-wrap" data-reveal>
-          <div><span className="modern-kicker"><i/> NOORÉVA / YOUR NEXT FRAME</span><h2>{fa ? <>نگاه تازه‌ات<br/><em>از همین‌جا شروع می‌شود.</em></> : <>A new point of view<br/><em>starts right here.</em></>}</h2><p>{fa ? 'مجموعه را کشف کن و فریم بعدی‌ات را پیدا کن.' : 'Explore the edit and meet the frame you have been looking for.'}</p></div><Link href={`/${locale}/explore`} className="button button-accent">{fa ? 'شروع کشف' : 'Start exploring'} <ArrowUpLeft size={17}/></Link>
+          <div><span className="modern-kicker"><i/> NOORÉVA / YOUR NEXT FRAME</span><h2>{fa ? <>نگاه تازه‌ات<br/><em>از همین‌جا شروع می‌شود.</em></> : <>A new point of view<br/><em>starts right here.</em></>}</h2><p>{fa ? 'مجموعه را کشف کن و فریم بعدی‌ات را پیدا کن.' : 'Explore the edit and meet the frame you have been looking for.'}</p></div><Link href={`/${locale}/eyewear`} className="button button-accent">{fa ? 'شروع کشف' : 'Start exploring'} <ArrowUpLeft size={17}/></Link>
         </section>
       </main>
     </>

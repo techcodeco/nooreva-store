@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { Heart, ArrowUpLeft, GitCompareArrows, ScanFace, ShoppingBag, Minus, Plus, Tag } from 'lucide-react';
+import { Heart, ArrowUpLeft, GitCompareArrows, ScanFace, ShoppingBag, Minus, Plus, Tag, Truck } from 'lucide-react';
 import { memo, useEffect, useState } from 'react';
 import type { Product } from '@/types';
 import { formatToman } from '@/lib/format';
@@ -47,7 +47,8 @@ function ProductCardView({ product, locale }: { product: Product; locale: 'fa'|'
         {product.hoverImage && product.hoverImage !== product.images[0] && <Image src={product.hoverImage} alt={`${title} alternate view`} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" className="product-hover-image"/>}
       </Link>
       <div className="product-card-badges">
-        {discountPercent > 0 && <span className="product-discount-badge"><Tag size={11}/>{fa ? `${discountPercent}٪ تخفیف` : `${discountPercent}% OFF`}</span>}
+        {discountPercent > 0 && <span className="product-discount-badge"><Tag size={12}/>{fa ? `${discountPercent}٪ تخفیف` : `${discountPercent}% OFF`}</span>}
+        {product.fastShipping && <span className="product-fast-shipping-badge"><Truck size={12}/>{fa ? 'ارسال سریع' : 'Fast shipping'}</span>}
         {product.featured && <span className="product-badge">{fa ? 'انتخاب نوروا' : 'NOORÉVA edit'}</span>}
       </div>
       <button className={`product-favorite ${wished ? 'is-active' : ''}`} onClick={() => dispatch(toggleWishlist(product.id))} aria-label={fa ? 'افزودن به علاقه‌مندی‌ها' : 'Toggle wishlist'}><Heart size={17} fill={wished ? 'currentColor' : 'none'}/></button>

@@ -103,8 +103,8 @@ test('eyewear page uses a pinned double-door boutique entrance without photo or 
   assert.match(eyewearEntry, /از میان فرم‌ها، رنگ‌ها و جزئیاتی عبور کن/);
   assert.match(eyewearEntry, /Every glance tells a story that is yours/);
   assert.match(eyewearEntry, /Move through the shapes, colours and details/);
-  assert.match(eyewearEntry, /برای ورود، اسکرول کن/);
-  assert.match(eyewearEntry, /SCROLL TO STEP INSIDE/);
+  assert.match(eyewearEntry, /برای دیدن محصولات، اسکرول کن/);
+  assert.match(eyewearEntry, /SCROLL TO EXPLORE THE COLLECTION/);
   assert.match(eyewearEntry, /eyewear-entry-interior-message/);
   assert.match(eyewearEntry, /--entry-progress/);
   assert.doesNotMatch(eyewear, /nooreva-model\.webp|<Image\b|<Link\b/);

@@ -19,7 +19,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const cleanPath = pathname.replace(/^\/(fa|en)/, '') || '';
   const navItems = [
     { href: '', fa: 'خانه', en: 'Home' },
-    { href: '/explore', fa: 'فروشگاه', en: 'Shop' },
+    { href: '/eyewear', fa: 'فروشگاه', en: 'Shop' },
     { href: '/brands', fa: 'برندها', en: 'Brands' },
     { href: '/stands', fa: 'استند منتخب', en: 'The stand' },
     { href: '/contact-lenses', fa: 'لنز تماسی', en: 'Contact lenses' },
@@ -29,6 +29,8 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   if (pathname.includes('/admin')) return null;
 
   const active = (href: string) => href === '' ? cleanPath === '' : cleanPath.startsWith(href);
+  const shopActive = ['/eyewear', '/contact-lenses', '/accessories'].some((path) => cleanPath.startsWith(path));
+  const closeShopMenu = () => { setShopOpen(false); setMenuOpen(false); };
   return (
     <>
       <div className="announcement-bar modern-announcement">
@@ -45,26 +47,25 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           <span className="brand-caption">EYEWEAR · OPTICAL CULTURE</span>
         </Link>
         <nav className={`main-nav modern-nav ${menuOpen ? 'is-open' : ''}`} aria-label={fa ? 'منوی اصلی' : 'Main navigation'}>
-          {navItems.map((item) => item.href === '/explore' ? (
-            <div className="nav-shop-wrap" key={item.href}>
-              <button className={`nav-shop-trigger ${active(item.href) ? 'active' : ''}`} onClick={() => setShopOpen((v) => !v)} aria-expanded={shopOpen}>
+          {navItems.map((item) => item.href === '/eyewear' ? (
+            <div className="nav-shop-wrap" key={item.href} onMouseEnter={() => setShopOpen(true)} onMouseLeave={() => setShopOpen(false)}>
+              <button className={`nav-shop-trigger ${shopActive ? 'active' : ''}`} onClick={() => setShopOpen((v) => !v)} aria-expanded={shopOpen}>
                 {fa ? item.fa : item.en}<ChevronDown size={14}/>
               </button>
               <div className={`nav-mega-menu ${shopOpen ? 'is-open' : ''}`}>
                 <div className="mega-menu-feature">
                   <span>NOORÉVA / THE EDIT</span>
                   <strong>{fa ? 'فریم مناسب خودت را پیدا کن' : 'Find the frame that feels like you'}</strong>
-                  <Link href={`/${locale}/find-your-frame`}>{fa ? 'راهنمای انتخاب' : 'Find your fit'} ↗</Link>
+                  <Link href={`/${locale}/find-your-frame`} onClick={closeShopMenu}>{fa ? 'راهنمای انتخاب' : 'Find your fit'} ↗</Link>
                 </div>
-                <div className="mega-menu-column"><b>{fa ? 'دسته‌بندی خرید' : 'Shop by category'}</b><Link href={`/${locale}/eyewear`}>{fa ? 'عینک آفتابی و طبی' : 'Sunglasses & optical'}</Link><Link href={`/${locale}/contact-lenses`}>{fa ? 'لنز تماسی' : 'Contact lenses'}</Link><Link href={`/${locale}/accessories`}>{fa ? 'اکسسوری و مراقبت' : 'Accessories & care'}</Link></div>
-                <div className="mega-menu-column"><b>{fa ? 'انتخاب براساس ویژگی' : 'Shop by detail'}</b><Link href={`/${locale}/explore?shape=aviator`}>{fa ? 'فرم فریم' : 'Frame shape'}</Link><Link href={`/${locale}/explore?feature=Polarized`}>{fa ? 'ویژگی عدسی' : 'Lens features'}</Link><Link href={`/${locale}/brands`}>{fa ? 'برندها' : 'Designers & brands'}</Link></div>
+                <div className="mega-menu-column"><b>{fa ? 'دسته‌بندی خرید' : 'Shop by category'}</b><Link href={`/${locale}/eyewear`} onClick={closeShopMenu}>{fa ? 'عینک آفتابی و طبی' : 'Sunglasses & optical'}</Link><Link href={`/${locale}/contact-lenses`} onClick={closeShopMenu}>{fa ? 'لنز تماسی' : 'Contact lenses'}</Link><Link href={`/${locale}/accessories`} onClick={closeShopMenu}>{fa ? 'اکسسوری و مراقبت' : 'Accessories & care'}</Link><Link href={`/${locale}/brands`} onClick={closeShopMenu}>{fa ? 'برندهای منتخب' : 'Selected brands'}</Link></div>
               </div>
             </div>
           ) : <Link key={item.href} href={`/${locale}${item.href}`} className={active(item.href) ? 'active' : ''}>{fa ? item.fa : item.en}</Link>)}
           <Link href={`/${locale}/find-your-frame`} className="nav-finder"><ScanFace size={15}/>{fa ? 'فریم مناسب من' : 'Find my frame'}</Link>
         </nav>
         <div className="header-actions modern-header-actions">
-          <Link className="icon-button desktop-search" href={`/${locale}/explore`} aria-label={fa ? 'جستجو' : 'Search'}><Search size={19}/></Link>
+          <Link className="icon-button desktop-search" href={`/${locale}/eyewear`} aria-label={fa ? 'جستجو' : 'Search'}><Search size={19}/></Link>
           <Link className="icon-button header-wishlist" href={`/${locale}/account#wishlist`} aria-label={fa ? 'علاقه‌مندی‌ها' : 'Wishlist'}><Heart size={19}/></Link>
           <Link className="icon-button" href={`/${locale}/account`} aria-label={fa ? 'حساب کاربری' : 'Account'}><UserRound size={19}/></Link>
           <Link className="icon-button bag-button" href={`/${locale}/cart`} aria-label={fa ? 'سبد خرید' : 'Shopping bag'}><ShoppingBag size={19}/>{count > 0 && <span className="count-dot">{count}</span>}</Link>

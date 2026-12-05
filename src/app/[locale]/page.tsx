@@ -3,6 +3,7 @@ import { mockProducts } from '@/data/mock/products';
 import { localizedMetadata } from '@/lib/metadata';
 import { ModernHome } from '@/components/storefront/modern-home';
 import type { Metadata } from 'next';
+import { storefrontAvailability } from '@/data/mock/storefront-availability';
 
 export const revalidate = 3600;
 
@@ -19,5 +20,5 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function HomePage() {
   const locale = (await getLocale()) as 'fa' | 'en';
-  return <ModernHome locale={locale} products={mockProducts.filter((product) => product.status === 'published')} />;
+  return <ModernHome locale={locale} products={mockProducts.filter((product) => product.status === 'published')} storefrontAvailability={storefrontAvailability} />;
 }

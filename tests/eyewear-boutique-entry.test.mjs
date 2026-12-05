@@ -13,8 +13,8 @@ test('eyewear page uses the animated boutique entrance component', () => {
 
 test('entry contains no redundant CTA buttons or destination links', () => {
   assert.doesNotMatch(component, /next\/link|<Link\b|<button\b/);
-  assert.match(component, /برای ورود، اسکرول کن/);
-  assert.match(component, /SCROLL TO STEP INSIDE/);
+  assert.match(component, /برای دیدن محصولات، اسکرول کن/);
+  assert.match(component, /SCROLL TO EXPLORE THE COLLECTION/);
 });
 
 test('entry scroll progress is calculated from the pinned section travel and listeners are cleaned up', () => {
@@ -43,7 +43,7 @@ test('reduced-motion preference opens the scene without a long scroll animation'
 test('left door carries the localized brand identity and its sentence', () => {
   const leftDoor = component.match(/eyewear-entry-door-left[\s\S]*?<\/div>\s*<div className="eyewear-entry-door eyewear-entry-door-right"/);
   assert.ok(leftDoor, 'left door markup should exist');
-  assert.match(leftDoor[0], /id="eyewear-entry-title">NOORÉVA/);
+  assert.match(leftDoor[0], /id=\{titleId\}>NOORÉVA/);
   assert.match(leftDoor[0], /هر نگاه، روایت تازه‌ای از توست/);
   assert.match(leftDoor[0], /Every glance tells a story that is yours/);
 });

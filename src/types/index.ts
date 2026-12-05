@@ -1,5 +1,6 @@
 export type Locale = 'fa' | 'en';
 export type ProductCategory = 'eyewear' | 'contact-lens' | 'accessory' | 'lens-care';
+export type AccessoryType = 'frame-case' | 'eyewear-cleaning' | 'lens-storage';
 export type FaceShape = 'rounded-rectangle' | 'rectangle' | 'round' | 'square' | 'inverted-triangle' | 'heart' | 'diamond' | 'triangle' | 'oval' | 'oblong'; // oblong is retained for legacy catalogue entries
 export type Audience = 'women' | 'men' | 'unisex';
 export type LensView = 'front' | 'left' | 'right';
@@ -39,6 +40,7 @@ export interface Product {
   seo?: { title: LocalizedText; description: LocalizedText };
   features: { fa: string[]; en: string[] };
   category: ProductCategory;
+  accessoryType?: AccessoryType;
   brandId: string;
   brandName: string;
   audience: Audience;
@@ -47,6 +49,8 @@ export interface Product {
   lensColors?: string[];
   price: number;
   compareAtPrice?: number;
+  /** Show a localized fast-shipping badge on the product card. */
+  fastShipping?: boolean;
   rating: number;
   reviewCount: number;
   views: number;

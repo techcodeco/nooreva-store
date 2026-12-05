@@ -1,6 +1,6 @@
 {
   "name": "noreva-store",
-  "version": "4.4.9",
+  "version": "4.6.1",
   "private": true,
   "scripts": {
     "dev": "node ./node_modules/next/dist/bin/next dev",
@@ -14,7 +14,7 @@
     "test:face-pose": "node --test tests/face-pose.test.mjs",
     "check:assets": "node scripts/check-local-assets.mjs",
     "test:home-hero-responsive": "node --test tests/home-hero-responsive.test.mjs",
-    "check": "npm run typecheck && npm run lint && npm run check:assets && npm run test:home-hero-responsive && npm run test:face-pose && npm run test:face-runtime && npm run test:face-finder && npm run test:frame-compatibility && npm run test:face-guidance-audio && npm run test:face-finder-ui && npm run test:face-finder-progress && npm run test:virtual-try-on-types && npm run test:face-finder-mobile-scroll && npm run test:face-finder-arrow-style && npm run test:face-finder-voice-copy && npm run test:catalog-experience && npm run test:eyewear-entry",
+    "check": "npm run typecheck && npm run lint && npm run check:assets && npm run test:home-hero-responsive && npm run test:home-premium-experience && npm run test:face-pose && npm run test:face-runtime && npm run test:face-finder && npm run test:frame-compatibility && npm run test:face-guidance-audio && npm run test:face-finder-ui && npm run test:face-finder-progress && npm run test:virtual-try-on-types && npm run test:face-finder-mobile-scroll && npm run test:face-finder-arrow-style && npm run test:face-finder-voice-copy && npm run test:catalog-experience && npm run test:eyewear-entry && npm run test:contact-lens-entry && npm run test:home-scroll-replay && npm run test:category-3d && npm run test:eyewear-product-experience && npm run test:eyewear-url-pagination && npm run test:category-url-pagination && npm run test:accessories-entry && npm run test:catalog-limit-brand-nav && npm run test:brands-and-filter-profiles",
     "test:face-runtime": "node --test tests/face-worker-runtime.test.mjs",
     "test:face-finder": "node --experimental-strip-types --test tests/face-finder-analysis.test.mjs",
     "test:frame-compatibility": "node --experimental-strip-types --test tests/frame-style-compatibility.test.mjs",
@@ -27,7 +27,17 @@
     "test:face-finder-voice-copy": "node --test tests/face-finder-voice-copy.test.mjs",
     "test:catalog-experience": "node --experimental-strip-types --test tests/storefront-catalog-experience.test.mjs",
     "test:eyewear-entry": "node --test tests/eyewear-boutique-entry.test.mjs",
-    "verify:next-cli": "node -e \"const fs=require('node:fs'); const p='./node_modules/next/dist/bin/next'; if(!fs.existsSync(p)){console.error('Next.js CLI was not found at '+p); process.exit(1)} console.log('Next.js JavaScript CLI is present.')\""
+    "verify:next-cli": "node -e \"const fs=require('node:fs'); const p='./node_modules/next/dist/bin/next'; if(!fs.existsSync(p)){console.error('Next.js CLI was not found at '+p); process.exit(1)} console.log('Next.js JavaScript CLI is present.')\"",
+    "test:home-premium-experience": "node --test tests/home-premium-experience.test.mjs",
+    "test:home-scroll-replay": "node --test tests/home-scroll-replay-and-store-status.test.mjs",
+    "test:category-3d": "node --test tests/category-card-3d-reveal.test.mjs",
+    "test:eyewear-product-experience": "node --test tests/eyewear-product-experience.test.mjs",
+    "test:eyewear-url-pagination": "node --test tests/eyewear-url-pagination.test.mjs",
+    "test:contact-lens-entry": "node --test tests/contact-lens-boutique-entry.test.mjs",
+    "test:accessories-entry": "node --test tests/accessories-boutique-entry.test.mjs",
+    "test:category-url-pagination": "node --test tests/category-url-pagination.test.mjs",
+    "test:catalog-limit-brand-nav": "node --test tests/catalog-limit-brand-nav.test.mjs",
+    "test:brands-and-filter-profiles": "node --test tests/brands-and-category-filter-profiles.test.mjs"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "1.2.3",

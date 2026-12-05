@@ -50,6 +50,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const fa = locale === 'fa';
   const title = product.title[locale];
   const related = mockProducts.filter((item) => item.id !== product.id && item.category === product.category && item.status === 'published').slice(0, 3);
+  const collectionHref = product.category === 'contact-lens' ? `/${locale}/contact-lenses` : product.category === 'accessory' || product.category === 'lens-care' ? `/${locale}/accessories` : `/${locale}/eyewear`;
+  const collectionLabel = product.category === 'contact-lens' ? (fa ? 'لنزهای تماسی' : 'Contact lenses') : product.category === 'accessory' || product.category === 'lens-care' ? (fa ? 'اکسسوری و مراقبت' : 'Accessories & care') : (fa ? 'عینک‌ها' : 'Eyewear');
   const stock = product.variants.reduce((sum, variant) => sum + variant.stock, 0);
   const productJsonLd = {
     '@context': 'https://schema.org',
@@ -79,7 +81,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   return (
     <div className="page-wrap product-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd).replace(/</g, '\\u003c') }}/>
-      <div className="breadcrumbs"><Link href={`/${locale}`}>{fa ? 'خانه' : 'Home'}</Link><span>/</span><Link href={`/${locale}/explore`}>{fa ? 'اکسپلور' : 'Explore'}</Link><span>/</span><span>{title}</span></div>
+      <div className="breadcrumbs"><Link href={`/${locale}`}>{fa ? 'خانه' : 'Home'}</Link><span>/</span><Link href={collectionHref}>{collectionLabel}</Link><span>/</span><span>{title}</span></div>
       <div className="product-detail-layout">
         <ProductGallery images={product.images} title={title} locale={locale}/>
         <div className="product-detail-info">

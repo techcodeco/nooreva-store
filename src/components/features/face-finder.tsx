@@ -905,7 +905,7 @@ export function FaceFinder({ locale }: { locale: 'fa' | 'en' }) {
       </div>
 
       {shape && shapeLabel && <section className="finder-results">
-        <div className="section-heading"><div><span className="section-kicker">YOUR NOORÉVA EDIT</span><h2>{fa ? `پیشنهادهایی برای صورت ${shapeLabel.fa}` : `Frames for a ${shapeLabel.en} face`}</h2></div><Link href={`/${locale}/explore`} className="text-link">{fa ? 'مشاهده مجموعه' : 'Explore all frames'} <ArrowLeft size={15}/></Link></div>
+        <div className="section-heading"><div><span className="section-kicker">YOUR NOORÉVA EDIT</span><h2>{fa ? `پیشنهادهایی برای صورت ${shapeLabel.fa}` : `Frames for a ${shapeLabel.en} face`}</h2></div><Link href={`/${locale}/eyewear`} className="text-link">{fa ? 'مشاهده مجموعه' : 'Explore all frames'} <ArrowLeft size={15}/></Link></div>
         <p>{fa ? 'پیشنهاد محصولات از روی فرم فریم و جدول راهنمای انتخاب ارسالی تو انجام می‌شود. تناسب واقعی به اندازه فریم، فاصله مردمک‌ها و فیت روی بینی و گوش هم بستگی دارد.' : 'Product suggestions use frame style and the supplied compatibility guide. Real-world fit also depends on frame dimensions, pupillary distance and bridge/temple fit.'}</p>
         {suggestions.length ? <div className="product-grid finder-product-grid">{suggestions.map((product) => <ProductCard key={product.id} product={product} locale={locale}/>)}</div> : <p className="notice-box">{fa ? 'در محصولات نمونه فعلی فریمی با این ترکیب پیدا نشد.' : 'No sample frame currently matches this combination.'}</p>}
         <div className="finder-compatibility-block">
