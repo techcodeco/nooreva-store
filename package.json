@@ -1,6 +1,6 @@
 {
   "name": "noreva-store",
-  "version": "4.4.8",
+  "version": "4.4.9",
   "private": true,
   "scripts": {
     "dev": "node ./node_modules/next/dist/bin/next dev",
@@ -13,7 +13,8 @@
     "download:face-model": "node scripts/download-face-model.mjs",
     "test:face-pose": "node --test tests/face-pose.test.mjs",
     "check:assets": "node scripts/check-local-assets.mjs",
-    "check": "npm run typecheck && npm run lint && npm run check:assets && npm run test:face-pose && npm run test:face-runtime && npm run test:face-finder && npm run test:frame-compatibility && npm run test:face-guidance-audio && npm run test:face-finder-ui && npm run test:face-finder-progress && npm run test:virtual-try-on-types && npm run test:face-finder-mobile-scroll && npm run test:face-finder-arrow-style && npm run test:face-finder-voice-copy && npm run test:catalog-experience && npm run test:eyewear-entry",
+    "test:home-hero-responsive": "node --test tests/home-hero-responsive.test.mjs",
+    "check": "npm run typecheck && npm run lint && npm run check:assets && npm run test:home-hero-responsive && npm run test:face-pose && npm run test:face-runtime && npm run test:face-finder && npm run test:frame-compatibility && npm run test:face-guidance-audio && npm run test:face-finder-ui && npm run test:face-finder-progress && npm run test:virtual-try-on-types && npm run test:face-finder-mobile-scroll && npm run test:face-finder-arrow-style && npm run test:face-finder-voice-copy && npm run test:catalog-experience && npm run test:eyewear-entry",
     "test:face-runtime": "node --test tests/face-worker-runtime.test.mjs",
     "test:face-finder": "node --experimental-strip-types --test tests/face-finder-analysis.test.mjs",
     "test:frame-compatibility": "node --experimental-strip-types --test tests/frame-style-compatibility.test.mjs",

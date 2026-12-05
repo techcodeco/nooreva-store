@@ -1115,8 +1115,34 @@ html[dir="rtl"] .modern-hero h1 em { font-weight: 800; }
 .hero-floating-note small { color: var(--accent-strong); font: 8px Arial,sans-serif; letter-spacing: .13em; }
 .hero-floating-note b { font-size: 11px; }
 .floating-note-icon { width: 37px; height: 37px; display: grid; place-items: center; border-radius: 12px; color: var(--accent); background: #fae5db; }
-.hero-side-index { position: absolute; top: 8%; inset-inline-end: -35px; display: flex; flex-direction: column; align-items: center; gap: 8px; color: #31574c; font: 10px Arial,sans-serif; }
-.hero-side-index i { width: 1px; height: 56px; background: #9ba99e; }
+.hero-side-index {
+  position: absolute;
+  z-index: 4;
+  top: clamp(14px, 2.2vw, 22px);
+  inset-inline-end: clamp(12px, 2vw, 20px);
+  inset-inline-start: auto;
+  inline-size: 46px;
+  block-size: 92px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 7px;
+  border: 1px solid rgba(255,255,255,.48);
+  border-radius: 999px;
+  background: rgba(28, 51, 43, .64);
+  color: #fffaf1;
+  box-shadow: 0 12px 30px rgba(18,34,29,.2), inset 0 1px 0 rgba(255,255,255,.13);
+  backdrop-filter: blur(14px) saturate(118%);
+  -webkit-backdrop-filter: blur(14px) saturate(118%);
+  pointer-events: none;
+  user-select: none;
+}
+.hero-side-index span:first-child { color: #fffaf1; font: 700 11px/1 Arial,sans-serif; letter-spacing: .06em; }
+.hero-side-index span:last-child { color: rgba(255,250,241,.72); font: 600 8px/1 Arial,sans-serif; letter-spacing: .08em; }
+.hero-side-index i { flex: 0 0 25px; width: 1px; background: linear-gradient(to bottom, rgba(255,255,255,.2), rgba(235,211,172,.95), rgba(255,255,255,.2)); }
 .hero-image-caption { position: absolute; left: 18px; bottom: 18px; color: #fff; font: 8px Arial,sans-serif; letter-spacing: .2em; text-shadow: 0 2px 8px rgba(0,0,0,.5); }
 .hero-scroll-cue { position: absolute; bottom: 13px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 9px; color: #6c8075; font: 8px Arial,sans-serif; letter-spacing: .18em; }
 .hero-scroll-cue span { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: soft-pulse 2s infinite; }
@@ -1416,8 +1442,10 @@ html[dir="rtl"] .editorial-content h2, html[dir="rtl"] .finder-copy h2, html[dir
   .hero-floating-note b { font-size: 9px; }
   .hero-floating-note small { font-size: 7px; }
   .floating-note-icon { width: 29px; height: 29px; }
-  .hero-side-index { right: 8px; top: 9px; padding: 6px; border-radius: 99px; background: rgba(255,255,255,.7); font-size: 7px; }
-  .hero-side-index i { height: 27px; }
+  .hero-side-index { top: 10px; inset-inline-end: 10px; inset-inline-start: auto; inline-size: 40px; block-size: 78px; gap: 6px; padding: 8px 6px; }
+  .hero-side-index span:first-child { font-size: 10px; }
+  .hero-side-index span:last-child { font-size: 7px; }
+  .hero-side-index i { flex-basis: 21px; }
   .hero-image-caption { font-size: 6px; bottom: 12px; left: 12px; }
   .hero-scroll-cue { display: none; }
   .service-ribbon { width: calc(100% - 22px); padding: 13px 2px; row-gap: 9px; }

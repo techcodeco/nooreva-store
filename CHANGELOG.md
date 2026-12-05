@@ -231,3 +231,8 @@ Accuracy note: this is a geometric styling estimator, not a validated 95%-accura
 - Updated the left-door tagline to “هر نگاه، روایت تازه‌ای از توست.” / “Every glance tells a story that is yours.”
 - Refined the right-door invitation title to “نگاهت را زندگی کن” / “DISCOVER YOUR POINT OF VIEW”.
 - Preserved perspective hinge rotation, scroll-bound copy, mobile layout and reduced-motion behavior.
+
+## 4.4.9
+- Fixed the home hero 01/04 marker stretching across the image in RTL mobile layouts.
+- Replaced the translucent white capsule with a compact vertical glass-style index.
+- Added explicit logical positioning and responsive dimensions for RTL/LTR.

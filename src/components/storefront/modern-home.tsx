@@ -123,7 +123,7 @@ export function ModernHome({ locale, products }: { locale: Locale; products: Pro
             <Image src="/images/campaign/nooreva-sunlight-editorial.webp" alt={fa ? 'مدل با عینک آفتابی در فضای روشن و معماری مینیمال' : 'Eyewear campaign portrait in a sunlit architectural setting'} fill priority sizes="(max-width: 760px) 100vw, 58vw" />
             <div className="hero-visual-shape" aria-hidden="true"/>
             <div className="hero-floating-note"><span className="floating-note-icon"><Sparkles size={17}/></span><span><small>{fa ? 'کالکشن جدید' : 'JUST LANDED'}</small><b>{fa ? 'فصل تازه، نگاه تازه' : 'A fresh point of view'}</b></span><ArrowUpRight size={17}/></div>
-            <div className="hero-side-index"><span>01</span><i/><span>04</span></div>
+            <div className="hero-side-index" role="img" aria-label={fa ? 'بخش ۱ از ۴' : 'Section 1 of 4'}><span>01</span><i/><span>04</span></div>
             <span className="hero-image-caption">NOORÉVA / SPRING EDITION</span>
           </div>
           <div className="hero-scroll-cue"><span/>{fa ? 'ادامه بده و کشف کن' : 'SCROLL TO DISCOVER'}</div>
