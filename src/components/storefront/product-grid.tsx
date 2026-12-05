@@ -61,6 +61,11 @@ export function ProductGrid({ products, locale, filterable = false }: { products
       if (sort === 'price-desc') return b.price - a.price;
       if (sort === 'rating') return b.rating - a.rating;
       if (sort === 'newest') return b.createdAt.localeCompare(a.createdAt);
+      const discountRate = (product: Product) => product.compareAtPrice && product.compareAtPrice > product.price
+        ? (product.compareAtPrice - product.price) / product.compareAtPrice
+        : 0;
+      if (sort === 'discount-desc') return discountRate(b) - discountRate(a) || Number(b.featured) - Number(a.featured);
+      if (sort === 'discount-asc') return discountRate(a) - discountRate(b) || Number(b.featured) - Number(a.featured);
       return Number(b.featured) - Number(a.featured) || b.views - a.views;
     });
   }, [products, query, category, shape, frame, lensColor, lensFeature, brand, audience, minPrice, maxPrice, locale, sort]);
@@ -85,6 +90,8 @@ export function ProductGrid({ products, locale, filterable = false }: { products
     { value: 'price-desc', label: fa ? 'قیمت: زیاد به کم' : 'Price: high to low' },
     { value: 'rating', label: fa ? 'بالاترین امتیاز' : 'Top rated' },
     { value: 'newest', label: fa ? 'جدیدترین' : 'Newest' },
+    { value: 'discount-desc', label: fa ? 'بیشترین تخفیف' : 'Biggest discount' },
+    { value: 'discount-asc', label: fa ? 'کمترین تخفیف' : 'Smallest discount' },
   ];
   const filterCount = [category !== 'all', shape !== 'all', frame !== 'all', lensColor !== 'all', lensFeature !== 'all', brand !== 'all', audience !== 'all', minPrice > 0, maxPrice < PRICE_CEILING].filter(Boolean).length;
   const clear = () => {

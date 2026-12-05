@@ -1,3 +1,25 @@
+# Build and QA Status — NOORÉVA 4.4.5
+
+## 4.4.5 Boutique doors and pinned scroll reveal (2026-12-04)
+
+- Door copy is physically nested inside each panel: left door carries NOORÉVA and its tagline; right door carries the Persian/English invitation. As the panels rotate and move beyond the viewport, their text travels with them.
+- Added a hidden interior welcome line that reveals only as the doors begin to open.
+- Replaced free-running scroll progress with a sticky stage and bounded track distance. The doors finish opening while the full scene remains in the viewport.
+- Added stronger hinge-based perspective rotation, door thickness edge, inset frame and layered material/shadow treatment.
+- `node --experimental-strip-types --test tests/*.test.mjs`: 86/86 passed.
+- Targeted boutique entrance suite: 11/11 passed.
+- `npm run check` cannot proceed to lint/assets/test stages because `node_modules` is absent (`next`, `react`, and related type declarations cannot be resolved). Run `npm install`, `npm run check`, and `npm run build` locally.
+- Real-browser visual QA remains required on desktop and mobile; no claim of completed visual browser testing is made.
+
+## 4.4.1 Eyewear hero compact refresh (2026-12-04)
+
+- Reduced desktop eyewear hero height to 348px and tablet layout to 320px.
+- Reduced mobile hero image height to 56vw and tightened page/section spacing.
+- Converted the sunglasses and optical-frame signature labels into compact pill treatments.
+- Automated suite: `node --experimental-strip-types --test tests/*.test.mjs` — 71/71 passed.
+- Local assets: `node scripts/check-local-assets.mjs` — passed; 13 required assets exist and no remote stock-image URLs were found in 102 source files.
+- Full `next build` / full TypeScript project check and real-browser visual QA were not run in this packaging environment. Run `npm install`, `npm run check`, and `npm run build` locally before deployment.
+
 ## v4.2.8 Virtual Try-On Renderer TypeScript fix (2026-12-04)
 
 - Fixed the renderer method contract reported by the user's production build: both WebGL and Canvas 2D `update` methods explicitly accept `Float32Array | null` landmarks and optional `number | null` yaw values.

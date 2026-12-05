@@ -1,3 +1,42 @@
+## 4.4.7 — Clearer boutique welcome message
+
+- Replaced the interior reveal label with the localized customer-facing welcome: Persian “به فروشگاه NOORÉVA خوش آمدی” and English “WELCOME TO THE NOORÉVA STORE”.
+- Styled the welcome as a medium-sized, high-contrast champagne-accent pill with a soft translucent background, subtle border and shadow so it is easy to notice without overpowering the boutique scene.
+- Tuned the welcome typography separately for Persian and English and kept it responsive on mobile; the existing secondary interior phrase and scroll reveal timing remain unchanged.
+- Added regression checks for both localized strings and the dedicated welcome style hook.
+
+## 4.4.5 — Realistic double-door boutique reveal
+
+- Moved the NOORÉVA wordmark and “Every glance tells a new story” onto the left door; moved the invitation about shapes, colours and details onto the right door. Both text groups are children of their respective door panels, so they travel out of view with the doors.
+- Added a localized welcome message in the boutique interior. It stays concealed behind the closed doors and fades/slides into view as the panels open.
+- Rebuilt the entrance as a sticky scroll scene: the stage stays in the viewport while the doors open, and the opening completes over a shorter, bounded scroll distance instead of continuing after the scene has left view.
+- Increased the physical perspective depth, hinge-based 3D rotation, door translation beyond the viewport, panel edge thickness, inset framing and layered shadows for a more convincing double-door movement.
+- Retained Persian RTL, English LTR, reduced-motion support and the existing optical-vitrine artwork.
+- Updated regression coverage for door-bound copy, the interior reveal, sticky scene geometry and perspective motion.
+- Automated suite: `node --experimental-strip-types --test tests/*.test.mjs` — 86/86 passed.
+- Full Next.js typecheck/build and real-browser visual QA were not run because dependencies are not installed in this packaging environment.
+
+## 4.4.3 — Creative Optical Atelier Entrance
+
+- Reimagined the eyewear introduction as an editorial, scroll-led optical atelier entrance rather than a compact advertising hero.
+- Removed redundant CTA buttons and the hero photograph; the section now invites visitors to scroll into the collection.
+- Added a layered architectural vitrine with custom optical line art, curved portal geometry, fine measurement-grid details, display shelves, warm light and metallic accents.
+- Rebuilt the two reveal panels as full-height architectural doors with inset detailing and subtle brass handles; panels open in response to scroll progress.
+- Introduced an asymmetric editorial composition on desktop and a purpose-built stacked composition on mobile, with Persian RTL and English LTR copy.
+- Preserved reduced-motion support and scroll-listener cleanup.
+- Automated regression suite: 78/78 tests passed with `node --experimental-strip-types --test tests/*.test.mjs`; local asset validation passed (13 required assets, no remote stock-image URLs in 103 source files).
+- Full Next.js production build and visual browser QA were not run in the packaging environment.
+
+## 4.4.1 — Compact eyewear introduction
+
+- Reduced the eyewear hero's desktop height from 480px to 348px and tuned the tablet layout to 320px, bringing the product catalogue closer to the initial viewport.
+- Simplified the editorial typography, copy spacing, CTA sizing and image overlays for a lighter, more minimal presentation.
+- Replaced the wide category signature row with compact pill labels for sunglasses and optical frames.
+- Reduced the mobile hero image height from 72vw to 56vw and tightened the surrounding vertical spacing while preserving responsive stacking.
+- Kept the local editorial image, bilingual copy, navigation actions, and catalogue/filter functionality unchanged.
+- Automated regression suite: 71/71 tests passed; local asset validation passed (13 required assets, no remote stock-image URLs in 102 source files).
+- Full Next.js production build and visual browser QA were not run in the packaging environment.
+
 ## 4.3.4 — Clearer Smart Finder camera layout and voice copy
 
 - Kept the six-segment scan progress bar above the camera canvas.
@@ -174,3 +213,21 @@ Accuracy note: this is a geometric styling estimator, not a validated 95%-accura
 - Kept the completion message and scan-cancel control above the progress indicator so the full status context is visible before the live preview or captured image.
 - Preserved automatic scroll-to-camera at scan start and scroll-to-results after successful completion.
 
+
+## 4.4.4 — Interactive Product Cards & Boutique Doors
+- Added localized NOORÉVA wordmark and brand line to the second boutique door.
+- Started the two-door perspective opening from the first scroll movement.
+- Added subtle independent product-card borders and shadows.
+- Added stock-aware quantity controls and add-to-cart actions to product cards.
+- Added localized discount badges and compare-at prices for discounted demo catalogue items.
+- Added highest/lowest discount sorting.
+
+
+## [4.4.6] - 2026-12-04
+### Changed
+- Reduced each boutique door leaf from 50% to 40% of the centered entrance stage on desktop, leaving architectural side reveals while keeping both leaves meeting at the center.
+- Limited the entrance stage to 1320px on large displays and centered it for more balanced proportions.
+- Increased on-door brand and invitation typography, improved contrast and refined English/Arabic-script responsive sizes.
+- Updated the left-door tagline to “هر نگاه، روایت تازه‌ای از توست.” / “Every glance tells a story that is yours.”
+- Refined the right-door invitation title to “نگاهت را زندگی کن” / “DISCOVER YOUR POINT OF VIEW”.
+- Preserved perspective hinge rotation, scroll-bound copy, mobile layout and reduced-motion behavior.

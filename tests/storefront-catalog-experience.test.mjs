@@ -9,6 +9,7 @@ const grid = await read('../src/components/storefront/product-grid.tsx');
 const select = await read('../src/components/ui/custom-select.tsx');
 const css = await read('../src/app/globals.css');
 const eyewear = await read('../src/app/[locale]/eyewear/page.tsx');
+const eyewearEntry = await read('../src/components/storefront/eyewear-boutique-entry.tsx');
 const card = await read('../src/components/storefront/product-card.tsx');
 const detail = await read('../src/app/[locale]/product/[slug]/page.tsx');
 const header = await read('../src/components/layout/site-header.tsx');
@@ -94,15 +95,62 @@ test('product cards and product details render localized frame and lens labels',
   assert.match(detail, /localizeSpecValue\(key, value, locale\)/);
 });
 
-test('eyewear hero uses a full desktop editorial split with a local visual', () => {
-  assert.match(eyewear, /eyewear-hero/);
-  assert.match(eyewear, /nooreva-model\.webp/);
-  assert.match(css, /\.eyewear-hero\s*\{[^}]*grid-template-columns:\s*minmax\(0,1\.02fr\) minmax\(390px,\.98fr\)/s);
-  assert.match(css, /\.eyewear-hero-visual\s*\{[^}]*min-height:\s*480px/s);
+test('eyewear page uses a pinned double-door boutique entrance without photo or CTA buttons', () => {
+  assert.match(eyewear, /EyewearBoutiqueEntry/);
+  assert.match(eyewearEntry, /eyewear-entry-door-left/);
+  assert.match(eyewearEntry, /eyewear-entry-door-right/);
+  assert.match(eyewearEntry, /هر نگاه، روایت تازه‌ای از توست/);
+  assert.match(eyewearEntry, /از میان فرم‌ها، رنگ‌ها و جزئیاتی عبور کن/);
+  assert.match(eyewearEntry, /Every glance tells a story that is yours/);
+  assert.match(eyewearEntry, /Move through the shapes, colours and details/);
+  assert.match(eyewearEntry, /برای ورود، اسکرول کن/);
+  assert.match(eyewearEntry, /SCROLL TO STEP INSIDE/);
+  assert.match(eyewearEntry, /eyewear-entry-interior-message/);
+  assert.match(eyewearEntry, /--entry-progress/);
+  assert.doesNotMatch(eyewear, /nooreva-model\.webp|<Image\b|<Link\b/);
+  assert.doesNotMatch(eyewearEntry, /<button\b|next\/link|eyewear-entry-content/);
+  assert.match(css, /\.eyewear-entry\s*\{[^}]*height:\s*calc\(var\(--entry-stage-height\) \+ var\(--entry-open-distance\)\)/s);
+  assert.match(css, /\.eyewear-entry-stage\s*\{[^}]*position:\s*sticky/);
+  assert.match(css, /eyewear-entry-door-left[^}]*translate3d/);
+  assert.match(css, /eyewear-entry-door-right[^}]*translate3d/);
 });
 
 test('navbar frame finder CTA has horizontal breathing room', () => {
   const cssRule = css.match(/\.main-nav \.nav-finder\s*\{[^}]*\}/g) ?? [];
   assert.ok(cssRule.some((rule) => /padding:\s*10px\s+20px/.test(rule)));
   assert.match(header, /className="nav-finder"/);
+});
+
+
+test('product cards include compact stock-aware quantity and add-to-cart controls', () => {
+  assert.match(card, /addToCart/);
+  assert.match(card, /product-card-quantity/);
+  assert.match(card, /product-card-add/);
+  assert.match(card, /remainingStock/);
+  assert.match(card, /Math\.min\(quantity, remainingStock\)/);
+  assert.match(card, /Out of stock/);
+});
+
+test('discounted products show a localized discount badge and old price', () => {
+  assert.match(card, /product-discount-badge/);
+  assert.match(card, /discountPercent/);
+  assert.match(card, /compareAtPrice/);
+  assert.match(card, /٪ تخفیف/);
+  assert.match(card, /% OFF/);
+});
+
+test('catalog sorting includes highest and lowest discount in both languages', () => {
+  assert.match(grid, /discount-desc/);
+  assert.match(grid, /discount-asc/);
+  assert.match(grid, /بیشترین تخفیف/);
+  assert.match(grid, /کمترین تخفیف/);
+  assert.match(grid, /Biggest discount/);
+  assert.match(grid, /Smallest discount/);
+  assert.match(grid, /discountRate\(b\) - discountRate\(a\)/);
+  assert.match(grid, /discountRate\(a\) - discountRate\(b\)/);
+});
+
+test('demo catalogue has multiple products with real compare-at prices', async () => {
+  const data = await read('../src/data/mock/products.ts');
+  assert.ok((data.match(/compareAtPrice:/g) ?? []).length >= 3);
 });
