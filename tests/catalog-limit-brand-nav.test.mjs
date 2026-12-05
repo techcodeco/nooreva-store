@@ -45,11 +45,12 @@ test('brands collection uses the shared two-door entrance and selected-brands la
   assert.match(brandsPage, /EyewearBoutiqueEntry locale=\{locale\} category="brands"/);
   assert.match(entry, /'برندهای منتخب'/);
   assert.match(entry, /'SELECTED BRANDS'/);
-  assert.doesNotMatch(entry, /BrandSelectionArtwork|eyewear-entry-vitrine-art--brands/);
-  assert.match(entry, /eyewear-entry-brands-centre/);
-  assert.match(entry, /fa \? 'برندها' : 'BRANDS'/);
-  assert.match(entry, /!isBrands && <div className=\"eyewear-entry-door-copy/);
-  assert.match(navCss, /eyewear-entry--brands \.eyewear-entry-brands-centre/);
+  assert.match(entry, /function BrandSelectionArtwork/);
+  assert.match(entry, /eyewear-entry-vitrine-art--brands/);
+  assert.match(entry, /brand-emblem-mark/);
+  assert.match(entry, /محبوب‌ترین برندها/);
+  assert.match(entry, /id=\{!isBrands \? titleId : undefined\}>NOORÉVA/);
+  assert.match(navCss, /eyewear-entry--brands \.eyewear-entry-vitrine-art--brands/);
 });
 
 test('Shop dropdown no longer exposes frame and lens feature shortcuts', () => {
@@ -87,6 +88,6 @@ test('Explore page is removed, hidden from sitemap and legacy routes redirect to
 });
 
 test('new regression suite is included in the project check command', () => {
-  assert.equal(pkg.version, '4.6.1');
-  assert.match(pkg.scripts.check, /test:catalog-limit-brand-nav/);
+  assert.equal(pkg.version, '4.6.8');
+  assert.match(pkg.scripts.check, /tests\/\*\.test\.mjs/);
 });

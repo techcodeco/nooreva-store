@@ -15,6 +15,7 @@ test('entry contains no redundant CTA buttons or destination links', () => {
   assert.doesNotMatch(component, /next\/link|<Link\b|<button\b/);
   assert.match(component, /برای دیدن محصولات، اسکرول کن/);
   assert.match(component, /SCROLL TO EXPLORE THE COLLECTION/);
+  assert.match(component, /SCROLL TO DISCOVER SELECTED BRANDS/);
 });
 
 test('entry scroll progress is calculated from the pinned section travel and listeners are cleaned up', () => {
@@ -43,7 +44,7 @@ test('reduced-motion preference opens the scene without a long scroll animation'
 test('left door carries the localized brand identity and its sentence', () => {
   const leftDoor = component.match(/eyewear-entry-door-left[\s\S]*?<\/div>\s*<div className="eyewear-entry-door eyewear-entry-door-right"/);
   assert.ok(leftDoor, 'left door markup should exist');
-  assert.match(leftDoor[0], /id=\{titleId\}>NOORÉVA/);
+  assert.match(leftDoor[0], /id=\{!isBrands \? titleId : undefined\}>NOORÉVA/);
   assert.match(leftDoor[0], /هر نگاه، روایت تازه‌ای از توست/);
   assert.match(leftDoor[0], /Every glance tells a story that is yours/);
 });
@@ -113,4 +114,14 @@ test('brand and both door messages use larger legible display typography', () =>
 test('English door messages remain readable on narrow mobile screens', () => {
   assert.match(css, /\.eyewear-entry\.is-en \.eyewear-entry-door-copy-left > span \{ font-size: clamp\(12px, 3\.3vw, 15px\)/);
   assert.match(css, /\.eyewear-entry\.is-en \.eyewear-entry-door-copy-right > span \{ font-size: clamp\(11px, 3\.2vw, 14px\)/);
+});
+
+test('brands entry shares the same domed vitrine geometry and has localized brand-specific copy', () => {
+  assert.match(component, /function BrandSelectionArtwork/);
+  assert.match(component, /eyewear-entry-vitrine-art--brands/);
+  assert.match(component, /M72 500V276C72 120 190 35 360 35s288 85 288 241v224/);
+  assert.match(component, /محبوب‌ترین برندها/);
+  assert.match(component, /THE MOST LOVED BRANDS/);
+  assert.match(component, /به مجموعه برندهای منتخب NOORÉVA خوش آمدی/);
+  assert.match(css, /eyewear-entry--brands \.eyewear-entry-vitrine-art--brands/);
 });

@@ -173,7 +173,7 @@ export function ModernHome({ locale, products, storefrontAvailability = { status
             <div className="shape-arrows"><button onClick={() => setShapeIndex((v) => (v - 1 + shapes.length) % shapes.length)} aria-label={fa ? 'فرم قبلی' : 'Previous shape'}><ChevronRight size={19}/></button><button onClick={() => setShapeIndex((v) => (v + 1) % shapes.length)} aria-label={fa ? 'فرم بعدی' : 'Next shape'}><ChevronLeft size={19}/></button></div>
           </div>
           <div className="shape-stage">
-            {shapes.map((shape, index) => <Link key={shape.type} href={`/${locale}/eyewear?frame=${encodeURIComponent(shape.en)}`} className={`shape-tile ${shape.type} ${index === shapeIndex ? 'is-current' : ''}`} onMouseEnter={() => setShapeIndex(index)}>
+            {shapes.map((shape, index) => <Link key={shape.type} href={`/${locale}/eyewear?frame=${encodeURIComponent(shape.en)}`} className={`shape-tile ${shape.type} ${index === shapeIndex ? 'is-current' : ''}`} style={{ '--shape-order': index } as CSSProperties & { '--shape-order': number }} onMouseEnter={() => setShapeIndex(index)}>
               <span className="shape-tile-index">0{index + 1}</span><FrameSilhouette type={shape.type} /><strong>{fa ? shape.fa : shape.en}</strong><small>{shape.hint}</small><span className="shape-tile-arrow"><ArrowUpLeft size={17}/></span>
             </Link>)}
           </div>
@@ -188,19 +188,14 @@ export function ModernHome({ locale, products, storefrontAvailability = { status
           <div className="product-grid modern-product-grid">{shownProducts.map((product, index) => <div className="modern-product-entry" key={`${activeTab}-${product.id}`} style={{ "--product-order": index } as CSSProperties & { "--product-order": number }}><ProductCard product={product} locale={locale}/></div>)}</div>
         </section>
 
-        <section className="campaign-split section-wrap" data-reveal>
-          <div className="campaign-image"><Image src="/images/editorial/nooreva-model.webp" alt={fa ? 'استایل عینک نوروا' : 'NOORÉVA eyewear editorial'} fill sizes="(max-width: 760px) 100vw, 52vw"/><span className="campaign-sticker" aria-label={fa ? "استایل، نه قانون" : "Style, not rules"}>{fa ? <>استایل،<br/>نه قانون</> : <>STYLE<br/>NOT RULES</>}</span></div>
-          <div className="campaign-copy"><span className="modern-kicker"><i/> {fa ? 'استایل، فقط یک انتخاب نیست' : 'MORE THAN AN ACCESSORY'}</span><h2>{fa ? <>عینکی که<br/><em>داستان تو را بگوید.</em></> : <>A frame that<br/><em>speaks your language.</em></>}</h2><p>{fa ? 'به‌جای دنبال‌کردن ترندها، فرمی را پیدا کن که با چهره، شخصیت و روزمرگی تو هماهنگ باشد.' : 'Look beyond trends. Find a shape that works with your face, your character and your everyday.'}</p><Link href={`/${locale}/find-your-frame`} className="button button-dark">{fa ? 'راهنمای انتخاب فریم' : 'Find your fit'} <ArrowUpLeft size={17}/></Link><div className="campaign-counter"><b>NOORÉVA</b><span>02 / 04</span></div></div>
-        </section>
-
         <div data-reveal><InteractiveProductStand locale={locale} products={eyewear.filter((p) => p.featured).slice(0, 6)}/></div>
 
         <section className="lens-feature-section section-wrap" data-reveal>
           <div className="modern-section-heading"><div><span className="modern-kicker"><i/> {fa ? 'انتخاب دقیق‌تر' : 'DETAILS THAT MATTER'}</span><h2>{fa ? 'جزئیات عدسی را بشناس' : 'Get to know your lenses'}</h2><p>{fa ? 'فقط فریم مهم نیست؛ ویژگی عدسی تجربه دید تو را می‌سازد.' : 'The right lenses make the difference between looking good and seeing well.'}</p></div><Link href={`/${locale}/eyewear`} className="modern-arrow-link">{fa ? 'راهنمای عدسی' : 'Lens guide'} <ArrowUpLeft size={17}/></Link></div>
           <div className="lens-feature-grid">
-            <Link href={`/${locale}/eyewear?feature=Polarized`} className="lens-feature-card lens-polarized"><span>01 / POLARIZED</span><div className="lens-orb orb-one"/><h3>{fa ? 'پلاریزه' : 'Polarized'}</h3><p>{fa ? 'برای روزهای روشن و بازتاب کمتر' : 'For brighter days and reduced glare'}</p><ArrowUpLeft size={18}/></Link>
-            <Link href={`/${locale}/eyewear?feature=Photochromic`} className="lens-feature-card lens-photo"><span>02 / PHOTOCHROMIC</span><div className="lens-orb orb-two"/><h3>{fa ? 'فوتوکرومیک' : 'Photochromic'}</h3><p>{fa ? 'هماهنگ با تغییر نور محیط' : 'Adapts as the light changes'}</p><ArrowUpLeft size={18}/></Link>
-            <Link href={`/${locale}/eyewear?feature=Gradient`} className="lens-feature-card lens-gradient"><span>03 / GRADIENT</span><div className="lens-orb orb-three"/><h3>{fa ? 'گرادیانی' : 'Gradient'}</h3><p>{fa ? 'تعادل نور و جلوه‌ای متفاوت' : 'A softer transition of tint'}</p><ArrowUpLeft size={18}/></Link>
+            <Link href={`/${locale}/eyewear?feature=Polarized`} className="lens-feature-card lens-polarized" style={{ "--feature-order": 0 } as CSSProperties & { "--feature-order": number }}><span>01 / POLARIZED</span><div className="lens-orb orb-one"/><h3>{fa ? 'پلاریزه' : 'Polarized'}</h3><p>{fa ? 'برای روزهای روشن و بازتاب کمتر' : 'For brighter days and reduced glare'}</p><ArrowUpLeft size={18}/></Link>
+            <Link href={`/${locale}/eyewear?feature=Photochromic`} className="lens-feature-card lens-photo" style={{ "--feature-order": 1 } as CSSProperties & { "--feature-order": number }}><span>02 / PHOTOCHROMIC</span><div className="lens-orb orb-two"/><h3>{fa ? 'فوتوکرومیک' : 'Photochromic'}</h3><p>{fa ? 'هماهنگ با تغییر نور محیط' : 'Adapts as the light changes'}</p><ArrowUpLeft size={18}/></Link>
+            <Link href={`/${locale}/eyewear?feature=Gradient`} className="lens-feature-card lens-gradient" style={{ "--feature-order": 2 } as CSSProperties & { "--feature-order": number }}><span>03 / GRADIENT</span><div className="lens-orb orb-three"/><h3>{fa ? 'گرادیانی' : 'Gradient'}</h3><p>{fa ? 'تعادل نور و جلوه‌ای متفاوت' : 'A softer transition of tint'}</p><ArrowUpLeft size={18}/></Link>
           </div>
         </section>
 

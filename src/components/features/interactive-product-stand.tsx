@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { ArrowUpLeft, ArrowUpRight, Check, ChevronLeft, ChevronRight, ScanEye } from 'lucide-react';
 import type { Product } from '@/types';
 import { localizeFrameShape } from '@/lib/product-localization';
@@ -13,6 +13,26 @@ export function InteractiveProductStand({ products, locale }: { products: Produc
   const fa = locale === 'fa';
   const items = products.filter((item) => item.category === 'eyewear' && item.images?.[0]).slice(0, 6) as StandProduct[];
   const [selectedId, setSelectedId] = useState<string | null>(items[0]?.id ?? null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const [isRevealed, setIsRevealed] = useState(false);
+
+  useEffect(() => {
+    const node = sectionRef.current;
+    if (!node) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      setIsRevealed(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsRevealed(Boolean(entry?.isIntersecting));
+    }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   if (!items.length) return null;
 
@@ -29,12 +49,12 @@ export function InteractiveProductStand({ products, locale }: { products: Produc
   const NextIcon = fa ? ChevronLeft : ChevronRight;
 
   return (
-    <section className="wall-display-section" aria-labelledby="wall-display-title">
+    <section ref={sectionRef} className={`wall-display-section${isRevealed ? ' is-revealed' : ''}`} aria-labelledby="wall-display-title">
       <header className="wall-display-heading">
         <div>
           <span className="section-kicker">NOORÉVA / THE SIGNATURE WALL</span>
           <h2 id="wall-display-title">{fa ? 'ویترین امضای نوروا' : 'The NOORÉVA signature wall'}</h2>
-          <p>{fa ? 'هر فریم در یک جایگاه اختصاصی؛ انتخاب کن و از نزدیک جزئیات طراحی‌اش را ببین.' : 'A considered frame for every point of view. Select one to explore its details.'}</p>
+          <p>{fa ? 'از میان فریم‌های منتخب، عینک موردعلاقه‌ات را پیدا کن و جزئیاتش را از نزدیک ببین.' : 'Find your favourite frame among the selected pieces and take a closer look at its details.'}</p>
         </div>
         <div className="wall-display-edition">
           <span>01—{String(items.length).padStart(2, '0')}</span>
@@ -59,7 +79,7 @@ export function InteractiveProductStand({ products, locale }: { products: Produc
                   onClick={() => setSelectedId(item.id)}
                   aria-pressed={active}
                   aria-label={`${fa ? 'انتخاب فریم' : 'Select frame'}: ${item.title[locale]}`}
-                  style={{ animationDelay: `${index * 75}ms` }}
+                  style={{ '--bay-order': index } as CSSProperties & { '--bay-order': number }}
                 >
                   <span className="wall-display-bay-number">{String(index + 1).padStart(2, '0')}</span>
                   <span className="wall-display-light" aria-hidden="true" />

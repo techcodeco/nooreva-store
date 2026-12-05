@@ -21,17 +21,16 @@ test('accessories reveal showcases a recognizable premium eyewear case', () => {
   assert.match(component, /A premium eyewear case/);
 });
 
-test('category name appears above the NOOREVA open sign on the right door', () => {
+test('category name replaces the OPEN plaque in the middle of the right door', () => {
   const rightDoor = component.match(/eyewear-entry-door-right[\s\S]*?<\/div>\s*<div className="eyewear-entry-scroll-cue"/);
   assert.ok(rightDoor, 'right door markup should exist');
   assert.match(rightDoor[0], /eyewear-entry-door-category/);
   assert.match(component, /fa \? 'لنزها'/);
   assert.match(component, /fa \? 'اکسسوری‌ها'/);
   assert.match(component, /fa \? 'عینک‌ها'/);
-  assert.match(rightDoor[0], /eyewear-entry-door-status-sign/);
-  assert.match(rightDoor[0], /باز/);
-  assert.match(rightDoor[0], /OPEN/);
-  assert.ok(rightDoor[0].indexOf('eyewear-entry-door-category') < rightDoor[0].indexOf('eyewear-entry-door-status-sign'));
+  assert.doesNotMatch(rightDoor[0], /eyewear-entry-door-status-sign/);
+  assert.doesNotMatch(rightDoor[0], /OPEN/);
+  assert.doesNotMatch(rightDoor[0], /فروشگاه باز است/);
 });
 
 test('scroll invitation no longer uses a circular frame', () => {

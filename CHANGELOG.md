@@ -1,4 +1,42 @@
+## 4.6.8 — Signature-wall hit-area repair and stand entrance copy refinement
+- Replaced perspective/3D-transformed frame buttons with flat, full-width rectangular hit areas to fix incomplete hover and click coverage in RTL and LTR layouts.
+- Removed sticky positioning from the selected-frame panel and corrected stacking order so it cannot overlap the frame grid.
+- Removed the extra stand-rotation instruction and gallery sublabels; the entrance now retains only the welcome line and a refined signature-frames headline.
+
+## 4.6.7 — Fixed cylindrical stand and signature-wall interaction
+- Replaced rotating rack illustration with a static premium cylindrical display.
+- Removed rotation copy and introduced curated-frame discovery copy.
+- Fixed full-card pointer hit areas and stacking for signature-wall selections.
+
+## 4.6.6
+- Refined the stands-page entrance display into fuller circular carousel tiers with separate rotations around each tier's center, avoiding the previous full-rack perspective skew.
+- Moved the floating selected frame inward and refreshed the stand's introductory copy; the upper display line no longer uses a rotation slogan, while the lower line guides visitors to rotate the stand and inspect frames from different angles.
+- Updated the interactive signature-wall copy to invite visitors to find a favourite frame and inspect its details up close.
+- Removed the repetitive homepage campaign split with the model portrait, “A frame that speaks your language” headline and repeated frame-guide button; retained the dedicated face-shape FinderBanner.
+
+## 4.6.5
+- Added the shared NOORÉVA boutique double-door entrance to the stands page, with localized stand-specific copy and scroll cue.
+- Replaced a generic central emblem with a custom rotating cylindrical eyewear rack illustration featuring three display tiers, mounted frames and a floating picked-frame detail.
+- Added staged, replayable scroll reveals to the signature wall, its frame bays, the “Three edits, three characters” heading and stand cards.
+- Extended homepage replay animations to the interactive stand, frame-shape discovery tiles and lens-feature cards.
+- Added reduced-motion fallbacks and expanded the regression suite; `npm run check` now runs every test file and the local asset check.
+
+## 4.6.4
+- Removed the OPEN / باز status plaque from the shared eyewear, contact-lenses, accessories and selected-brands entrances.
+- Moved each entrance's localized category title into the former plaque position on the right door, with responsive positioning retained.
+- Kept the OPEN / باز status plaque exclusively on the main homepage entrance.
+
+## 4.6.3
+- Brands boutique entrance now uses the same double-line domed vitrine, layered reveal and category-style greeting as eyewear, contact lenses and accessories.
+- Added a custom architectural brand-house emblem inside the dome, with localized “Most loved brands” copy and matching responsive/reduced-motion styles.
+
 # Changelog
+
+## 4.6.2
+- Restored the NOORÉVA wordmark and introductory copy on the left door of the selected-brands entrance, matching the other boutique category entries.
+- Replaced the plain central BRANDS heading with a premium editorial typographic composition, subtle concentric light treatment and bilingual supporting copy; no third-party brand logo or icon is used.
+- Updated the brands scroll cue to “برای دیدن برندهای منتخب، اسکرول کن” / “SCROLL TO DISCOVER SELECTED BRANDS”.
+
 
 ## 4.6.1
 - Moved the page-size select to the last position within the product filter fields on eyewear, contact lenses and accessories.

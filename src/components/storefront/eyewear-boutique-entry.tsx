@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 
-type BoutiqueEntryCategory = 'eyewear' | 'contact-lenses' | 'accessories' | 'brands';
+type BoutiqueEntryCategory = 'eyewear' | 'contact-lenses' | 'accessories' | 'brands' | 'stands';
 
 type EyewearBoutiqueEntryProps = {
   locale: 'fa' | 'en';
@@ -190,13 +190,240 @@ function AccessoryRevealArtwork({ locale }: { locale: 'fa' | 'en' }) {
   );
 }
 
+
+function StaticCylindricalEyewearStandArtwork({ locale }: { locale: 'fa' | 'en' }) {
+  const fa = locale === 'fa';
+
+  return (
+    <svg
+      className="eyewear-entry-vitrine-art eyewear-entry-vitrine-art--stands"
+      viewBox="0 0 720 560"
+      fill="none"
+      role="img"
+      aria-label={fa ? 'استند استوانه‌ای ثابت و لوکس با فریم‌های عینک' : 'A premium fixed cylindrical eyewear display with curated frames'}
+    >
+      <defs>
+        <linearGradient id="stand-metal" x1="236" y1="112" x2="486" y2="450" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#fff0cf" />
+          <stop offset=".22" stopColor="#d9bd87" />
+          <stop offset=".52" stopColor="#896d47" />
+          <stop offset=".78" stopColor="#e5d0a6" />
+          <stop offset="1" stopColor="#9b7a4d" />
+        </linearGradient>
+        <linearGradient id="stand-column" x1="285" y1="132" x2="435" y2="438" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#657568" />
+          <stop offset=".18" stopColor="#263b30" />
+          <stop offset=".55" stopColor="#17271f" />
+          <stop offset=".82" stopColor="#34483b" />
+          <stop offset="1" stopColor="#19271f" />
+        </linearGradient>
+        <linearGradient id="stand-glass" x1="0" y1="0" x2="0" y2="1">
+          <stop stopColor="#f8edcf" stopOpacity=".38" />
+          <stop offset=".52" stopColor="#d7e4d7" stopOpacity=".16" />
+          <stop offset="1" stopColor="#a9b9a9" stopOpacity=".06" />
+        </linearGradient>
+        <linearGradient id="stand-plinth" x1="210" y1="390" x2="505" y2="480" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#f2e1bb" />
+          <stop offset=".2" stopColor="#a88959" />
+          <stop offset=".48" stopColor="#f2dfb6" />
+          <stop offset=".76" stopColor="#80613c" />
+          <stop offset="1" stopColor="#e5cea0" />
+        </linearGradient>
+        <radialGradient id="stand-halo" cx="50%" cy="50%" r="50%">
+          <stop stopColor="#e4c995" stopOpacity=".35" />
+          <stop offset="1" stopColor="#e4c995" stopOpacity="0" />
+        </radialGradient>
+        <filter id="stand-soft-shadow" x="90" y="60" width="540" height="470" filterUnits="userSpaceOnUse">
+          <feGaussianBlur stdDeviation="17" />
+        </filter>
+        <filter id="stand-glass-shadow" x="150" y="100" width="420" height="360" filterUnits="userSpaceOnUse">
+          <feGaussianBlur stdDeviation="7" />
+        </filter>
+      </defs>
+
+      <path className="entry-arch-outer" d="M72 500V276C72 120 190 35 360 35s288 85 288 241v224" />
+      <path className="entry-arch-inner" d="M105 500V280c0-132 99-210 255-210s255 78 255 210v220" />
+      <path className="entry-arch-crown" d="M240 92c34-20 75-30 120-30s86 10 120 30" />
+      <path className="entry-vitrine-shelf" d="M116 470h488M146 500h428" />
+      <path className="entry-vitrine-support" d="M174 470v30m372-30v30" />
+
+      <ellipse cx="360" cy="448" rx="208" ry="29" fill="#030805" fillOpacity=".62" filter="url(#stand-soft-shadow)" />
+      <ellipse cx="360" cy="426" rx="214" ry="58" fill="url(#stand-halo)" />
+
+      {/* One architectural cylinder: fixed tiers, polished metal and a glass-like body. */}
+      <g className="stand-fixed-display">
+        <path d="M276 160c0-25 38-45 84-45s84 20 84 45v240c0 25-38 45-84 45s-84-20-84-45V160Z" fill="url(#stand-column)" stroke="url(#stand-metal)" strokeWidth="2.2" />
+        <ellipse cx="360" cy="160" rx="84" ry="30" fill="#829083" fillOpacity=".44" stroke="#ead6ad" strokeWidth="2" />
+        <ellipse cx="360" cy="160" rx="68" ry="21" fill="#1e3328" fillOpacity=".6" stroke="#f1dfba" strokeOpacity=".38" />
+        <path d="M292 164v232m136-232v232" stroke="#fff0cc" strokeOpacity=".3" strokeWidth="2" />
+        <path d="M306 175v203m108-203v203" stroke="#0d1a13" strokeOpacity=".58" strokeWidth="5" />
+        <path d="M318 171v207m84-207v207" stroke="#d7c092" strokeOpacity=".15" strokeWidth="1" />
+
+        {/* Fixed circular display ledges, integrated into the single column. */}
+        <g className="stand-fixed-tier stand-fixed-tier-top">
+          <ellipse cx="360" cy="205" rx="168" ry="37" fill="#17261f" fillOpacity=".34" filter="url(#stand-glass-shadow)" />
+          <path d="M192 190c0-18 75-33 168-33s168 15 168 33v10c0 19-75 34-168 34s-168-15-168-34v-10Z" fill="url(#stand-glass)" stroke="url(#stand-metal)" strokeWidth="3" />
+          <ellipse cx="360" cy="190" rx="168" ry="34" fill="#f2e2c3" fillOpacity=".1" stroke="#f5e5c4" strokeOpacity=".76" strokeWidth="1.5" />
+          <path d="M198 197c28 17 89 27 162 27s134-10 162-27" stroke="#fff0cf" strokeOpacity=".48" strokeWidth="1.5" />
+          <path d="M218 188h54m176 0h54" stroke="#f8e9c9" strokeOpacity=".68" strokeWidth="2" strokeLinecap="round" />
+        </g>
+        <g className="stand-fixed-tier stand-fixed-tier-middle">
+          <ellipse cx="360" cy="293" rx="190" ry="41" fill="#101a14" fillOpacity=".34" filter="url(#stand-glass-shadow)" />
+          <path d="M170 277c0-22 85-40 190-40s190 18 190 40v12c0 22-85 40-190 40s-190-18-190-40v-12Z" fill="url(#stand-glass)" stroke="url(#stand-metal)" strokeWidth="3.2" />
+          <ellipse cx="360" cy="277" rx="190" ry="39" fill="#f2e2c3" fillOpacity=".09" stroke="#f5e5c4" strokeOpacity=".8" strokeWidth="1.5" />
+          <path d="M178 286c32 19 102 30 182 30s150-11 182-30" stroke="#fff0cf" strokeOpacity=".54" strokeWidth="1.6" />
+          <path d="M198 274h64m196 0h64" stroke="#f8e9c9" strokeOpacity=".72" strokeWidth="2" strokeLinecap="round" />
+        </g>
+        <g className="stand-fixed-tier stand-fixed-tier-bottom">
+          <ellipse cx="360" cy="380" rx="168" ry="37" fill="#101a14" fillOpacity=".34" filter="url(#stand-glass-shadow)" />
+          <path d="M192 365c0-18 75-33 168-33s168 15 168 33v10c0 19-75 34-168 34s-168-15-168-34v-10Z" fill="url(#stand-glass)" stroke="url(#stand-metal)" strokeWidth="3" />
+          <ellipse cx="360" cy="365" rx="168" ry="34" fill="#f2e2c3" fillOpacity=".1" stroke="#f5e5c4" strokeOpacity=".76" strokeWidth="1.5" />
+          <path d="M198 372c28 17 89 27 162 27s134-10 162-27" stroke="#fff0cf" strokeOpacity=".48" strokeWidth="1.5" />
+          <path d="M218 363h54m176 0h54" stroke="#f8e9c9" strokeOpacity=".68" strokeWidth="2" strokeLinecap="round" />
+        </g>
+
+        {/* Eyewear stays mounted in place on the fixed display. */}
+        <g className="stand-fixed-frame" transform="translate(360 178) scale(.72)">
+          <path d="M-54-14h40c9 0 14 5 16 13l3 18c2 10-5 18-15 18h-27c-12 0-19-7-21-19l-4-18c-1-7 2-12 8-12Zm108 0H14C5-14 0-9-2-1l-3 18c-2 10 5 18 15 18h27c12 0 19-7 21-19l4-18c1-7-2-12-8-12Z" fill="#d7e1d6" fillOpacity=".2" stroke="#f5e3bd" strokeWidth="3.5" />
+          <path d="M-5-3c5-5 15-5 20 0M-67-11l-20-10m154 10 20-10" stroke="#f3dfb7" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M-43-4c12-8 26-9 37-3m20-1c11-6 25-5 37 3" stroke="#fff" strokeOpacity=".52" strokeWidth="1.5" strokeLinecap="round" />
+        </g>
+        <g className="stand-fixed-frame" transform="translate(360 265) scale(.86)">
+          <path d="M-54-14h40c9 0 14 5 16 13l3 18c2 10-5 18-15 18h-27c-12 0-19-7-21-19l-4-18c-1-7 2-12 8-12Zm108 0H14C5-14 0-9-2-1l-3 18c-2 10 5 18 15 18h27c12 0 19-7 21-19l4-18c1-7-2-12-8-12Z" fill="#d7e1d6" fillOpacity=".19" stroke="#f5e3bd" strokeWidth="3.5" />
+          <path d="M-5-3c5-5 15-5 20 0M-67-11l-20-10m154 10 20-10" stroke="#f3dfb7" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M-43-4c12-8 26-9 37-3m20-1c11-6 25-5 37 3" stroke="#fff" strokeOpacity=".52" strokeWidth="1.5" strokeLinecap="round" />
+        </g>
+        <g className="stand-fixed-frame" transform="translate(360 353) scale(.72)">
+          <path d="M-54-14h40c9 0 14 5 16 13l3 18c2 10-5 18-15 18h-27c-12 0-19-7-21-19l-4-18c-1-7 2-12 8-12Zm108 0H14C5-14 0-9-2-1l-3 18c-2 10 5 18 15 18h27c12 0 19-7 21-19l4-18c1-7-2-12-8-12Z" fill="#d7e1d6" fillOpacity=".2" stroke="#f5e3bd" strokeWidth="3.5" />
+          <path d="M-5-3c5-5 15-5 20 0M-67-11l-20-10m154 10 20-10" stroke="#f3dfb7" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M-43-4c12-8 26-9 37-3m20-1c11-6 25-5 37 3" stroke="#fff" strokeOpacity=".52" strokeWidth="1.5" strokeLinecap="round" />
+        </g>
+
+        <path d="M290 407c0 18 31 33 70 33s70-15 70-33" stroke="#eddbb6" strokeOpacity=".5" strokeWidth="1.4" />
+        <ellipse cx="360" cy="400" rx="84" ry="28" fill="#16271f" fillOpacity=".56" stroke="#d8c092" strokeWidth="1.8" />
+        <ellipse cx="360" cy="400" rx="66" ry="19" stroke="#f4e3c2" strokeOpacity=".42" strokeWidth="1.2" />
+        <path d="M302 151c15-12 36-19 58-19m58 19c-15-12-36-19-58-19" stroke="#fff3d4" strokeOpacity=".42" strokeWidth="1.8" strokeLinecap="round" />
+      </g>
+
+      {/* A broad, weighted circular plinth anchors the fixed display. */}
+      <g className="stand-fixed-plinth">
+        <path d="M190 416c0-18 76-33 170-33s170 15 170 33v17c0 19-76 35-170 35s-170-16-170-35v-17Z" fill="url(#stand-plinth)" stroke="#f0dfbb" strokeWidth="1.6" />
+        <ellipse cx="360" cy="416" rx="170" ry="33" fill="#ddc89e" stroke="#f8e9c9" strokeWidth="2" />
+        <ellipse cx="360" cy="416" rx="151" ry="25" fill="#29382e" fillOpacity=".92" stroke="#bda477" strokeWidth="1.2" />
+        <ellipse cx="360" cy="416" rx="132" ry="19" stroke="#f0ddb8" strokeOpacity=".48" strokeWidth="1" />
+        <path d="M226 427c38 17 92 25 134 25s96-8 134-25" stroke="#fff0cf" strokeOpacity=".55" strokeWidth="1.5" />
+        <text x="360" y="421" fill="#ebdbb9" fillOpacity=".86" fontSize="8" fontFamily="Georgia,serif" letterSpacing="3" textAnchor="middle">NOORÉVA</text>
+      </g>
+    </svg>
+  );
+}
+
+function BrandSelectionArtwork({ locale }: { locale: 'fa' | 'en' }) {
+  const fa = locale === 'fa';
+
+  return (
+    <svg
+      className="eyewear-entry-vitrine-art eyewear-entry-vitrine-art--brands"
+      viewBox="0 0 720 560"
+      fill="none"
+      role="img"
+      aria-label={fa ? 'نماد انتزاعی سه خانه و نشان معماری برای مجموعه برندهای اپتیک' : 'An abstract architectural emblem representing a curated collection of optical brands'}
+    >
+      <defs>
+        <linearGradient id="brand-portal-gold" x1="160" y1="170" x2="560" y2="450" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#f4e5c5" stopOpacity=".09" />
+          <stop offset=".48" stopColor="#d3b477" stopOpacity=".18" />
+          <stop offset="1" stopColor="#8c7046" stopOpacity=".035" />
+        </linearGradient>
+        <linearGradient id="brand-emblem-metal" x1="316" y1="190" x2="408" y2="366" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#fff3d5" />
+          <stop offset=".48" stopColor="#d7b77e" />
+          <stop offset="1" stopColor="#98764a" />
+        </linearGradient>
+        <radialGradient id="brand-emblem-halo" cx="50%" cy="45%" r="58%">
+          <stop stopColor="#d9bd89" stopOpacity=".2" />
+          <stop offset="1" stopColor="#d9bd89" stopOpacity="0" />
+        </radialGradient>
+        <filter id="brand-emblem-glow" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="8" />
+        </filter>
+        <filter id="brand-emblem-shadow" x="-50%" y="-30%" width="200%" height="180%">
+          <feGaussianBlur stdDeviation="14" />
+        </filter>
+      </defs>
+
+      {/* The same double-line domed vitrine used by the eyewear, lens and accessory entries. */}
+      <path className="entry-arch-outer" d="M72 500V276C72 120 190 35 360 35s288 85 288 241v224" />
+      <path className="entry-arch-inner" d="M105 500V280c0-132 99-210 255-210s255 78 255 210v220" />
+      <path className="entry-arch-crown" d="M240 92c34-20 75-30 120-30s86 10 120 30" />
+      <path className="entry-vitrine-shelf" d="M116 470h488M146 500h428" />
+      <path className="entry-vitrine-support" d="M174 470v30m372-30v30" />
+
+      <ellipse className="brand-emblem-shadow" cx="360" cy="427" rx="182" ry="27" fill="#070c08" fillOpacity=".55" filter="url(#brand-emblem-shadow)" />
+      <ellipse cx="360" cy="286" rx="236" ry="148" fill="url(#brand-emblem-halo)" />
+      <g className="brand-emblem-orbit">
+        <path d="M128 338c50-100 137-154 232-154s182 54 232 154" />
+        <path d="M153 362c57 65 128 98 207 98s150-33 207-98" />
+        <path d="M164 254c54-58 121-88 196-88s142 30 196 88" strokeDasharray="2 10" />
+      </g>
+
+      {/* Three distinct architectural portals: a visual shorthand for several brand houses. */}
+      <g className="brand-portal brand-portal-side brand-portal-left">
+        <path d="M156 426V325c0-63 39-104 91-104s91 41 91 104v101Z" fill="url(#brand-portal-gold)" />
+        <path d="M174 426V326c0-50 29-83 73-83s73 33 73 83v100" />
+        <path d="M194 426V329c0-37 20-62 53-62s53 25 53 62v97" />
+        <path d="M216 296c9-8 20-12 31-12s22 4 31 12" />
+      </g>
+      <g className="brand-portal brand-portal-side brand-portal-right">
+        <path d="M382 426V325c0-63 39-104 91-104s91 41 91 104v101Z" fill="url(#brand-portal-gold)" />
+        <path d="M400 426V326c0-50 29-83 73-83s73 33 73 83v100" />
+        <path d="M420 426V329c0-37 20-62 53-62s53 25 53 62v97" />
+        <path d="M442 296c9-8 20-12 31-12s22 4 31 12" />
+      </g>
+      <g className="brand-portal brand-portal-main">
+        <path d="M250 426V257c0-91 45-146 110-146s110 55 110 146v169Z" fill="url(#brand-portal-gold)" />
+        <path d="M270 426V259c0-75 35-122 90-122s90 47 90 122v167" />
+        <path d="M291 426V263c0-59 26-97 69-97s69 38 69 97v163" />
+        <path d="M314 426V270c0-43 18-71 46-71s46 28 46 71v156" />
+      </g>
+
+      {/* A bespoke abstract brand seal — geometric, not a logo belonging to any label. */}
+      <g className="brand-emblem-mark">
+        <path className="brand-emblem-mark-glow" d="m360 216 57 48-57 48-57-48 57-48Z" stroke="#d9b77c" strokeWidth="13" filter="url(#brand-emblem-glow)" />
+        <path d="m360 218 49 46-49 46-49-46 49-46Z" fill="#18251d" fillOpacity=".38" stroke="url(#brand-emblem-metal)" strokeWidth="2.2" />
+        <path d="m360 232 34 32-34 32-34-32 34-32Z" stroke="url(#brand-emblem-metal)" strokeWidth="1.5" />
+        <path d="M360 244v40m-20-20h40" stroke="url(#brand-emblem-metal)" strokeWidth="1.4" strokeLinecap="round" />
+        <path d="m360 251 13 13-13 13-13-13 13-13Z" fill="url(#brand-emblem-metal)" fillOpacity=".78" />
+      </g>
+
+      <g className="brand-emblem-plinths">
+        <path d="M178 426h116l-13 15H191l-13-15Z" fill="#c3a371" fillOpacity=".16" stroke="#d8bf91" strokeOpacity=".52" />
+        <path d="M426 426h116l-13 15H439l-13-15Z" fill="#c3a371" fillOpacity=".16" stroke="#d8bf91" strokeOpacity=".52" />
+        <path d="M284 426h152l-18 19h-116l-18-19Z" fill="#d6b981" fillOpacity=".2" stroke="#e6cea0" strokeOpacity=".7" />
+        <path d="M313 445h94" stroke="#f1dfb9" strokeOpacity=".55" strokeWidth="1.2" />
+      </g>
+      <g className="brand-emblem-light-points">
+        <path d="M360 91v17m-8.5-8.5h17M188 190v12m-6-6h12M532 190v12m-6-6h12" />
+        <circle cx="148" cy="382" r="2.5" />
+        <circle cx="572" cy="382" r="2.5" />
+      </g>
+    </svg>
+  );
+}
+
 export function EyewearBoutiqueEntry({ locale, category = 'eyewear' }: EyewearBoutiqueEntryProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const fa = locale === 'fa';
   const isContactLenses = category === 'contact-lenses';
   const isAccessories = category === 'accessories';
   const isBrands = category === 'brands';
-  const titleId = isContactLenses ? 'contact-lens-entry-title' : isBrands ? 'brands-entry-title' : isAccessories ? 'accessories-entry-title' : 'eyewear-entry-title';
+  const isStands = category === 'stands';
+  const titleId = isContactLenses ? 'contact-lens-entry-title' : isBrands ? 'brands-entry-title' : isAccessories ? 'accessories-entry-title' : isStands ? 'stands-entry-title' : 'eyewear-entry-title';
+  const scrollCueText = isBrands
+    ? (fa ? 'برای دیدن برندهای منتخب، اسکرول کن' : 'SCROLL TO DISCOVER SELECTED BRANDS')
+    : isStands
+      ? (fa ? 'برای دیدن استندهای منتخب، اسکرول کن' : 'SCROLL TO DISCOVER THE CURATED STANDS')
+      : (fa ? 'برای دیدن محصولات، اسکرول کن' : 'SCROLL TO EXPLORE THE COLLECTION');
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -241,28 +468,34 @@ export function EyewearBoutiqueEntry({ locale, category = 'eyewear' }: EyewearBo
     };
   }, []);
 
-  const introClass = `eyewear-entry${fa ? ' is-fa' : ' is-en'}${isContactLenses ? ' is-contact-lenses eyewear-entry--contact-lenses' : isAccessories ? ' is-accessories eyewear-entry--accessories' : isBrands ? ' is-brands eyewear-entry--brands' : ' is-eyewear'}`;
+  const introClass = `eyewear-entry${fa ? ' is-fa' : ' is-en'}${isContactLenses ? ' is-contact-lenses eyewear-entry--contact-lenses' : isAccessories ? ' is-accessories eyewear-entry--accessories' : isBrands ? ' is-brands eyewear-entry--brands' : isStands ? ' is-stands eyewear-entry--stands' : ' is-eyewear'}`;
   const categoryDoorTitle = isContactLenses
     ? (fa ? 'لنزها' : 'CONTACT LENSES')
-    : isAccessories
-      ? (fa ? 'اکسسوری‌ها' : 'ACCESSORIES')
-      : isBrands
-        ? (fa ? 'برندهای منتخب' : 'SELECTED BRANDS')
-        : (fa ? 'عینک‌ها' : 'EYEWEAR');
+    : isStands
+      ? (fa ? 'استند منتخب' : 'THE CURATED STAND')
+      : isAccessories
+        ? (fa ? 'اکسسوری‌ها' : 'ACCESSORIES')
+        : isBrands
+          ? (fa ? 'برندهای منتخب' : 'SELECTED BRANDS')
+          : (fa ? 'عینک‌ها' : 'EYEWEAR');
   const welcome = isContactLenses
     ? (fa ? 'به دنیای لنزهای تماسی خوش آمدی' : 'WELCOME TO CONTACT LENSES')
-    : isBrands
-      ? (fa ? 'به مجموعه برندهای منتخب NOORÉVA خوش آمدی' : 'WELCOME TO THE SELECTED BRANDS')
-    : isAccessories
-      ? (fa ? 'به دنیای اکسسوری‌های NOORÉVA خوش آمدی' : 'WELCOME TO NOORÉVA ACCESSORIES')
-      : (fa ? 'به فروشگاه NOORÉVA خوش آمدی' : 'WELCOME TO THE NOORÉVA STORE');
+    : isStands
+      ? (fa ? 'به ویترین استندهای نوروا خوش آمدی' : 'WELCOME TO THE NOORÉVA STAND EDIT')
+      : isBrands
+        ? (fa ? 'به مجموعه برندهای منتخب NOORÉVA خوش آمدی' : 'WELCOME TO THE SELECTED BRANDS')
+        : isAccessories
+          ? (fa ? 'به دنیای اکسسوری‌های NOORÉVA خوش آمدی' : 'WELCOME TO NOORÉVA ACCESSORIES')
+          : (fa ? 'به فروشگاه NOORÉVA خوش آمدی' : 'WELCOME TO THE NOORÉVA STORE');
   const interiorLine = isContactLenses
     ? (fa ? 'رنگ و شفافیت را با نگاهی تازه تجربه کن.' : 'Discover a clearer, more colourful point of view.')
-    : isBrands
-      ? (fa ? 'نام‌هایی که هر کدام امضای خود را دارند.' : 'Distinctive names. Individual signatures.')
-    : isAccessories
-      ? (fa ? 'جزئیات کوچک، همراهی ماندگار.' : 'Thoughtful details, made to stay with you.')
-      : (fa ? 'اینجا، هر انتخاب پنجره‌ای‌ست به نگاهی تازه.' : 'Where every choice opens a new view.');
+    : isStands
+      ? (fa ? 'فریم‌هایی با امضای ماندگار' : 'Frames with a lasting signature.')
+      : isBrands
+        ? (fa ? 'محبوب‌ترین برندها' : 'THE MOST LOVED BRANDS')
+        : isAccessories
+          ? (fa ? 'جزئیات کوچک، همراهی ماندگار.' : 'Thoughtful details, made to stay with you.')
+          : (fa ? 'اینجا، هر انتخاب پنجره‌ای‌ست به نگاهی تازه.' : 'Where every choice opens a new view.');
 
   return (
     <section
@@ -294,8 +527,22 @@ export function EyewearBoutiqueEntry({ locale, category = 'eyewear' }: EyewearBo
                 <span className="eyewear-entry-vitrine-glow" />
               </div>
             </>
+          ) : isStands ? (
+            <div className="eyewear-entry-vitrine eyewear-entry-vitrine--stands">
+              <StaticCylindricalEyewearStandArtwork locale={locale} />
+              <span className="eyewear-entry-vitrine-glow" />
+            </div>
           ) : isBrands ? (
-            <div className="eyewear-entry-brands-atmosphere" aria-hidden="true"><span /><span /><span /></div>
+            <div className="eyewear-entry-vitrine eyewear-entry-vitrine--brands">
+              <BrandSelectionArtwork locale={locale} />
+              <div className="eyewear-entry-vitrine-label eyewear-entry-vitrine-label-top">
+                {fa ? 'گزیده‌ای از خانه‌های برتر اپتیک' : 'A CURATED WORLD OF OPTICAL BRANDS'}
+              </div>
+              <div className="eyewear-entry-vitrine-label eyewear-entry-vitrine-label-bottom">
+                {fa ? 'نام‌های ماندگار · امضاهای متفاوت' : 'DISTINCTIVE NAMES · INDIVIDUAL SIGNATURES'}
+              </div>
+              <span className="eyewear-entry-vitrine-glow" />
+            </div>
           ) : isAccessories ? (
             <div className="eyewear-entry-vitrine eyewear-entry-vitrine--accessories">
               <AccessoryRevealArtwork locale={locale} />
@@ -332,41 +579,37 @@ export function EyewearBoutiqueEntry({ locale, category = 'eyewear' }: EyewearBo
           )}
         </div>
 
-        {isBrands ? (
-          <div className="eyewear-entry-interior-message eyewear-entry-brands-centre" aria-live="polite">
-            <span className="eyewear-entry-brands-eyebrow">NOORÉVA / THE BRAND EDIT</span>
-            <h1 id={titleId}>{fa ? 'برندها' : 'BRANDS'}</h1>
-            <span className="eyewear-entry-brands-subtitle">{fa ? 'نام‌هایی با امضای مستقل' : 'Distinctive names. Individual signatures.'}</span>
-            <i aria-hidden="true" />
-          </div>
-        ) : (
-          <div className="eyewear-entry-interior-message" aria-live="polite">
-            <span className="eyewear-entry-welcome" dir={fa ? 'rtl' : 'ltr'}>{welcome}</span>
-            <h2>{interiorLine}</h2>
-          </div>
-        )}
+        <div className="eyewear-entry-interior-message" aria-live="polite">
+          <span className="eyewear-entry-welcome" dir={fa ? 'rtl' : 'ltr'}>{welcome}</span>
+          <h2 id={titleId}>{interiorLine}</h2>
+          {isBrands && (
+            <p className="eyewear-entry-brands-description">
+              {fa
+                ? 'از نام‌های شناخته‌شده تا نگاه‌های تازه؛ جهان متنوع برندهای اپتیک را کشف کن.'
+                : 'From established names to fresh perspectives, discover a considered world of optical design.'}
+            </p>
+          )}
+        </div>
 
         <div className="eyewear-entry-door eyewear-entry-door-left">
           <span /><span /><span /><span /><i />
           <b className="eyewear-entry-door-edge" />
-          {!isBrands && <div className="eyewear-entry-door-copy eyewear-entry-door-copy-left">
-            <h1 id={titleId}>NOORÉVA</h1>
+          <div className="eyewear-entry-door-copy eyewear-entry-door-copy-left">
+            <h1 id={!isBrands ? titleId : undefined}>NOORÉVA</h1>
             <span>{fa ? 'هر نگاه، روایت تازه‌ای از توست.' : 'Every glance tells a story that is yours.'}</span>
             <i />
-          </div>}
+          </div>
         </div>
         <div className="eyewear-entry-door eyewear-entry-door-right">
           <span /><span /><span /><span /><i />
           <b className="eyewear-entry-door-edge" />
           <div className="eyewear-entry-door-category" dir={fa ? 'rtl' : 'ltr'}>{categoryDoorTitle}</div>
-          <div className="eyewear-entry-door-status-sign" aria-label={fa ? 'فروشگاه باز است' : 'The boutique is open'}>
-            <span>NOORÉVA</span>
-            <strong><i aria-hidden="true" />{fa ? 'باز' : 'OPEN'}</strong>
-          </div>
           <div className="eyewear-entry-door-copy eyewear-entry-door-copy-right">
             <span>{isContactLenses
               ? (fa ? 'رنگ نگاهت را کشف کن' : 'DISCOVER A NEW SHADE OF YOU')
-              : isBrands
+              : isStands
+                ? (fa ? 'ویترینی برای انتخاب‌های خاص تو' : 'A DISPLAY OF DISTINCTIVE FRAMES')
+                : isBrands
                 ? (fa ? 'امضای هر برند، روایتی مستقل' : 'EVERY BRAND HAS A SIGNATURE')
               : isAccessories
                 ? (fa ? 'جزئیاتی برای همراهی هر روز' : 'DETAILS FOR EVERY DAY')
@@ -375,7 +618,11 @@ export function EyewearBoutiqueEntry({ locale, category = 'eyewear' }: EyewearBo
               ? (fa
                 ? 'با لنزهایی آشنا شو که جلوه‌ای تازه به نگاهت می‌بخشند.'
                 : 'Explore contact lenses that bring a fresh expression to your eyes.')
-              : isBrands
+              : isStands
+                ? (fa
+                  ? 'از میان فریم‌های روی استند، عینک موردعلاقه‌ات را پیدا کن و با جزئیاتش از نزدیک آشنا شو.'
+                  : 'Find your favourite frame on the display and take a closer look at its details.')
+                : isBrands
                 ? (fa
                   ? 'از میان نام‌های منتخب دنیای اپتیک، برند و سبک مورد علاقه‌ات را پیدا کن.'
                   : 'Discover a considered selection of names from the world of eyewear and optical design.')
@@ -390,8 +637,8 @@ export function EyewearBoutiqueEntry({ locale, category = 'eyewear' }: EyewearBo
           </div>
         </div>
 
-        <div className="eyewear-entry-scroll-cue" aria-label={fa ? 'برای دیدن محصولات به پایین اسکرول کن' : 'Scroll down to explore the products'}>
-          <span className="eyewear-entry-scroll-text">{fa ? 'برای دیدن محصولات، اسکرول کن' : 'SCROLL TO EXPLORE THE COLLECTION'}</span>
+        <div className="eyewear-entry-scroll-cue" aria-label={scrollCueText}>
+          <span className="eyewear-entry-scroll-text">{scrollCueText}</span>
           <span className="eyewear-entry-scroll-icon" aria-hidden="true">
             <svg viewBox="0 0 24 34" fill="none"><path d="M12 2v25M5.5 20 12 27l6.5-7" /></svg>
           </span>

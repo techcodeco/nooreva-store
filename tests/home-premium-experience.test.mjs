@@ -13,10 +13,9 @@ test('quick discovery hover remains high-contrast in dark theme', () => {
   assert.match(css, /\.dark \.quick-discovery-links a:focus-visible/);
 });
 
-test('campaign seal is localized and hidden on small screens', () => {
-  assert.match(home, /استایل،<br\/>نه قانون/);
-  assert.match(home, /STYLE<br\/>NOT RULES/);
-  assert.match(css, /@media \(max-width: 760px\)\s*\{\s*\.campaign-sticker \{ display: none !important;/);
+test('redundant portrait campaign and repeated frame-guide CTA are removed while the face-finder section stays', () => {
+  assert.doesNotMatch(home, /campaign-split|nooreva-model\.webp|عینکی که|STYLE\s*NOT RULES/);
+  assert.match(home, /<FinderBanner locale=\{locale\}\/>/);
 });
 
 test('featured products enter with a staggered animation when filters change', () => {
@@ -35,10 +34,11 @@ test('stand navigation is grouped above the selected-frame content', () => {
   assert.equal((stand.match(/className="wall-display-controls"/g) ?? []).length, 1, 'there must be one control group');
 });
 
-test('stand is constrained, sticky on desktop, and compact on mobile', () => {
+test('stand is constrained and the detail panel never overlays its clickable frame grid', () => {
   assert.match(css, /\.wall-display-section\s*\{[\s\S]*?width:\s*min\(1480px, calc\(100% - 48px\)\)/);
-  assert.match(css, /\.wall-display-detail\s*\{[\s\S]*?position:\s*sticky[\s\S]*?top:\s*96px/);
-  assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.wall-display-detail,[\s\S]*?position:\s*relative/);
+  const hitAreaFix = css.slice(css.lastIndexOf('/* NOORÉVA 4.6.8 —'));
+  assert.match(hitAreaFix, /\.wall-display-detail\s*\{[\s\S]*?position:\s*relative !important[\s\S]*?top:\s*auto !important/);
+  assert.match(hitAreaFix, /\.wall-display-room\s*\{[\s\S]*?isolation:\s*isolate[\s\S]*?perspective:\s*none !important/);
 });
 
 test('four featured frames occupy one balanced row and six remain a three-column display', () => {
@@ -47,11 +47,14 @@ test('four featured frames occupy one balanced row and six remain a three-column
   assert.match(css, /@media \(max-width: 1100px\)[\s\S]*?\.wall-display-bays,\s*\.wall-display-bays\[data-count=\"4\"\] \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\); \}/);
 });
 
-test('stand uses lightweight CSS 3D depth with a reduced-motion fallback', () => {
-  assert.match(css, /\.wall-display-bays\s*\{[\s\S]*?perspective:\s*1450px/);
-  assert.match(css, /\.wall-display-bay\s*\{[\s\S]*?transform-style:\s*preserve-3d/);
-  assert.match(css, /\.wall-display-bay\.is-active\s*\{[\s\S]*?translateZ\(17px\)/);
-  assert.match(css, /prefers-reduced-motion: reduce[\s\S]*?\.wall-display-bay,[\s\S]*?transform: none !important/);
+test('stand selection uses flat pointer-safe card geometry instead of perspective hit areas', () => {
+  const hitAreaFix = css.slice(css.lastIndexOf('/* NOORÉVA 4.6.8 —'));
+  assert.match(hitAreaFix, /perspective: none !important/);
+  assert.match(hitAreaFix, /transform-style: flat !important/);
+  assert.match(hitAreaFix, /backface-visibility: visible !important/);
+  assert.match(hitAreaFix, /pointer-events: auto !important/);
+  assert.match(hitAreaFix, /wall-display-bay:hover[\s\S]*?translateY\(-3px\) scale\(1\.008\)/);
+  assert.match(hitAreaFix, /prefers-reduced-motion: reduce[\s\S]*?wall-display-bay:hover[\s\S]*?transform: none !important/);
 });
 
 test('stand footnote uses customer-facing language rather than implementation details', () => {

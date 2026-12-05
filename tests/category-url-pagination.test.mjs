@@ -46,16 +46,21 @@ test('category door title is unframed and more prominent', () => {
   assert.match(category, /background:\s*transparent/);
   assert.match(category, /box-shadow:\s*none/);
   assert.match(category, /font:\s*800/);
-  assert.match(category, /top:\s*25%/);
+  assert.match(category, /top:\s*42%/);
 });
 
-test('OPEN sign sits around the middle of the door below the category title', () => {
-  const sign = css.match(/\.eyewear-entry-door-status-sign\s*\{([^}]*)\}/)?.[1] ?? '';
-  assert.match(sign, /top:\s*42%/);
-  assert.match(css, /\.eyewear-entry-door-category\s*\{[^}]*top:\s*25%/);
+test('category title occupies the former OPEN-sign position without a status plaque', () => {
+  const category = css.match(/\.eyewear-entry-door-category\s*\{([^}]*)\}/)?.[1] ?? '';
+  assert.match(category, /top:\s*42%/);
+  assert.doesNotMatch(css, /\.eyewear-entry-door-status-sign/);
+  const component = fs.readFileSync('src/components/storefront/eyewear-boutique-entry.tsx', 'utf8');
+  assert.doesNotMatch(component, /eyewear-entry-door-status-sign|The boutique is open/);
+  const home = fs.readFileSync('src/components/storefront/cinematic-entrance.tsx', 'utf8');
+  assert.match(home, /entrance-door-sign/);
+  assert.match(home, /fa \? 'باز' : 'OPEN'/);
 });
 
 test('category pagination regression test is part of the project check command', () => {
-  assert.match(pkg.version, /^4\.6\.1$/);
-  assert.match(pkg.scripts.check, /test:category-url-pagination/);
+  assert.match(pkg.version, /^4\.6\.8$/);
+  assert.match(pkg.scripts.check, /tests\/\*\.test\.mjs/);
 });

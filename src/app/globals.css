@@ -1242,23 +1242,6 @@ html[dir="rtl"] .modern-section-heading h2 { font-family: Tahoma,"Segoe UI",Aria
 .product-card-bottom strong { color: var(--text); font-size: 12px; }
 .product-grid { align-items: start; }
 
-/* Campaign panel */
-.campaign-split { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); gap: 0; align-items: stretch; padding-top: 34px; padding-bottom: 35px; }
-.campaign-image { position: relative; min-height: 480px; overflow: hidden; border-radius: 23px 0 0 23px; background: #d9c5b0; }
-html[dir="rtl"] .campaign-image { border-radius: 0 23px 23px 0; }
-.campaign-image img { object-fit: cover; object-position: 55% 35%; transition: transform 1s cubic-bezier(.2,.7,.2,1); }
-.campaign-split:hover .campaign-image img { transform: scale(1.045); }
-.campaign-sticker { position: absolute; top: 21px; inset-inline-start: 21px; width: 76px; height: 76px; border-radius: 50%; display: grid; place-content: center; text-align: center; background: var(--butter); color: #273d34; font: 700 10px/1.3 Arial,sans-serif; letter-spacing: .1em; transform: rotate(-12deg); box-shadow: 0 9px 25px rgba(0,0,0,.12); }
-.campaign-copy { position: relative; padding: clamp(30px,5vw,72px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; background: var(--mint); border-radius: 0 23px 23px 0; color: #1c3c33; overflow: hidden; }
-html[dir="rtl"] .campaign-copy { border-radius: 23px 0 0 23px; }
-.campaign-copy:after { content: 'NOORÉVA'; position: absolute; bottom: -17px; inset-inline-end: -7px; color: rgba(29,64,53,.045); font: 800 clamp(50px,7vw,110px)/1 Arial,sans-serif; letter-spacing: -.08em; pointer-events: none; }
-.campaign-copy .modern-kicker { color: #557268; }
-.campaign-copy h2 { position: relative; z-index: 1; margin: 23px 0 14px; font: 400 clamp(34px,4.4vw,57px)/1.18 Georgia,serif; letter-spacing: -.04em; }
-html[dir="rtl"] .campaign-copy h2 { font-family: Tahoma,"Segoe UI",Arial,sans-serif; font-size: clamp(30px,3.6vw,47px); font-weight: 800; line-height: 1.55; }
-.campaign-copy h2 em { color: var(--accent-strong); font-weight: 400; }
-.campaign-copy p { position: relative; z-index: 1; max-width: 400px; margin: 0 0 25px; color: #60766b; font-size: 11px; line-height: 2.1; }
-.campaign-counter { position: absolute; bottom: 23px; inset-inline-end: 25px; z-index: 1; display: flex; gap: 20px; color: rgba(34,68,55,.55); font: 8px Arial,sans-serif; letter-spacing: .14em; }
-
 /* Lens feature cards */
 .lens-feature-section { padding-top: 50px; }
 .lens-feature-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
@@ -1388,7 +1371,6 @@ html[dir="rtl"] .editorial-content h2, html[dir="rtl"] .finder-copy h2, html[dir
   .service-ribbon { width: calc(100% - 34px); grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 15px; }
   .service-ribbon > div:nth-child(2) { border-inline-end: 0; }
   .service-ribbon > div:nth-child(3) { border-inline-end: 1px solid var(--line); }
-  .campaign-image { min-height: 400px; }
   .finder-live-layout { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) {
@@ -1495,13 +1477,6 @@ html[dir="rtl"] .editorial-content h2, html[dir="rtl"] .finder-copy h2, html[dir
   .product-card-info p { min-height: 0; margin: 4px 0; font-size: 8px; }
   .product-card-bottom strong { font-size: 10px; }
   .swatches i { width: 8px; height: 8px; }
-  .campaign-split { grid-template-columns: 1fr; padding-block: 20px; }
-  .campaign-image { min-height: 330px; border-radius: 18px 18px 0 0 !important; }
-  .campaign-copy { min-height: 310px; padding: 25px 21px 65px; border-radius: 0 0 18px 18px !important; }
-  .campaign-copy h2 { font-size: 35px; }
-  html[dir="rtl"] .campaign-copy h2 { font-size: 27px; }
-  .campaign-copy p { font-size: 9px; }
-  .campaign-counter { bottom: 18px; inset-inline-end: 18px; }
   .interactive-stand-section { padding-block: 45px 34px; }
   .lens-feature-section { padding-top: 30px; }
   .lens-feature-grid { grid-template-columns: 1fr; gap: 9px; }
@@ -1630,9 +1605,6 @@ html[dir="rtl"] .editorial-content h2, html[dir="rtl"] .finder-copy h2, html[dir
 .dark .category-feature-card.sand { background: #464033; color: #f2ebdb; }
 .dark .category-card-copy h3 { color: inherit; }
 .dark .category-card-copy > span, .dark .category-card-number { color: rgba(255,255,255,.64); }
-.dark .campaign-copy { background: #2b4940; color: #f0eee5; }
-.dark .campaign-copy h2 { color: #f0eee5; }
-.dark .campaign-copy p, .dark .campaign-copy .modern-kicker { color: #c0cec4; }
 .dark .lens-feature-card { color: #1d3029; }
 .dark .interactive-stand-section { background: linear-gradient(135deg,#263b34,#35463c); color: #eff0e6; }
 .dark .interactive-stand-heading h2 { color: #eff0e6; }
@@ -3373,22 +3345,6 @@ html[dir="rtl"] .eyewear-entry-progress span { transform-origin: right center; }
 .dark .quick-discovery-links a:focus-visible i { color: #8a6c3e; }
 .dark .quick-discovery-links a:focus-visible { outline: 2px solid #d3b989; outline-offset: 3px; }
 
-.campaign-sticker {
-  display: grid;
-  place-items: center;
-  padding: 8px;
-  line-height: 1.45;
-  text-wrap: balance;
-}
-html[dir="rtl"] .campaign-sticker {
-  font-family: Tahoma, "Segoe UI", Arial, sans-serif;
-  font-size: 11px;
-  letter-spacing: 0;
-  line-height: 1.65;
-}
-@media (max-width: 760px) {
-  .campaign-sticker { display: none !important; }
-}
 
 /* Featured products: layered 3D boutique reveal with a clear, staggered landing. */
 .modern-product-grid {
@@ -4118,7 +4074,7 @@ html[dir="rtl"] .eyewear-product-entry:hover .product-card { transform: translat
 .eyewear-entry-door-category {
   position: absolute;
   z-index: 9;
-  top: 25%;
+  top: 42%;
   left: 50%;
   width: max-content;
   max-width: 92%;
@@ -4139,50 +4095,6 @@ html[dir="rtl"] .eyewear-product-entry:hover .product-card { transform: translat
 .eyewear-entry.is-en .eyewear-entry-door-category {
   font: 800 clamp(11px, .95vw, 15px)/1.3 Arial,sans-serif;
   letter-spacing: .14em;
-}
-.eyewear-entry-door-status-sign {
-  position: absolute;
-  z-index: 9;
-  top: 42%;
-  left: 50%;
-  min-width: clamp(94px, 9vw, 126px);
-  padding: 7px 12px 8px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  transform: translateX(-50%) translateZ(18px);
-  border: 1px solid rgba(112,87,48,.65);
-  border-radius: 5px;
-  color: #263b31;
-  background: linear-gradient(145deg, rgba(250,244,226,.98), rgba(214,196,158,.97) 58%, rgba(245,232,202,.98));
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -2px 6px rgba(104,77,39,.12), 0 7px 18px rgba(0,0,0,.3);
-  text-align: center;
-  backface-visibility: hidden;
-  pointer-events: none;
-}
-.eyewear-entry-door-status-sign > span {
-  color: #334b3d;
-  font: 600 9px/1.2 Georgia,'Times New Roman',serif;
-  letter-spacing: .2em;
-}
-.eyewear-entry-door-status-sign strong {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  color: #244b36;
-  font: 700 15px/1.1 Arial,Tahoma,sans-serif;
-  letter-spacing: .08em;
-}
-.eyewear-entry-door-status-sign strong i {
-  width: 6px;
-  height: 6px;
-  flex: 0 0 6px;
-  border-radius: 50%;
-  background: #4a8a58;
-  box-shadow: 0 0 0 3px rgba(74,138,88,.13), 0 0 8px rgba(74,138,88,.42);
 }
 .eyewear-entry-door-copy-right { top: 64%; gap: clamp(9px, 1.2vw, 16px); }
 .eyewear-entry-door-copy-right > span { font-size: clamp(17px, 1.75vw, 25px); }
@@ -4211,11 +4123,8 @@ html[dir="rtl"] .eyewear-product-entry:hover .product-card { transform: translat
 @keyframes accessory-case-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
 @keyframes accessory-cloth-float { 0%,100% { transform: translate(0,0) rotate(15deg); } 50% { transform: translate(-3px,-5px) rotate(13deg); } }
 @media (max-width: 900px) {
-  .eyewear-entry-door-category { top: 24%; font-size: clamp(15px, 2.1vw, 19px); }
+  .eyewear-entry-door-category { top: 41%; font-size: clamp(15px, 2.1vw, 19px); }
   .eyewear-entry.is-en .eyewear-entry-door-category { font-size: clamp(10px, 1.45vw, 13px); }
-  .eyewear-entry-door-status-sign { top: 41%; min-width: 92px; padding: 6px 9px 7px; }
-  .eyewear-entry-door-status-sign > span { font-size: 8px; }
-  .eyewear-entry-door-status-sign strong { font-size: 14px; }
   .eyewear-entry--accessories .eyewear-entry-vitrine-art--accessories { width: 82%; height: 88%; max-height: 88%; }
 }
 @media (max-width: 700px) {
@@ -4225,12 +4134,8 @@ html[dir="rtl"] .eyewear-product-entry:hover .product-card { transform: translat
   .eyewear-entry-scroll-cue::after { height: 10px; }
   .eyewear-entry-scroll-text { font-size: 7px; }
   .eyewear-entry.is-fa .eyewear-entry-scroll-text { font-size: 9px; }
-  .eyewear-entry-door-category { top: 22%; max-width: 92%; font-size: clamp(13px, 4vw, 17px); line-height: 1.55; }
+  .eyewear-entry-door-category { top: 39%; max-width: 92%; font-size: clamp(13px, 4vw, 17px); line-height: 1.55; }
   .eyewear-entry.is-en .eyewear-entry-door-category { font-size: clamp(9px, 2.8vw, 11px); letter-spacing: .075em; }
-  .eyewear-entry-door-status-sign { top: 39%; min-width: 78px; padding: 5px 7px 6px; gap: 4px; }
-  .eyewear-entry-door-status-sign > span { font-size: 7px; letter-spacing: .16em; }
-  .eyewear-entry-door-status-sign strong { font-size: 12px; gap: 5px; }
-  .eyewear-entry-door-status-sign strong i { width: 5px; height: 5px; flex-basis: 5px; }
   .eyewear-entry-door-copy-right { top: 64%; gap: 7px; }
   .eyewear-entry-door-copy-right > span { font-size: clamp(12px, 3.6vw, 15px); line-height: 1.7; }
   .eyewear-entry-door-copy-right p { font-size: clamp(9px, 2.7vw, 11px); line-height: 1.75; }
@@ -4241,9 +4146,6 @@ html[dir="rtl"] .eyewear-product-entry:hover .product-card { transform: translat
 @media (max-width: 380px) {
   .eyewear-entry-door-category { font-size: 13px; }
   .eyewear-entry.is-en .eyewear-entry-door-category { font-size: 9px; }
-  .eyewear-entry-door-status-sign { min-width: 72px; }
-  .eyewear-entry-door-status-sign > span { font-size: 6px; }
-  .eyewear-entry-door-status-sign strong { font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .eyewear-entry--accessories .accessory-case-lid,
@@ -4251,26 +4153,62 @@ html[dir="rtl"] .eyewear-product-entry:hover .product-card { transform: translat
   .eyewear-entry--accessories .accessory-cleaning-cloth { animation: none !important; }
 }
 
-/* NOORÉVA 4.6.1 — typographic selected-brands entry and editorial brand cards. */
-.eyewear-entry--brands .eyewear-entry-brands-atmosphere { position:absolute; inset:12% 18% 8%; display:grid; place-items:center; opacity:var(--entry-content-reveal); pointer-events:none; }
-.eyewear-entry--brands .eyewear-entry-brands-atmosphere::before { content:""; width:min(50vw,560px); aspect-ratio:1; border:1px solid rgba(225,202,157,.18); border-radius:50%; box-shadow:0 0 100px rgba(211,177,114,.09),inset 0 0 80px rgba(211,177,114,.035); }
-.eyewear-entry--brands .eyewear-entry-brands-atmosphere span { position:absolute; width:min(42vw,460px); height:1px; background:linear-gradient(90deg,transparent,rgba(220,195,146,.2),transparent); transform:rotate(28deg); }
-.eyewear-entry--brands .eyewear-entry-brands-atmosphere span:nth-child(2) { transform:rotate(-28deg); }
-.eyewear-entry--brands .eyewear-entry-brands-atmosphere span:nth-child(3) { width:1px; height:min(42vw,460px); transform:none; background:linear-gradient(180deg,transparent,rgba(220,195,146,.16),transparent); }
-.eyewear-entry--brands .eyewear-entry-brands-centre { top:50%; width:min(82%,780px); gap:clamp(8px,1.4vw,17px); transform:translate3d(-50%,calc(-50% + (1 - var(--entry-content-reveal)) * 22px),0); }
-.eyewear-entry--brands .eyewear-entry-brands-eyebrow { color:rgba(234,213,176,.72); font:8px/1.4 Arial,sans-serif; letter-spacing:.34em; }
-.eyewear-entry--brands .eyewear-entry-brands-centre h1 { margin:0; color:#f8edd8; font:500 clamp(48px,8.8vw,116px)/1 Georgia,'Times New Roman',serif; letter-spacing:.12em; text-shadow:0 8px 48px rgba(0,0,0,.42),0 0 34px rgba(224,192,135,.14); }
-.eyewear-entry--brands.is-fa .eyewear-entry-brands-centre h1 { font:800 clamp(43px,7vw,86px)/1.35 Tahoma,'Segoe UI',Arial,sans-serif; letter-spacing:0; }
-.eyewear-entry--brands .eyewear-entry-brands-subtitle { color:rgba(246,232,206,.86); font:500 clamp(11px,1.2vw,16px)/1.8 Tahoma,'Segoe UI',Arial,sans-serif; text-shadow:0 3px 18px rgba(0,0,0,.35); }
-.eyewear-entry--brands .eyewear-entry-brands-centre > i { display:block; width:clamp(55px,8vw,96px); height:1px; margin-top:4px; background:linear-gradient(90deg,transparent,#d9bd8b,transparent); box-shadow:0 0 20px rgba(220,190,133,.4); }
-.eyewear-entry--brands .eyewear-entry-door-copy-left { display:none; }
-@media (max-width:700px) {
-  .eyewear-entry--brands .eyewear-entry-brands-atmosphere { inset:12% 5% 8%; }
-  .eyewear-entry--brands .eyewear-entry-brands-centre { width:90%; gap:9px; }
-  .eyewear-entry--brands .eyewear-entry-brands-eyebrow { font-size:6px; letter-spacing:.23em; }
-  .eyewear-entry--brands .eyewear-entry-brands-centre h1 { font-size:clamp(41px,12vw,68px); }
-  .eyewear-entry--brands.is-fa .eyewear-entry-brands-centre h1 { font-size:clamp(36px,10vw,58px); }
-  .eyewear-entry--brands .eyewear-entry-brands-subtitle { font-size:clamp(9px,2.7vw,12px); }
+/* NOORÉVA 4.6.3 — brands entrance now shares the same domed vitrine language as every product category. */
+.eyewear-entry--brands .eyewear-entry-vitrine-art--brands {
+  width: min(60%, 710px);
+  height: 92%;
+  max-height: 92%;
+  overflow: visible;
+  filter: drop-shadow(0 26px 40px rgba(0,0,0,.3));
+}
+.eyewear-entry--brands .eyewear-entry-vitrine-label { color: rgba(231,214,178,.78); }
+.eyewear-entry--brands .eyewear-entry-vitrine-label-top { top: 13%; right: 12%; }
+.eyewear-entry--brands .eyewear-entry-vitrine-label-bottom { bottom: 13%; right: 12%; }
+.eyewear-entry--brands .eyewear-entry-vitrine-glow { right: 18%; bottom: 12%; width: 42%; }
+.eyewear-entry--brands .eyewear-entry-interior-message { top: 7%; width: min(88%, 760px); gap: clamp(8px, 1vw, 14px); }
+.eyewear-entry--brands .eyewear-entry-interior-message h2 { font-size: clamp(19px, 2vw, 27px); }
+.eyewear-entry--brands .eyewear-entry-brands-description {
+  max-width: min(90%, 570px);
+  margin: 0;
+  color: rgba(245,232,207,.84);
+  font: 400 clamp(11px, 1.08vw, 15px)/1.9 Tahoma,'Segoe UI',Arial,sans-serif;
+  text-shadow: 0 3px 20px rgba(0,0,0,.4);
+  text-wrap: balance;
+}
+.eyewear-entry--brands.is-en .eyewear-entry-brands-description {
+  font: italic 400 clamp(12px, 1.15vw, 16px)/1.75 Georgia,'Times New Roman',serif;
+  letter-spacing: .01em;
+}
+.eyewear-entry--brands .brand-emblem-orbit path { stroke: rgba(224,200,158,.32); stroke-width: 1.15; fill: none; }
+.eyewear-entry--brands .brand-portal path { stroke: rgba(226,205,166,.56); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+.eyewear-entry--brands .brand-portal-side { opacity: .78; }
+.eyewear-entry--brands .brand-portal-main { filter: drop-shadow(0 0 16px rgba(220,190,132,.13)); }
+.eyewear-entry--brands .brand-portal-main path { stroke: rgba(238,216,177,.74); }
+.eyewear-entry--brands .brand-emblem-mark { transform-box: fill-box; transform-origin: center; animation: brand-emblem-breathe 5.8s ease-in-out infinite; }
+.eyewear-entry--brands .brand-emblem-plinths path { stroke-width: 1.1; }
+.eyewear-entry--brands .brand-emblem-light-points path { stroke: #e7d3a8; stroke-width: 1.2; stroke-linecap: round; opacity: .75; }
+.eyewear-entry--brands .brand-emblem-light-points circle { fill: #e7d3a8; filter: drop-shadow(0 0 5px rgba(237,213,166,.7)); }
+@keyframes brand-emblem-breathe {
+  0%, 100% { transform: translateY(0) scale(1); opacity: .9; }
+  50% { transform: translateY(-5px) scale(1.035); opacity: 1; }
+}
+.eyewear-entry--brands .eyewear-entry-door-copy-left { display: flex; }
+.eyewear-entry--brands .eyewear-entry-door-copy-left h1 { font-size: clamp(36px, 4vw, 62px); letter-spacing: .13em; }
+.eyewear-entry--brands .eyewear-entry-door-copy-left > span { max-width: 88%; font-size: clamp(15px, 1.45vw, 21px); }
+@media (max-width: 700px) {
+  .eyewear-entry--brands .eyewear-entry-vitrine-art--brands { width: 104%; height: 78%; max-height: 78%; }
+  .eyewear-entry--brands .eyewear-entry-interior-message { top: 7%; width: 88%; gap: 8px; }
+  .eyewear-entry--brands .eyewear-entry-vitrine-label { font-size: 5px; letter-spacing: .08em; }
+  .eyewear-entry--brands .eyewear-entry-interior-message > .eyewear-entry-welcome { padding: 7px 13px; font-size: clamp(13px, 3.6vw, 17px); line-height: 1.6; }
+  .eyewear-entry--brands .eyewear-entry-interior-message h2 { font-size: clamp(15px, 4vw, 19px); line-height: 1.7; }
+  .eyewear-entry--brands .eyewear-entry-brands-description { max-width: 94%; font-size: clamp(9px, 2.55vw, 11px); line-height: 1.75; }
+  .eyewear-entry--brands.is-en .eyewear-entry-brands-description { font-size: clamp(10px, 2.7vw, 12px); }
+  .eyewear-entry--brands .eyewear-entry-door-copy-left { gap: 8px; }
+  .eyewear-entry--brands .eyewear-entry-door-copy-left h1 { font-size: clamp(19px, 5vw, 26px); letter-spacing: .08em; }
+  .eyewear-entry--brands .eyewear-entry-door-copy-left > span { font-size: clamp(10px, 2.8vw, 13px); line-height: 1.8; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eyewear-entry--brands .brand-emblem-mark { animation: none !important; }
 }
 .brand-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(13px,1.8vw,22px); perspective:1200px; }
 .brand-card { --brand-order:0; position:relative; isolation:isolate; display:flex; min-width:0; min-height:286px; flex-direction:column; align-items:flex-start; overflow:hidden; padding:clamp(20px,2.4vw,30px); border:1px solid color-mix(in srgb,var(--gold) 26%,var(--line)); border-radius:22px; background:radial-gradient(ellipse at 86% 12%,color-mix(in srgb,var(--gold) 13%,transparent),transparent 44%),linear-gradient(145deg,var(--surface),color-mix(in srgb,var(--surface-2) 72%,var(--surface))); box-shadow:0 12px 34px rgba(31,40,32,.055),inset 0 1px 0 rgba(255,255,255,.45); text-decoration:none; transition:border-color .35s ease,box-shadow .35s ease,transform .45s cubic-bezier(.18,.72,.2,1),background .35s ease; }
@@ -4313,3 +4251,283 @@ html[dir="rtl"] .eyewear-product-entry:hover .product-card { transform: translat
 @media (max-width:420px) { .brand-grid { grid-template-columns:1fr; }.brand-card { min-height:225px; }.brand-card-orbit { width:58px;height:58px; } }
 @media (prefers-reduced-motion: reduce) { .brand-grid.is-revealed .brand-card,.brand-card { opacity:1; transform:none; animation:none; transition:none; }.brand-card:hover { transform:none; }.brand-card:hover .brand-card-sheen { display:none; } }
 
+
+/* NOORÉVA 4.6.7 — fixed premium cylindrical stand; no rotation or floating motion. */
+.eyewear-entry--stands .eyewear-entry-vitrine-art--stands {
+  width: min(68%, 820px);
+  height: 96%;
+  max-height: 96%;
+  overflow: visible;
+  filter: drop-shadow(0 26px 42px rgba(0,0,0,.32));
+}
+.eyewear-entry--stands .eyewear-entry-vitrine-label { color: rgba(231,214,178,.8); }
+.eyewear-entry--stands .eyewear-entry-vitrine-label-top { top: 13%; right: 12%; }
+.eyewear-entry--stands .eyewear-entry-vitrine-label-bottom {
+  bottom: 9%;
+  right: 11%;
+  width: 78%;
+  text-align: center;
+  color: rgba(245,232,207,.92);
+  font: 500 clamp(8px, .78vw, 10px)/1.8 Tahoma, 'Segoe UI', Arial, sans-serif;
+  letter-spacing: 0;
+  text-wrap: balance;
+  text-shadow: 0 2px 12px rgba(0,0,0,.42);
+}
+.eyewear-entry--stands .eyewear-entry-vitrine-glow { right: 18%; bottom: 12%; width: 42%; }
+.eyewear-entry--stands .eyewear-entry-interior-message { top: 7%; width: min(88%, 760px); gap: clamp(8px, 1vw, 14px); }
+.eyewear-entry--stands .eyewear-entry-interior-message h2 { font-size: clamp(19px, 2vw, 27px); }
+.eyewear-entry--stands .eyewear-entry-brands-description {
+  max-width: min(90%, 570px);
+  margin: 0;
+  color: rgba(245,232,207,.84);
+  font: 400 clamp(11px, 1.08vw, 15px)/1.9 Tahoma,'Segoe UI',Arial,sans-serif;
+  text-shadow: 0 3px 20px rgba(0,0,0,.4);
+  text-wrap: balance;
+}
+.eyewear-entry--stands.is-en .eyewear-entry-brands-description {
+  font: italic 400 clamp(12px, 1.15vw, 16px)/1.75 Georgia,'Times New Roman',serif;
+  letter-spacing: .01em;
+}
+.eyewear-entry--stands .stand-fixed-display,
+.eyewear-entry--stands .stand-fixed-display * { animation: none !important; }
+@media (max-width: 900px) {
+  .eyewear-entry--stands .eyewear-entry-vitrine-art--stands { width: 88%; height: 88%; max-height: 88%; }
+  .eyewear-entry--stands .eyewear-entry-interior-message { top: 6%; width: 88%; }
+}
+@media (max-width: 700px) {
+  .eyewear-entry--stands .eyewear-entry-vitrine-art--stands { width: 112%; height: 78%; max-height: 78%; }
+  .eyewear-entry--stands .eyewear-entry-vitrine-label { font-size: 5px; letter-spacing: .08em; }
+}
+
+/* The display buttons own the entire hit area; decorative layers cannot intercept the pointer. */
+.wall-display-architecture { position: relative; z-index: 4; }
+.wall-display-detail { z-index: 1; }
+.wall-display-bays { position: relative; z-index: 5; pointer-events: auto; }
+.wall-display-bay {
+  position: relative;
+  z-index: 1;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  touch-action: manipulation;
+  isolation: isolate;
+}
+.wall-display-bay:hover,
+.wall-display-bay:focus-visible,
+.wall-display-bay.is-active { z-index: 3; }
+.wall-display-bay * { pointer-events: none !important; cursor: inherit; }
+.wall-display-bay::before,
+.wall-display-bay::after { pointer-events: none !important; }
+
+/* The signature wall and its selected-frame panel replay their entrance whenever they re-enter view. */
+.wall-display-section .wall-display-heading,
+.wall-display-section .wall-display-architecture,
+.wall-display-section .wall-display-detail,
+.wall-display-section .wall-display-footnote {
+  opacity: 0;
+  filter: blur(5px);
+  translate: 0 24px;
+}
+.wall-display-section .wall-display-bay {
+  opacity: 0;
+  translate: 0 22px;
+  filter: blur(4px);
+}
+.wall-display-section.is-revealed .wall-display-heading {
+  animation: nooreva-stand-heading-arrive .78s cubic-bezier(.18,.72,.2,1) both;
+}
+.wall-display-section.is-revealed .wall-display-architecture {
+  animation: nooreva-stand-architecture-arrive .95s cubic-bezier(.16,.78,.2,1) .12s both;
+}
+.wall-display-section.is-revealed .wall-display-detail {
+  animation: nooreva-stand-panel-arrive .9s cubic-bezier(.16,.78,.2,1) .28s both;
+}
+.wall-display-section.is-revealed .wall-display-footnote {
+  animation: nooreva-stand-heading-arrive .7s ease .58s both;
+}
+.wall-display-section.is-revealed .wall-display-bay {
+  animation: nooreva-stand-bay-arrive .82s cubic-bezier(.16,.78,.2,1) both;
+  animation-delay: calc(var(--bay-order, 0) * 105ms + 230ms);
+}
+@keyframes nooreva-stand-heading-arrive {
+  from { opacity: 0; filter: blur(5px); translate: 0 24px; }
+  to { opacity: 1; filter: none; translate: 0 0; }
+}
+@keyframes nooreva-stand-architecture-arrive {
+  0% { opacity: 0; filter: blur(7px); translate: -28px 18px; scale: .985; }
+  70% { opacity: 1; filter: blur(0); translate: 3px 0; scale: 1.005; }
+  100% { opacity: 1; filter: none; translate: 0 0; scale: 1; }
+}
+@keyframes nooreva-stand-panel-arrive {
+  from { opacity: 0; filter: blur(6px); translate: 26px 14px; }
+  to { opacity: 1; filter: none; translate: 0 0; }
+}
+@keyframes nooreva-stand-bay-arrive {
+  0% { opacity: 0; filter: blur(4px); translate: 0 25px; scale: .94; }
+  68% { opacity: 1; filter: none; translate: 0 -4px; scale: 1.012; }
+  100% { opacity: 1; filter: none; translate: 0 0; scale: 1; }
+}
+
+/* Three editorial stand cards and their character heading enter in a staggered sequence. */
+.stands-collection-reveal .stands-collection-section .section-heading,
+.stands-collection-reveal .stand-card {
+  opacity: 0;
+  filter: blur(5px);
+  translate: 0 26px;
+}
+.stands-collection-reveal.is-revealed .stands-collection-section .section-heading {
+  animation: nooreva-stand-heading-arrive .82s cubic-bezier(.18,.72,.2,1) both;
+}
+.stands-collection-reveal.is-revealed .stand-card {
+  animation: nooreva-stand-card-arrive .88s cubic-bezier(.16,.78,.2,1) both;
+}
+.stands-collection-reveal.is-revealed .stand-card:nth-child(1) { animation-delay: .16s; }
+.stands-collection-reveal.is-revealed .stand-card:nth-child(2) { animation-delay: .31s; }
+.stands-collection-reveal.is-revealed .stand-card:nth-child(3) { animation-delay: .46s; }
+@keyframes nooreva-stand-card-arrive {
+  0% { opacity: 0; filter: blur(6px); translate: 0 34px; scale: .96; }
+  58% { opacity: 1; filter: none; translate: 0 -5px; scale: 1.012; }
+  100% { opacity: 1; filter: none; translate: 0 0; scale: 1; }
+}
+
+/* Additional homepage discovery tiles now join the existing replay-on-scroll sequence. */
+.modern-storefront [data-reveal] .shape-tile,
+.modern-storefront [data-reveal] .lens-feature-card {
+  opacity: 0;
+  filter: blur(4px);
+  translate: 0 25px;
+}
+.shape-discovery.is-revealed .shape-tile {
+  animation: nooreva-home-detail-arrive .82s cubic-bezier(.16,.78,.2,1) both;
+  animation-delay: calc(var(--shape-order, 0) * 105ms + 80ms);
+}
+.lens-feature-section.is-revealed .lens-feature-card {
+  animation: nooreva-home-detail-arrive .82s cubic-bezier(.16,.78,.2,1) both;
+  animation-delay: calc(var(--feature-order, 0) * 125ms + 90ms);
+}
+@keyframes nooreva-home-detail-arrive {
+  0% { opacity: 0; filter: blur(5px); translate: 0 28px; scale: .97; }
+  64% { opacity: 1; filter: none; translate: 0 -4px; scale: 1.012; }
+  100% { opacity: 1; filter: none; translate: 0 0; scale: 1; }
+}
+
+.stands-collection-reveal { min-width: 0; }
+@media (max-width: 700px) {
+  .eyewear-entry--stands .eyewear-entry-vitrine-art--stands { width: 118%; height: 76%; max-height: 76%; }
+  .stands-collection-reveal .stands-collection-section { margin-top: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wall-display-section .wall-display-heading,
+  .wall-display-section .wall-display-architecture,
+  .wall-display-section .wall-display-detail,
+  .wall-display-section .wall-display-footnote,
+  .wall-display-section .wall-display-bay,
+  .stands-collection-reveal .stands-collection-section .section-heading,
+  .stands-collection-reveal .stand-card,
+  .modern-storefront [data-reveal] .shape-tile,
+  .modern-storefront [data-reveal] .lens-feature-card {
+    opacity: 1 !important;
+    filter: none !important;
+    translate: none !important;
+    scale: none !important;
+    animation: none !important;
+  }
+}
+
+/* NOORÉVA 4.6.8 — stable, rectangular pointer hit areas for every signature-wall frame. */
+.wall-display-room {
+  position: relative;
+  isolation: isolate;
+  perspective: none !important;
+  transform: none !important;
+  overflow: visible;
+}
+.wall-display-architecture {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+  transform: none !important;
+  transform-style: flat !important;
+  perspective: none !important;
+  isolation: isolate;
+}
+.wall-display-bays {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  overflow: visible;
+  perspective: none !important;
+  transform: none !important;
+  transform-style: flat !important;
+  pointer-events: auto !important;
+}
+.wall-display-bay,
+.wall-display-bay:link,
+.wall-display-bay:visited {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  transform: none !important;
+  transform-style: flat !important;
+  perspective: none !important;
+  backface-visibility: visible !important;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  touch-action: manipulation;
+  transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+.wall-display-bay:hover,
+.wall-display-bay:focus-visible {
+  z-index: 4;
+  transform: translateY(-3px) scale(1.008) !important;
+  cursor: pointer !important;
+}
+.wall-display-bay.is-active {
+  z-index: 3;
+  transform: translateY(-1px) !important;
+}
+.wall-display-bay:focus-visible {
+  outline: 2px solid #a98b5d;
+  outline-offset: 3px;
+}
+.wall-display-bay * {
+  pointer-events: none !important;
+  cursor: inherit !important;
+  transform-style: flat !important;
+}
+.wall-display-bay .wall-display-product-image,
+.wall-display-bay .wall-display-holder,
+.wall-display-bay .wall-display-bay-caption {
+  transform: none !important;
+}
+.wall-display-bay:hover .wall-display-product-image,
+.wall-display-bay.is-active .wall-display-product-image {
+  transform: translateY(-3px) scale(1.035) !important;
+}
+.wall-display-bay::before,
+.wall-display-bay::after { pointer-events: none !important; }
+.wall-display-detail {
+  position: relative !important;
+  top: auto !important;
+  z-index: 1 !important;
+  align-self: stretch !important;
+  min-width: 0;
+  transform: none !important;
+  isolation: isolate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wall-display-bay,
+  .wall-display-bay:hover,
+  .wall-display-bay.is-active,
+  .wall-display-bay .wall-display-product-image {
+    transform: none !important;
+    transition: none !important;
+  }
+}

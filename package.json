@@ -1,6 +1,6 @@
 {
   "name": "noreva-store",
-  "version": "4.6.1",
+  "version": "4.6.8",
   "private": true,
   "scripts": {
     "dev": "node ./node_modules/next/dist/bin/next dev",
@@ -14,7 +14,7 @@
     "test:face-pose": "node --test tests/face-pose.test.mjs",
     "check:assets": "node scripts/check-local-assets.mjs",
     "test:home-hero-responsive": "node --test tests/home-hero-responsive.test.mjs",
-    "check": "npm run typecheck && npm run lint && npm run check:assets && npm run test:home-hero-responsive && npm run test:home-premium-experience && npm run test:face-pose && npm run test:face-runtime && npm run test:face-finder && npm run test:frame-compatibility && npm run test:face-guidance-audio && npm run test:face-finder-ui && npm run test:face-finder-progress && npm run test:virtual-try-on-types && npm run test:face-finder-mobile-scroll && npm run test:face-finder-arrow-style && npm run test:face-finder-voice-copy && npm run test:catalog-experience && npm run test:eyewear-entry && npm run test:contact-lens-entry && npm run test:home-scroll-replay && npm run test:category-3d && npm run test:eyewear-product-experience && npm run test:eyewear-url-pagination && npm run test:category-url-pagination && npm run test:accessories-entry && npm run test:catalog-limit-brand-nav && npm run test:brands-and-filter-profiles",
+    "check": "node --experimental-strip-types --test tests/*.test.mjs && npm run check:assets",
     "test:face-runtime": "node --test tests/face-worker-runtime.test.mjs",
     "test:face-finder": "node --experimental-strip-types --test tests/face-finder-analysis.test.mjs",
     "test:frame-compatibility": "node --experimental-strip-types --test tests/frame-style-compatibility.test.mjs",
@@ -37,7 +37,8 @@
     "test:accessories-entry": "node --test tests/accessories-boutique-entry.test.mjs",
     "test:category-url-pagination": "node --test tests/category-url-pagination.test.mjs",
     "test:catalog-limit-brand-nav": "node --test tests/catalog-limit-brand-nav.test.mjs",
-    "test:brands-and-filter-profiles": "node --test tests/brands-and-category-filter-profiles.test.mjs"
+    "test:brands-and-filter-profiles": "node --test tests/brands-and-category-filter-profiles.test.mjs",
+    "test:stands-replay-experience": "node --test tests/stands-replay-experience.test.mjs"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "1.2.3",

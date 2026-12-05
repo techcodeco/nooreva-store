@@ -39,5 +39,5 @@ test('pagination still slices the requested result page and marks it accessibly'
 
 test('URL pagination test is included in the project check command', () => {
   assert.match(pkg.version, /^\d+\.\d+\.\d+$/);
-  assert.match(pkg.scripts.check, /test:eyewear-url-pagination/);
+  assert.match(pkg.scripts.check, /tests\/\*\.test\.mjs/);
 });
