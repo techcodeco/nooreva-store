@@ -51,6 +51,10 @@ test('every signature-wall frame card has a full-width clickable hit area in bot
   assert.match(hitAreaFix, /\.wall-display-bays[\s\S]*?transform-style: flat !important[\s\S]*?pointer-events: auto !important/);
   assert.match(hitAreaFix, /\.wall-display-bay,[\s\S]*?width: 100%[\s\S]*?cursor: pointer !important[\s\S]*?pointer-events: auto !important/);
   assert.match(hitAreaFix, /\.wall-display-detail[\s\S]*?position: relative !important[\s\S]*?top: auto !important[\s\S]*?z-index: 1 !important/);
+  assert.match(css, /NOORÉVA 4\.6\.14 — compact bottom glass halo and clear footer safe area/);
+  assert.match(css, /\.wall-display-detail \{[\s\S]*?position:sticky !important;[\s\S]*?top:var\(--noreva-sticky-header-height, 76px\) !important/);
+  assert.match(css, /@media \(max-width:700px\)[\s\S]*?\.wall-display-detail,[\s\S]*?top:var\(--noreva-sticky-header-height, 63px\) !important[\s\S]*?grid-row:1/);
+  assert.match(css, /\.wall-display-architecture \{ grid-row:2; \}/);
   assert.match(hitAreaFix, /\.wall-display-bay:hover,[\s\S]*?transform: translateY\(-3px\) scale\(1\.008\) !important/);
 });
 

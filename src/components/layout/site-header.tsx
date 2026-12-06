@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useAppSelector } from '@/store/hooks';
 import { ShoppingBag, UserRound, Search, Menu, X, Heart, ChevronDown, Languages, ScanFace } from 'lucide-react';
 import { ThemeToggle } from './theme-toggle';
@@ -14,6 +14,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const count = useAppSelector((state) => state.shopping.cart.reduce((sum, item) => sum + item.quantity, 0));
   const [menuOpen, setMenuOpen] = useState(false);
   const [shopOpen, setShopOpen] = useState(false);
+  const headerRef = useRef<HTMLElement | null>(null);
   const fa = locale === 'fa';
   const altLocale = fa ? 'en' : 'fa';
   const cleanPath = pathname.replace(/^\/(fa|en)/, '') || '';
@@ -26,6 +27,26 @@ export function SiteHeader({ locale }: { locale: Locale }) {
     { href: '/journal', fa: 'مجله', en: 'Journal' },
   ];
   useEffect(() => { setMenuOpen(false); setShopOpen(false); }, [pathname]);
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+
+    const root = document.documentElement;
+    const updateHeaderHeight = () => {
+      root.style.setProperty('--noreva-sticky-header-height', `${Math.ceil(header.getBoundingClientRect().height)}px`);
+    };
+
+    updateHeaderHeight();
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updateHeaderHeight) : null;
+    observer?.observe(header);
+    window.addEventListener('resize', updateHeaderHeight, { passive: true });
+
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', updateHeaderHeight);
+      root.style.removeProperty('--noreva-sticky-header-height');
+    };
+  }, [pathname]);
   if (pathname.includes('/admin')) return null;
 
   const active = (href: string) => href === '' ? cleanPath === '' : cleanPath.startsWith(href);
@@ -38,7 +59,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         {fa ? 'انتخابی تازه برای نگاه تو · ارسال سریع برای سفارش‌های منتخب' : 'A fresh point of view · Complimentary delivery on selected orders'}
         <Link href={`/${locale}/services`}>{fa ? 'جزئیات خدمات' : 'Discover services'} <span>↗</span></Link>
       </div>
-      <header className="site-header modern-header">
+      <header ref={headerRef} className="site-header modern-header">
         <button className="icon-button mobile-menu-button" onClick={() => setMenuOpen((v) => !v)} aria-label={fa ? 'باز کردن منو' : 'Open menu'} aria-expanded={menuOpen}>
           {menuOpen ? <X size={21}/> : <Menu size={21}/>}
         </button>
@@ -74,6 +95,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         </div>
       </header>
       {menuOpen && <button className="mobile-menu-backdrop" aria-label={fa ? 'بستن منو' : 'Close menu'} onClick={() => setMenuOpen(false)}/>}
+      <div className="viewport-glass-halo" aria-hidden="true"/>
     </>
   );
 }

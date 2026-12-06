@@ -1,5 +1,20 @@
 # Changelog
 
+## 4.6.14
+- Narrowed the fixed bottom glass halo to a centered 680px maximum width, reduced its height and backdrop blur, and softened its surface so it reads as a subtle glass accent instead of a full-width fog layer.
+- Added a responsive footer bottom safe area, including device safe-area inset, and kept the footer-bottom row above the halo so the copyright and “Made with an eye for detail” lines remain comfortably visible.
+
+## 4.6.13
+- Forced the animated NOORÉVA loading wordmark to LTR with an isolated English direction, regardless of the active Persian/RTL page direction.
+- Added a fixed, pointer-transparent glassmorphism halo at the bottom of the storefront viewport; its masked backdrop blur and soft moving highlight let incoming page content transition from hazy to clear as it scrolls upward.
+- Replaced the stand detail panel's hard-coded sticky offsets with a live measurement of the actual sticky header height using ResizeObserver, so the panel pins exactly against the header edge across responsive breakpoints.
+- Kept the halo shimmer disabled for reduced-motion preferences.
+
+## 4.6.12
+- Replaced the rotating optical loading emblem with a centered NOORÉVA wordmark whose letters animate in a staggered vertical wave, plus a subtle loading line.
+- Pinned the selected-frame detail panel with section-bounded sticky positioning on both the homepage and stands page; mobile layout places the panel before the selectable display so the current selection remains visible while browsing.
+- Preserved reduced-motion support for the loading typography.
+
 ## 4.6.10 — Refined optical loading experience
 - Removed the visible NOORÉVA label from beside the global top-edge route progress indicator.
 - Replaced the plain progress sweep with a gold optical-light trail and a moving lens-like highlight.
@@ -76,3 +91,7 @@
 - Removed the Explore page, redirected legacy localized URLs and updated internal destinations.
 - Rebuilt the selected brands page with the shared boutique entrance and dedicated emblem artwork.
 - Simplified the Shop mega-menu and fixed desktop hover/navigation dismissal.
+
+## 4.6.11
+- Centered the optical loading emblem in the viewport and added a smooth full-emblem rotation.
+- Preserved the underlying streaming skeleton and reduced-motion support.
