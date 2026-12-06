@@ -29,7 +29,7 @@ test('opened stands entrance presents one premium fixed cylindrical display with
   assert.match(entry, /فریم‌هایی با امضای ماندگار/);
   assert.match(entry, /Frames with a lasting signature/);
   assert.doesNotMatch(entry, /ویترینی برای فریم‌های ماندگار|از میان فریم‌های منتخب، عینک موردعلاقه‌ات را پیدا کن|A CURATED DISPLAY OF TIMELESS FRAMES|Explore the selected frames/);
-  assert.match(entry, /\{isBrands && \(/);
+  assert.match(entry, /\{\(isBrands \|\| isJournal\) && \(/);
   assert.doesNotMatch(entry, /فریم دلخواهت را روی استند بچرخان|Turn the display/);
   assert.doesNotMatch(entry, /RotatingEyewearStandArtwork|stand-rotating-rack|stand-rack-tier|stand-picked-frame-float|استند را بچرخان|Turn the stand/);
   assert.doesNotMatch(css, /@keyframes nooreva-stand-tier-turn|nooreva-stand-frame-lift|nooreva-stand-trail/);

@@ -1,9 +1,8 @@
-# Build status — NOORÉVA 4.6.8
+# Build status — 4.6.9
 
-- `npm run check`: passed, 170/170 automated tests.
-- Local asset check: passed; 13 required assets exist and no remote stock-image URLs were found in 106 source files.
-- `package.json` JSON validation: passed.
-- CSS brace-balance check: passed (3,306 opening and 3,306 closing braces).
-- Signature-wall frame cards now use full-width, flat rectangular hit areas; perspective and 3D rotations are removed from the interactive surfaces, and the sticky details panel can no longer overlap the grid.
-- Stands entrance retains only the welcome line and the refined title «فریم‌هایی با امضای ماندگار»; the rotating instruction and extra artwork captions are removed.
-- Next.js production build, full TypeScript, ESLint and browser visual QA: not run because project dependencies are not installed in the packaging environment.
+- `npm run check`: passed — 178 tests, 0 failures.
+- Local asset check: passed — 13 required assets present; no remote stock-image URLs found in 110 source files.
+- Next.js production build: not run; project dependencies are not installed in the packaging environment.
+- Full TypeScript check: not run; project dependencies/type packages are not installed in the packaging environment. A global TypeScript 5.8.3 CLI is present but is not the project's pinned compiler and cannot resolve the project's dependencies.
+- ESLint: not run; ESLint is not available in the packaging environment.
+- Browser visual QA: not run.

@@ -1,4 +1,11 @@
-## 4.6.8 — Signature-wall hit-area repair and stand entrance copy refinement
+# Changelog
+
+## 4.6.9 — Journal experience and global loading
+- Added the editorial journal boutique entrance with a custom open-book domed vitrine.
+- Added journal search, URL-backed sorting and pagination, plus replayable animated article cards.
+- Added a global navigation progress line and streaming loading skeletons for locale routes.
+
+4.6.8 — Signature-wall hit-area repair and stand entrance copy refinement
 - Replaced perspective/3D-transformed frame buttons with flat, full-width rectangular hit areas to fix incomplete hover and click coverage in RTL and LTR layouts.
 - Removed sticky positioning from the selected-frame panel and corrected stacking order so it cannot overlap the frame grid.
 - Removed the extra stand-rotation instruction and gallery sublabels; the entrance now retains only the welcome line and a refined signature-frames headline.
@@ -30,7 +37,6 @@
 - Brands boutique entrance now uses the same double-line domed vitrine, layered reveal and category-style greeting as eyewear, contact lenses and accessories.
 - Added a custom architectural brand-house emblem inside the dome, with localized “Most loved brands” copy and matching responsive/reduced-motion styles.
 
-# Changelog
 
 ## 4.6.2
 - Restored the NOORÉVA wordmark and introductory copy on the left door of the selected-brands entrance, matching the other boutique category entries.

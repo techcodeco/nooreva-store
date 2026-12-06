@@ -65,7 +65,7 @@ export interface Product {
   tryOnEnabled: boolean;
 }
 export interface Brand { id: string; name: string; slug: string; description: LocalizedText; logo?: string; productCount: number; }
-export interface Article { id: string; slug: string; title: LocalizedText; excerpt: LocalizedText; content?: LocalizedText; category: string; author: string; date: string; readTime: number; image: string; status: 'published'|'draft'; views: number; seo?: { title: LocalizedText; description: LocalizedText }; }
+export interface Article { id: string; slug: string; title: LocalizedText; excerpt: LocalizedText; content?: LocalizedText; category: string; author: string; date: string; readTime: number; image: string; status: 'published'|'draft'; views: number; popularity?: number; seo?: { title: LocalizedText; description: LocalizedText }; }
 export interface FAQItem { id: string; question: LocalizedText; answer: LocalizedText; category: string; published: boolean; }
 export interface ServiceItem { id: string; title: LocalizedText; description: LocalizedText; icon: string; active: boolean; }
 export interface Order { id: string; customer: string; date: string; total: number; status: 'در انتظار پرداخت'|'در حال پردازش'|'ارسال شده'|'تکمیل شده'|'لغو شده'; items: number; }

@@ -76,7 +76,7 @@ test('brands entrance reuses the category domed vitrine and displays a dedicated
   assert.match(entry, /A CURATED WORLD OF OPTICAL BRANDS/);
   assert.match(entry, /eyewear-entry-vitrine-label-top/);
   assert.match(entry, /eyewear-entry-door-copy eyewear-entry-door-copy-left/);
-  assert.match(entry, /id=\{!isBrands \? titleId : undefined\}>NOORÉVA/);
+  assert.match(entry, /id=\{!isBrands && !isJournal \? titleId : undefined\}>NOORÉVA/);
   assert.doesNotMatch(css, /eyewear-entry--brands \.eyewear-entry-brands-centre::before/);
   assert.match(css, /eyewear-entry--brands \.eyewear-entry-vitrine-art--brands/);
   assert.match(css, /eyewear-entry--brands \.brand-emblem-mark/);
@@ -98,6 +98,6 @@ test('brand cards use typographic wordmarks, staged reveal animation and URL pag
 });
 
 test('new brand and filter profile tests are included in check and package version is bumped', () => {
-  assert.equal(pkg.version, '4.6.8');
+  assert.equal(pkg.version, '4.6.9');
   assert.match(pkg.scripts.check, /tests\/\*\.test\.mjs/);
 });

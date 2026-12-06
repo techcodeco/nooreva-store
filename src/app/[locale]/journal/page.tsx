@@ -1,5 +1,27 @@
 import { localizedMetadata } from '@/lib/metadata';
 import type { Metadata } from 'next';
-import Image from 'next/image'; import Link from 'next/link'; import { getLocale } from 'next-intl/server'; import { mockArticles } from '@/data/mock/content'; import { ArrowUpLeft } from 'lucide-react';
-export async function generateMetadata(): Promise<Metadata> { const locale=(await getLocale()) as 'fa'|'en'; return localizedMetadata({ locale, path:'/journal', title:locale==='fa'?'مجله نوروا':'NOORÉVA Journal', description:locale==='fa'?'مقاله‌ها و راهنماهایی درباره دنیای عینک، فرم، متریال و استایل.':'Stories and guides on eyewear, frame shapes, materials and personal style.' }); }
-export default async function JournalPage(){const locale=(await getLocale()) as 'fa'|'en';const fa=locale==='fa';return <div className="page-wrap"><div className="page-hero"><span className="section-kicker">NOORÉVA JOURNAL</span><h1>{fa?'روایت‌هایی از دنیای دیدن':'Stories from the world of seeing'}</h1><p>{fa?'نگاهی به فرم، متریال، برندها و انتخاب‌های شخصی.':'Notes on form, material, makers and personal choices.'}</p></div><div className="article-grid">{mockArticles.filter(a=>a.status==='published').map((a)=> <article className="article-card" key={a.id}><Link href={`/${locale}/journal/${a.slug}`} className="article-image"><Image src={a.image} alt={a.title[locale]} fill sizes="(max-width:700px) 100vw, 50vw"/></Link><div className="article-meta"><span>{a.category}</span><span>{a.readTime} {fa?'دقیقه مطالعه':'min read'}</span></div><h2><Link href={`/${locale}/journal/${a.slug}`}>{a.title[locale]}</Link></h2><p>{a.excerpt[locale]}</p><Link className="text-link" href={`/${locale}/journal/${a.slug}`}>{fa?'ادامه مطلب':'Read story'} <ArrowUpLeft size={16}/></Link></article>)}</div></div>}
+import { Suspense } from 'react';
+import { getLocale } from 'next-intl/server';
+import { mockArticles } from '@/data/mock/content';
+import { EyewearBoutiqueEntry } from '@/components/storefront/eyewear-boutique-entry';
+import { JournalExplorer } from '@/components/storefront/journal-explorer';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = (await getLocale()) as 'fa' | 'en';
+  return localizedMetadata({ locale, path: '/journal', title: locale === 'fa' ? 'مجله نوروا' : 'NOORÉVA Journal', description: locale === 'fa' ? 'مقاله‌ها و روایت‌هایی درباره دنیای عینک، فرم، متریال و فرهنگ اپتیک.' : 'Stories and guides on eyewear, frame shapes, materials and optical culture.' });
+}
+
+export default async function JournalPage() {
+  const locale = (await getLocale()) as 'fa' | 'en';
+  const articles = mockArticles.filter((article) => article.status === 'published').map(({ id, slug, title, excerpt, category, author, date, readTime, image, views, popularity }) => ({ id, slug, title, excerpt, category, author, date, readTime, image, views, popularity }));
+  return (
+    <div className="journal-page">
+      <EyewearBoutiqueEntry locale={locale} category="journal" />
+      <section className="page-wrap journal-library-wrap">
+        <Suspense fallback={<div className="journal-explorer-loading" aria-busy="true"><div className="journal-loading-toolbar"/><div className="journal-loading-grid">{Array.from({ length: 6 }).map((_, index) => <div className="journal-loading-card" key={index}/>)}</div></div>}>
+          <JournalExplorer articles={articles} locale={locale as 'fa' | 'en'} />
+        </Suspense>
+      </section>
+    </div>
+  );
+}

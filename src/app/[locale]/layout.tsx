@@ -6,6 +6,7 @@ import { AppProviders } from '@/components/providers';
 import { SiteHeader } from '@/components/layout/site-header';
 import { SiteFooter } from '@/components/layout/site-footer';
 import { LocaleDocument } from '@/components/layout/locale-document';
+import { RouteProgressIndicator } from '@/components/layout/route-progress-indicator';
 
 export function generateStaticParams() { return [{ locale: 'fa' }, { locale: 'en' }]; }
 
@@ -18,6 +19,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
     <NextIntlClientProvider messages={messages}>
       <AppProviders>
         <LocaleDocument locale={locale}/>
+        <RouteProgressIndicator locale={locale as 'fa' | 'en'}/>
         <SiteHeader locale={locale}/>
         <main>{children}</main>
         <SiteFooter locale={locale}/>

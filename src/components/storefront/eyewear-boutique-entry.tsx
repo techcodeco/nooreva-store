@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 
-type BoutiqueEntryCategory = 'eyewear' | 'contact-lenses' | 'accessories' | 'brands' | 'stands';
+type BoutiqueEntryCategory = 'eyewear' | 'contact-lenses' | 'accessories' | 'brands' | 'stands' | 'journal';
 
 type EyewearBoutiqueEntryProps = {
   locale: 'fa' | 'en';
@@ -190,6 +190,47 @@ function AccessoryRevealArtwork({ locale }: { locale: 'fa' | 'en' }) {
   );
 }
 
+
+
+function JournalRevealArtwork({ locale }: { locale: 'fa' | 'en' }) {
+  const fa = locale === 'fa';
+  return (
+    <svg className="eyewear-entry-vitrine-art eyewear-entry-vitrine-art--journal" viewBox="0 0 720 560" fill="none" role="img" aria-label={fa ? 'کتابی باز با جلدی الهام‌گرفته از عینک، درون گنبد ویترین نوروا' : 'An open eyewear-inspired book displayed inside the NOORÉVA dome'}>
+      <defs>
+        <linearGradient id="journal-cover" x1="220" y1="250" x2="510" y2="450" gradientUnits="userSpaceOnUse"><stop stopColor="#52695b"/><stop offset=".48" stopColor="#1d352a"/><stop offset="1" stopColor="#101f18"/></linearGradient>
+        <linearGradient id="journal-page" x1="230" y1="270" x2="490" y2="420" gradientUnits="userSpaceOnUse"><stop stopColor="#fff4df"/><stop offset=".55" stopColor="#decda9"/><stop offset="1" stopColor="#ac9874"/></linearGradient>
+        <linearGradient id="journal-gilt" x1="220" y1="310" x2="500" y2="440" gradientUnits="userSpaceOnUse"><stop stopColor="#fff0c8"/><stop offset=".35" stopColor="#b8955b"/><stop offset=".68" stopColor="#f3d9a3"/><stop offset="1" stopColor="#8b6a3f"/></linearGradient>
+        <radialGradient id="journal-halo" cx="50%" cy="50%" r="50%"><stop stopColor="#e5c992" stopOpacity=".28"/><stop offset="1" stopColor="#e5c992" stopOpacity="0"/></radialGradient>
+        <filter id="journal-shadow" x="110" y="200" width="500" height="330" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="17"/></filter>
+      </defs>
+      <path className="entry-arch-outer" d="M72 500V276C72 120 190 35 360 35s288 85 288 241v224"/>
+      <path className="entry-arch-inner" d="M105 500V280c0-132 99-210 255-210s255 78 255 210v220"/>
+      <path className="entry-arch-crown" d="M240 92c34-20 75-30 120-30s86 10 120 30"/>
+      <path className="entry-vitrine-shelf" d="M116 470h488M146 500h428"/>
+      <path className="entry-vitrine-support" d="M174 470v30m372-30v30"/>
+      <ellipse cx="360" cy="438" rx="218" ry="34" fill="#030805" fillOpacity=".58" filter="url(#journal-shadow)"/>
+      <ellipse cx="360" cy="415" rx="228" ry="68" fill="url(#journal-halo)"/>
+      <g className="journal-book-object">
+        <path d="M172 315c55-33 121-38 188-12 67-26 133-21 188 12l-16 106c-52-28-109-29-172 1-63-30-120-29-172-1l-16-106Z" fill="url(#journal-cover)" stroke="url(#journal-gilt)" strokeWidth="4"/>
+        <path d="M190 312c55-29 110-28 170-2v99c-61-27-119-26-180 4l10-101Z" fill="url(#journal-page)" stroke="#f8e9ca" strokeWidth="2"/>
+        <path d="M530 312c-55-29-110-28-170-2v99c61-27 119-26 180 4l-10-101Z" fill="url(#journal-page)" stroke="#f8e9ca" strokeWidth="2"/>
+        <path d="M360 300v109" stroke="url(#journal-gilt)" strokeWidth="4"/>
+        <path d="M205 322c45-19 91-17 137 0m-128 15c43-15 84-13 128 3m-118 13c40-11 78-8 118 5" stroke="#8d7858" strokeOpacity=".55" strokeWidth="1.5" strokeLinecap="round"/>
+        <path d="M515 322c-45-19-91-17-137 0m128 15c-43-15-84-13-128 3m118 13c-40-11-78-8-118 5" stroke="#8d7858" strokeOpacity=".55" strokeWidth="1.5" strokeLinecap="round"/>
+        <path d="M292 370c17-12 41-15 68-7m0 0c27-8 51-5 68 7" stroke="#9b835c" strokeOpacity=".7" strokeWidth="1.4" strokeLinecap="round"/>
+        <path d="M306 260h108" stroke="url(#journal-gilt)" strokeWidth="1.8" strokeLinecap="round"/>
+        <path d="M310 243h100" stroke="#f0d7a7" strokeOpacity=".65" strokeWidth="1"/>
+        <g transform="translate(360 275) scale(.5)" stroke="url(#journal-gilt)" strokeWidth="4" fill="none">
+          <path d="M-85-7h62c10 0 17 7 19 17l5 31c2 14-7 24-21 24h-43c-15 0-23-9-26-24l-6-31c-2-10 2-17 10-17Zm170 0H23C13-7 6 0 4 10l-5 31c-2 14 7 24 21 24h43c15 0 23-9 26-24l6-31c2-10-2-17-10-17Z"/>
+          <path d="M-1 5c10-9 22-9 34 0M-112-2l-29-17m253 17 29-17" strokeLinecap="round"/>
+        </g>
+        <path d="M184 425c51-24 112-28 176-3 64-25 125-21 176 3" stroke="url(#journal-gilt)" strokeWidth="2" strokeOpacity=".8"/>
+        <path d="M211 434h298" stroke="#fff0cf" strokeOpacity=".28"/>
+      </g>
+      <g stroke="#e7d2a7" strokeOpacity=".55" fill="none"><ellipse cx="360" cy="342" rx="275" ry="156" strokeDasharray="2 10"/><circle cx="128" cy="360" r="3" fill="#e7d2a7" stroke="none"/><circle cx="590" cy="225" r="3" fill="#e7d2a7" stroke="none"/></g>
+    </svg>
+  );
+}
 
 function StaticCylindricalEyewearStandArtwork({ locale }: { locale: 'fa' | 'en' }) {
   const fa = locale === 'fa';
@@ -418,8 +459,11 @@ export function EyewearBoutiqueEntry({ locale, category = 'eyewear' }: EyewearBo
   const isAccessories = category === 'accessories';
   const isBrands = category === 'brands';
   const isStands = category === 'stands';
-  const titleId = isContactLenses ? 'contact-lens-entry-title' : isBrands ? 'brands-entry-title' : isAccessories ? 'accessories-entry-title' : isStands ? 'stands-entry-title' : 'eyewear-entry-title';
-  const scrollCueText = isBrands
+  const isJournal = category === 'journal';
+  const titleId = isContactLenses ? 'contact-lens-entry-title' : isBrands ? 'brands-entry-title' : isAccessories ? 'accessories-entry-title' : isStands ? 'stands-entry-title' : isJournal ? 'journal-entry-title' : 'eyewear-entry-title';
+  const scrollCueText = isJournal
+    ? (fa ? 'برای خواندن روایت‌های نوروا، اسکرول کن' : 'SCROLL TO EXPLORE THE JOURNAL')
+    : isBrands
     ? (fa ? 'برای دیدن برندهای منتخب، اسکرول کن' : 'SCROLL TO DISCOVER SELECTED BRANDS')
     : isStands
       ? (fa ? 'برای دیدن استندهای منتخب، اسکرول کن' : 'SCROLL TO DISCOVER THE CURATED STANDS')
@@ -468,8 +512,10 @@ export function EyewearBoutiqueEntry({ locale, category = 'eyewear' }: EyewearBo
     };
   }, []);
 
-  const introClass = `eyewear-entry${fa ? ' is-fa' : ' is-en'}${isContactLenses ? ' is-contact-lenses eyewear-entry--contact-lenses' : isAccessories ? ' is-accessories eyewear-entry--accessories' : isBrands ? ' is-brands eyewear-entry--brands' : isStands ? ' is-stands eyewear-entry--stands' : ' is-eyewear'}`;
-  const categoryDoorTitle = isContactLenses
+  const introClass = `eyewear-entry${fa ? ' is-fa' : ' is-en'}${isContactLenses ? ' is-contact-lenses eyewear-entry--contact-lenses' : isAccessories ? ' is-accessories eyewear-entry--accessories' : isBrands ? ' is-brands eyewear-entry--brands' : isStands ? ' is-stands eyewear-entry--stands' : isJournal ? ' is-journal eyewear-entry--journal' : ' is-eyewear'}`;
+  const categoryDoorTitle = isJournal
+    ? (fa ? 'مجله' : 'JOURNAL')
+    : isContactLenses
     ? (fa ? 'لنزها' : 'CONTACT LENSES')
     : isStands
       ? (fa ? 'استند منتخب' : 'THE CURATED STAND')
@@ -478,7 +524,9 @@ export function EyewearBoutiqueEntry({ locale, category = 'eyewear' }: EyewearBo
         : isBrands
           ? (fa ? 'برندهای منتخب' : 'SELECTED BRANDS')
           : (fa ? 'عینک‌ها' : 'EYEWEAR');
-  const welcome = isContactLenses
+  const welcome = isJournal
+    ? (fa ? 'به دنیای روایت‌های نوروا خوش آمدی' : 'WELCOME TO THE NOORÉVA JOURNAL')
+    : isContactLenses
     ? (fa ? 'به دنیای لنزهای تماسی خوش آمدی' : 'WELCOME TO CONTACT LENSES')
     : isStands
       ? (fa ? 'به ویترین استندهای نوروا خوش آمدی' : 'WELCOME TO THE NOORÉVA STAND EDIT')
@@ -487,7 +535,9 @@ export function EyewearBoutiqueEntry({ locale, category = 'eyewear' }: EyewearBo
         : isAccessories
           ? (fa ? 'به دنیای اکسسوری‌های NOORÉVA خوش آمدی' : 'WELCOME TO NOORÉVA ACCESSORIES')
           : (fa ? 'به فروشگاه NOORÉVA خوش آمدی' : 'WELCOME TO THE NOORÉVA STORE');
-  const interiorLine = isContactLenses
+  const interiorLine = isJournal
+    ? (fa ? 'هر فریم، فصلی از یک داستان' : 'EVERY FRAME OPENS A STORY')
+    : isContactLenses
     ? (fa ? 'رنگ و شفافیت را با نگاهی تازه تجربه کن.' : 'Discover a clearer, more colourful point of view.')
     : isStands
       ? (fa ? 'فریم‌هایی با امضای ماندگار' : 'Frames with a lasting signature.')
@@ -530,6 +580,13 @@ export function EyewearBoutiqueEntry({ locale, category = 'eyewear' }: EyewearBo
           ) : isStands ? (
             <div className="eyewear-entry-vitrine eyewear-entry-vitrine--stands">
               <StaticCylindricalEyewearStandArtwork locale={locale} />
+              <span className="eyewear-entry-vitrine-glow" />
+            </div>
+          ) : isJournal ? (
+            <div className="eyewear-entry-vitrine eyewear-entry-vitrine--journal">
+              <JournalRevealArtwork locale={locale} />
+              <div className="eyewear-entry-vitrine-label eyewear-entry-vitrine-label-top">{fa ? 'کتابخانهٔ روایت‌های اپتیک' : 'THE OPTICAL STORY LIBRARY'}</div>
+              <div className="eyewear-entry-vitrine-label eyewear-entry-vitrine-label-bottom">{fa ? 'نگاه · طراحی · فرهنگ' : 'VISION · DESIGN · CULTURE'}</div>
               <span className="eyewear-entry-vitrine-glow" />
             </div>
           ) : isBrands ? (
@@ -582,11 +639,11 @@ export function EyewearBoutiqueEntry({ locale, category = 'eyewear' }: EyewearBo
         <div className="eyewear-entry-interior-message" aria-live="polite">
           <span className="eyewear-entry-welcome" dir={fa ? 'rtl' : 'ltr'}>{welcome}</span>
           <h2 id={titleId}>{interiorLine}</h2>
-          {isBrands && (
-            <p className="eyewear-entry-brands-description">
-              {fa
-                ? 'از نام‌های شناخته‌شده تا نگاه‌های تازه؛ جهان متنوع برندهای اپتیک را کشف کن.'
-                : 'From established names to fresh perspectives, discover a considered world of optical design.'}
+          {(isBrands || isJournal) && (
+            <p className={isJournal ? 'eyewear-entry-journal-description' : 'eyewear-entry-brands-description'}>
+              {isJournal
+                ? (fa ? 'از شناخت فریم و متریال تا الهام‌های استایل؛ روایت‌هایی برای نگاه دقیق‌تر.' : 'From frame design and materials to personal style, stories for a more considered point of view.')
+                : (fa ? 'از نام‌های شناخته‌شده تا نگاه‌های تازه؛ جهان متنوع برندهای اپتیک را کشف کن.' : 'From established names to fresh perspectives, discover a considered world of optical design.')}
             </p>
           )}
         </div>
@@ -595,7 +652,7 @@ export function EyewearBoutiqueEntry({ locale, category = 'eyewear' }: EyewearBo
           <span /><span /><span /><span /><i />
           <b className="eyewear-entry-door-edge" />
           <div className="eyewear-entry-door-copy eyewear-entry-door-copy-left">
-            <h1 id={!isBrands ? titleId : undefined}>NOORÉVA</h1>
+            <h1 id={!isBrands && !isJournal ? titleId : undefined}>NOORÉVA</h1>
             <span>{fa ? 'هر نگاه، روایت تازه‌ای از توست.' : 'Every glance tells a story that is yours.'}</span>
             <i />
           </div>
@@ -605,7 +662,9 @@ export function EyewearBoutiqueEntry({ locale, category = 'eyewear' }: EyewearBo
           <b className="eyewear-entry-door-edge" />
           <div className="eyewear-entry-door-category" dir={fa ? 'rtl' : 'ltr'}>{categoryDoorTitle}</div>
           <div className="eyewear-entry-door-copy eyewear-entry-door-copy-right">
-            <span>{isContactLenses
+            <span>{isJournal
+              ? (fa ? 'روایت‌هایی از دنیای دیدن' : 'STORIES FROM THE WORLD OF SEEING')
+              : isContactLenses
               ? (fa ? 'رنگ نگاهت را کشف کن' : 'DISCOVER A NEW SHADE OF YOU')
               : isStands
                 ? (fa ? 'ویترینی برای انتخاب‌های خاص تو' : 'A DISPLAY OF DISTINCTIVE FRAMES')
@@ -614,7 +673,9 @@ export function EyewearBoutiqueEntry({ locale, category = 'eyewear' }: EyewearBo
               : isAccessories
                 ? (fa ? 'جزئیاتی برای همراهی هر روز' : 'DETAILS FOR EVERY DAY')
                 : (fa ? 'نگاهت را زندگی کن' : 'DISCOVER YOUR POINT OF VIEW')}</span>
-            <p>{isContactLenses
+            <p>{isJournal
+              ? (fa ? 'مقاله‌ها، راهنماها و نگاهی عمیق‌تر به عینک، لنز و فرهنگ اپتیک.' : 'Articles, guides and a closer look at eyewear, lenses and optical culture.')
+              : isContactLenses
               ? (fa
                 ? 'با لنزهایی آشنا شو که جلوه‌ای تازه به نگاهت می‌بخشند.'
                 : 'Explore contact lenses that bring a fresh expression to your eyes.')
