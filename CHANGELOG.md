@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.6.22
+- Restored the shared architectural domed-vitrine treatment for the Services overview and all dedicated service pages, with matching double-arch, crown, shelf and support detailing.
+- Replaced the previous rotating atomic-style ellipse ornaments with a centered, elegant handshake emblem and soft ambient lighting inside the dome.
+- Removed repeated service titles from the right-door copy; the category title remains in its established door position while the supporting line now uses distinct guidance copy.
+- Kept the shared service entrance component consistent across the services index and individual service routes, without changing homepage or other category entrances.
+
 ## 4.6.21
 - Redesigned the services overview with animated, full-card links and clear calls to explore each service.
 - Added dedicated localized detail pages for frame consultation, virtual try-on and personal shopping, including benefits, guided steps and contextual next actions.

@@ -52,16 +52,25 @@ test('service intro alone uses a handshake emblem and does not replace category 
   assert.match(entrance, /import \{ Handshake \} from 'lucide-react'/);
   assert.match(entrance, /isService \? \(/);
   assert.match(entrance, /eyewear-entry-vitrine--service/);
-  assert.match(entrance, /<Handshake size=\{150\}/);
+  assert.match(entrance, /<Handshake size=\{154\} strokeWidth=\{1\.05\}\/>/);
+  assert.match(entrance, /service-gesture-arch/);
+  assert.match(entrance, /service-arch-outer/);
+  assert.match(entrance, /GUIDANCE FOR A CONSIDERED CHOICE/);
+  assert.doesNotMatch(entrance, /service-gesture-orbit|service-gesture-spark/);
+  const serviceDoorCopy = entrance.slice(entrance.indexOf('eyewear-entry-door-copy-right'));
+  assert.doesNotMatch(serviceDoorCopy, /serviceContent\?\.title/);
   assert.match(entrance, /isContactLenses \?/);
   assert.match(entrance, /eyewear-entry-vitrine-art--brands/);
   assert.match(css, /\.eyewear-entry--service \.eyewear-entry-vitrine--service/);
   assert.match(css, /service-handshake-float/);
+  assert.match(css, /\.service-gesture-arch \{ position: absolute; z-index: 0; left: 50%; top: 50%/);
+  assert.match(css, /\.service-gesture-arch \.service-arch-outer/);
+  assert.doesNotMatch(css, /service-gesture-orbit|service-orbit-turn/);
 });
 
 test('service card and handshake motion respect reduced-motion preferences', () => {
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.service-card-grid \.service-card/);
-  assert.match(css, /service-gesture-icon, \.service-gesture-orbit-two \{ animation: none !important/);
+  assert.match(css, /\.service-gesture-icon \{ animation: none !important/);
 });
 
 test('service detail pages are included in the sitemap for both locales', () => {

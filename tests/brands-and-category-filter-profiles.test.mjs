@@ -98,6 +98,6 @@ test('brand cards use typographic wordmarks, staged reveal animation and URL pag
 });
 
 test('new brand and filter profile tests are included in check and package version is bumped', () => {
-  assert.equal(pkg.version, '4.6.21');
+  assert.equal(pkg.version, '4.6.22');
   assert.match(pkg.scripts.check, /tests\/\*\.test\.mjs/);
 });

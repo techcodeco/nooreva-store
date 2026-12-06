@@ -585,11 +585,19 @@ export function EyewearBoutiqueEntry({ locale, category = 'eyewear', serviceCont
           <span className="eyewear-entry-light eyewear-entry-light-b" />
           {isService ? (
             <div className="eyewear-entry-vitrine eyewear-entry-vitrine--service">
-              <div className="service-gesture-orbit service-gesture-orbit-one" />
-              <div className="service-gesture-orbit service-gesture-orbit-two" />
-              <span className="service-gesture-spark service-gesture-spark-one" />
-              <span className="service-gesture-spark service-gesture-spark-two" />
-              <div className="service-gesture-icon" aria-hidden="true"><Handshake size={150} strokeWidth={1.15}/></div>
+              <svg className="service-gesture-arch" viewBox="0 0 680 520" fill="none" aria-hidden="true">
+                <path className="service-arch-outer" d="M82 474V235C82 113 181 28 340 28s258 85 258 207v239" />
+                <path className="service-arch-inner" d="M112 474V238c0-105 83-180 228-180s228 75 228 180v236" />
+                <path className="service-arch-crown" d="M245 72c27-16 59-24 95-24s68 8 95 24" />
+                <path className="service-arch-shelf" d="M138 430h404M112 474h456" />
+                <path className="service-arch-support" d="M164 430v44m352-44v44" />
+                <path className="service-arch-detail" d="M145 260v112m390-112v112M274 90c20-9 42-14 66-14s46 5 66 14" />
+                <circle className="service-arch-accent" cx="340" cy="108" r="3.5" />
+                <circle className="service-arch-accent" cx="143" cy="430" r="2.5" />
+                <circle className="service-arch-accent" cx="537" cy="430" r="2.5" />
+              </svg>
+              <span className="service-gesture-ambient" aria-hidden="true" />
+              <div className="service-gesture-icon" aria-hidden="true"><Handshake size={154} strokeWidth={1.05}/></div>
               <span className="service-gesture-caption">{serviceContent?.eyebrow || 'TRUST · CARE · CONNECTION'}</span>
               <span className="eyewear-entry-vitrine-glow" />
             </div>
@@ -692,7 +700,7 @@ export function EyewearBoutiqueEntry({ locale, category = 'eyewear', serviceCont
           <div className="eyewear-entry-door-category" dir={fa ? 'rtl' : 'ltr'}>{categoryDoorTitle}</div>
           <div className="eyewear-entry-door-copy eyewear-entry-door-copy-right">
             <span>{isService
-              ? (serviceContent?.title || (fa ? 'خدمات اختصاصی نوروا' : 'NOORÉVA PERSONAL SERVICES'))
+              ? (fa ? 'همراهی در مسیر انتخاب' : 'GUIDANCE FOR A CONSIDERED CHOICE')
               : isJournal
               ? (fa ? 'روایت‌هایی از دنیای دیدن' : 'STORIES FROM THE WORLD OF SEEING')
               : isContactLenses
