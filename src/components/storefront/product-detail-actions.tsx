@@ -13,10 +13,10 @@ const TryOnModal = dynamic(() => import('@/features/virtual-try-on/try-on-modal'
 export function ProductDetailActions({ product, locale }: { product: Product; locale: 'fa'|'en' }) {
   const fa = locale === 'fa';
   const dispatch = useAppDispatch();
+  const [variantId, setVariantId] = useState(product.variants[0]?.id ?? '');
   const wished = useAppSelector((state)=>state.shopping.wishlist.includes(product.id));
   const compared = useAppSelector((state)=>state.shopping.comparison.includes(product.id));
   const quantityInCart = useAppSelector((state) => state.shopping.cart.find((line) => line.productId === product.id && line.variantId === variantId)?.quantity ?? 0);
-  const [variantId, setVariantId] = useState(product.variants[0]?.id ?? '');
   const [quantity, setQuantity] = useState(1);
   const [showTryOn,setShowTryOn] = useState(false);
   const activeVariant = useMemo(()=>product.variants.find((v)=>v.id===variantId),[product.variants,variantId]);

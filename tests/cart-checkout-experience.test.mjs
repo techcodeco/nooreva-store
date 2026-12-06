@@ -28,6 +28,15 @@ test('product cards and detail pages surface the quantity already in the cart', 
   assert.match(detail, /quantityInCart/);
 });
 
+test('product detail initializes the selected variant before reading its cart quantity', () => {
+  const detail = read('src/components/storefront/product-detail-actions.tsx');
+  const variantStateIndex = detail.indexOf("const [variantId, setVariantId] = useState(");
+  const cartSelectorIndex = detail.indexOf('const quantityInCart = useAppSelector(');
+  assert.notEqual(variantStateIndex, -1, 'selected variant state should be initialized');
+  assert.notEqual(cartSelectorIndex, -1, 'cart quantity selector should exist');
+  assert.ok(variantStateIndex < cartSelectorIndex, 'variantId must be initialized before the cart selector reads it');
+});
+
 test('checkout loads saved addresses and selects the preferred default address', () => {
   const checkout = read('src/components/storefront/checkout-view.tsx');
   assert.match(checkout, /nooreva\.dashboard\.addresses\.v1/);
@@ -57,8 +66,23 @@ test('discount precedes payment and demo order is blocked until delivery informa
   assert.doesNotMatch(checkout, /page-hero/);
 });
 
-test('release version and notes match 4.6.26', () => {
+test('checkout payment choices use a compact text-only layout without decorative logos or demo badges', () => {
+  const checkout = read('src/components/storefront/checkout-view.tsx');
+  const options = checkout.match(/<div className="payment-options payment-options-refined">([\s\S]*?)<\/div>/)?.[1] ?? '';
+  assert.match(options, /درگاه پرداخت/);
+  assert.match(options, /پرداخت آنلاین با کارت بانکی/);
+  assert.match(options, /کیف پول نوروا/);
+  assert.match(options, /استفاده از موجودی کیف پول حساب کاربری/);
+  assert.match(options, /type="radio"/);
+  assert.doesNotMatch(options, /payment-option-icon|<CreditCard|<Wallet|<i>|DEMO|نمایشی/);
+  const css = read('src/app/globals.css');
+  assert.match(css, /payment-options-refined label \{ position:relative; display:flex; align-items:flex-start;/);
+  assert.match(css, /payment-options-refined label input \{ position:static;/);
+  assert.match(css, /payment-options-refined label:focus-within/);
+});
+
+test('release version and notes match 4.6.28', () => {
   const pkg = JSON.parse(read('package.json'));
-  assert.equal(pkg.version, '4.6.26');
-  assert.match(read('CHANGELOG.md'), /## 4\.6\.26/);
+  assert.equal(pkg.version, '4.6.28');
+  assert.match(read('CHANGELOG.md'), /## 4\.6\.27/);
 });

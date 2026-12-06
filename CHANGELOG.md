@@ -1,3 +1,12 @@
+## 4.6.28 — Product detail variant initialization fix
+- Initialized the selected product variant before cart selectors read it, eliminating the runtime Temporal Dead Zone error when opening product detail pages.
+- Added regression coverage to ensure `variantId` is initialized before `quantityInCart` is selected from the cart.
+
+## 4.6.27 — Clean payment method selection
+- Simplified checkout payment choices into compact text-first cards with clearly separated titles and descriptions.
+- Removed decorative card and wallet icons and per-option DEMO badges while retaining accessible native radio controls.
+- Improved spacing, wrapping and focus states across desktop and mobile layouts; kept the page-level demo disclosure.
+
 ## 4.6.26 — Refined cart and saved-address checkout
 - Rebuilt the cart page with a minimal dashboard-style heading, compact item rows, fixed-width quantity steppers and per-line totals for multi-product carts.
 - Added in-cart quantity indicators to product cards and product detail pages so the cart state is visible after adding items.

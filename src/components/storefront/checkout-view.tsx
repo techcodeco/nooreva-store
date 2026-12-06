@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, CheckCircle2, CreditCard, MapPin, PackageCheck, Tag, Truck, Wallet } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, CreditCard, MapPin, PackageCheck, Tag, Truck } from 'lucide-react';
 import { useAppSelector } from '@/store/hooks';
 import { mockProducts } from '@/data/mock/products';
 import { formatToman } from '@/lib/format';
@@ -108,7 +108,16 @@ export function CheckoutView({ locale }: { locale: 'fa' | 'en' }) {
 
         <section className="checkout-card checkout-payment-card">
           <div className="checkout-card-heading"><span className="checkout-card-symbol"><CreditCard size={17}/></span><div><span className="section-kicker">PAYMENT</span><h2>{fa ? 'روش پرداخت' : 'Payment method'}</h2><p>{fa ? 'روش پرداخت دلخواهت را انتخاب کن.' : 'Choose how you would like to pay.'}</p></div></div>
-          <div className="payment-options payment-options-refined"><label className={payment === 'gateway' ? 'selected' : ''}><input type="radio" name="payment" checked={payment === 'gateway'} onChange={() => setPayment('gateway')}/><span className="payment-option-icon"><CreditCard size={17}/></span><span className="payment-option-copy"><strong>{fa ? 'درگاه پرداخت' : 'Payment gateway'}</strong><small>{fa ? 'پرداخت آنلاین با کارت بانکی' : 'Pay securely with your bank card'}</small></span><i>{fa ? 'نمایشی' : 'DEMO'}</i></label><label className={payment === 'wallet' ? 'selected' : ''}><input type="radio" name="payment" checked={payment === 'wallet'} onChange={() => setPayment('wallet')}/><span className="payment-option-icon"><Wallet size={17}/></span><span className="payment-option-copy"><strong>{fa ? 'کیف پول نوروا' : 'NOORÉVA wallet'}</strong><small>{fa ? 'استفاده از موجودی حساب کاربری' : 'Use your account wallet balance'}</small></span><i>{fa ? 'نمایشی' : 'DEMO'}</i></label></div>
+          <div className="payment-options payment-options-refined">
+            <label className={payment === 'gateway' ? 'selected' : ''}>
+              <input type="radio" name="payment" checked={payment === 'gateway'} onChange={() => setPayment('gateway')}/>
+              <span className="payment-option-copy"><strong>{fa ? 'درگاه پرداخت' : 'Payment gateway'}</strong><small>{fa ? 'پرداخت آنلاین با کارت بانکی' : 'Pay online with a bank card'}</small></span>
+            </label>
+            <label className={payment === 'wallet' ? 'selected' : ''}>
+              <input type="radio" name="payment" checked={payment === 'wallet'} onChange={() => setPayment('wallet')}/>
+              <span className="payment-option-copy"><strong>{fa ? 'کیف پول نوروا' : 'NOORÉVA wallet'}</strong><small>{fa ? 'استفاده از موجودی کیف پول حساب کاربری' : 'Use your account wallet balance'}</small></span>
+            </label>
+          </div>
         </section>
       </div>
 
