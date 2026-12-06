@@ -123,8 +123,8 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         </nav>
         <div className="header-actions modern-header-actions">
           <button type="button" className="icon-button header-search-trigger" onClick={() => { setMenuOpen(false); setShopOpen(false); setSearchOpen((open) => !open); }} aria-label={fa ? 'باز کردن جست‌وجو' : 'Open search'} aria-expanded={searchOpen} aria-controls="noreva-header-search"><Search size={19}/></button>
-          <Link className="icon-button header-wishlist" href={`/${locale}/account#wishlist`} aria-label={fa ? 'علاقه‌مندی‌ها' : 'Wishlist'}><Heart size={19}/></Link>
-          <Link className="icon-button" href={`/${locale}/account`} aria-label={fa ? 'حساب کاربری' : 'Account'}><UserRound size={19}/></Link>
+          <Link className="icon-button header-wishlist" href={`/${locale}/dashboard#wishlist`} aria-label={fa ? 'علاقه‌مندی‌ها' : 'Wishlist'}><Heart size={19}/></Link>
+          <Link className="icon-button" href={`/${locale}/dashboard`} aria-label={fa ? 'داشبورد کاربری' : 'Dashboard'}><UserRound size={19}/></Link>
           <Link className="icon-button bag-button" href={`/${locale}/cart`} aria-label={count > 0 ? cartLabel : (fa ? 'سبد خرید' : 'Shopping bag')}><ShoppingBag size={19}/>{count > 0 && <span className="count-dot" aria-hidden="true">{count > 99 ? '99+' : count}</span>}</Link>
           <Link className="language-switch" href={`/${altLocale}${cleanPath}`} aria-label={fa ? 'Switch to English' : 'تغییر به فارسی'} title={fa ? 'Switch to English' : 'تغییر به فارسی'}><Languages size={15} strokeWidth={1.7}/><span>{altLocale.toUpperCase()}</span><small>{fa ? 'English' : 'فارسی'}</small></Link>
           <ThemeToggle locale={locale}/>

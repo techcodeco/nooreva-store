@@ -49,7 +49,7 @@ test('service detail template includes benefits, a guided flow and a contextual 
 });
 
 test('service intro alone uses a handshake emblem and does not replace category artwork', () => {
-  assert.match(entrance, /import \{ Handshake \} from 'lucide-react'/);
+  assert.match(entrance, /import \{ Handshake, UserRound \} from 'lucide-react'/);
   assert.match(entrance, /isService \? \(/);
   assert.match(entrance, /eyewear-entry-vitrine--service/);
   assert.match(entrance, /<Handshake size=\{154\} strokeWidth=\{1\.05\}\/>/);

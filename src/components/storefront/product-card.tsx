@@ -10,6 +10,7 @@ import { localizeColor, localizeFrameShape } from '@/lib/product-localization';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { addToCart, toggleComparison, toggleWishlist } from '@/store/features/shopping/shoppingSlice';
 
+
 function ProductCardView({ product, locale }: { product: Product; locale: 'fa'|'en' }) {
   const dispatch = useAppDispatch();
   const wished = useAppSelector((state) => state.shopping.wishlist.includes(product.id));
@@ -81,6 +82,7 @@ function ProductCardView({ product, locale }: { product: Product; locale: 'fa'|'
           <span>{!canAdd ? (fa ? 'ناموجود' : 'Out of stock') : added ? (fa ? 'اضافه شد' : 'Added') : (fa ? 'افزودن' : 'Add to bag')}</span>
         </button>
       </div>
+      {quantityInCart > 0 && <div className="product-in-cart-note"><span><ShoppingBag size={12}/>{fa ? `در سبد خرید: ${quantityInCart.toLocaleString('fa-IR')} عدد` : `${quantityInCart} in your bag`}</span><Link href={`/${locale}/cart`}>{fa ? 'مشاهده' : 'View'} <ArrowUpLeft size={11}/></Link></div>}
     </div>
   </article>;
 }

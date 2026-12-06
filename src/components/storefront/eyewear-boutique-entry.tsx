@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { Handshake } from 'lucide-react';
+import { Handshake, UserRound } from 'lucide-react';
 
-type BoutiqueEntryCategory = 'eyewear' | 'contact-lenses' | 'accessories' | 'brands' | 'stands' | 'journal' | 'service';
+type BoutiqueEntryCategory = 'eyewear' | 'contact-lenses' | 'accessories' | 'brands' | 'stands' | 'journal' | 'service' | 'dashboard';
 
 type ServiceEntranceContent = {
   eyebrow: string;
@@ -471,8 +471,11 @@ export function EyewearBoutiqueEntry({ locale, category = 'eyewear', serviceCont
   const isStands = category === 'stands';
   const isJournal = category === 'journal';
   const isService = category === 'service';
-  const titleId = isService ? 'service-entry-title' : isContactLenses ? 'contact-lens-entry-title' : isBrands ? 'brands-entry-title' : isAccessories ? 'accessories-entry-title' : isStands ? 'stands-entry-title' : isJournal ? 'journal-entry-title' : 'eyewear-entry-title';
-  const scrollCueText = isService
+  const isDashboard = category === 'dashboard';
+  const titleId = isDashboard ? 'dashboard-entry-title' : isService ? 'service-entry-title' : isContactLenses ? 'contact-lens-entry-title' : isBrands ? 'brands-entry-title' : isAccessories ? 'accessories-entry-title' : isStands ? 'stands-entry-title' : isJournal ? 'journal-entry-title' : 'eyewear-entry-title';
+  const scrollCueText = isDashboard
+    ? (fa ? 'برای ورود به فضای شخصی، اسکرول کن' : 'SCROLL TO ENTER YOUR PRIVATE SPACE')
+    : isService
     ? (fa ? 'برای کشف جزئیات این خدمت، اسکرول کن' : 'SCROLL TO EXPLORE THIS SERVICE')
     : isJournal
     ? (fa ? 'برای خواندن روایت‌های نوروا، اسکرول کن' : 'SCROLL TO EXPLORE THE JOURNAL')
@@ -525,8 +528,10 @@ export function EyewearBoutiqueEntry({ locale, category = 'eyewear', serviceCont
     };
   }, []);
 
-  const introClass = `eyewear-entry${fa ? ' is-fa' : ' is-en'}${isService ? ' is-service eyewear-entry--service' : ''}${isContactLenses ? ' is-contact-lenses eyewear-entry--contact-lenses' : isAccessories ? ' is-accessories eyewear-entry--accessories' : isBrands ? ' is-brands eyewear-entry--brands' : isStands ? ' is-stands eyewear-entry--stands' : isJournal ? ' is-journal eyewear-entry--journal' : ' is-eyewear'}`;
-  const categoryDoorTitle = isService
+  const introClass = `eyewear-entry${fa ? ' is-fa' : ' is-en'}${isService ? ' is-service eyewear-entry--service' : isDashboard ? ' is-dashboard eyewear-entry--dashboard' : isContactLenses ? ' is-contact-lenses eyewear-entry--contact-lenses' : isAccessories ? ' is-accessories eyewear-entry--accessories' : isBrands ? ' is-brands eyewear-entry--brands' : isStands ? ' is-stands eyewear-entry--stands' : isJournal ? ' is-journal eyewear-entry--journal' : ' is-eyewear'}`;
+  const categoryDoorTitle = isDashboard
+    ? (fa ? 'داشبورد کاربری' : 'MY DASHBOARD')
+    : isService
     ? (serviceContent?.title || (fa ? 'خدمات اختصاصی' : 'PERSONAL SERVICES'))
     : isJournal
     ? (fa ? 'مجله' : 'JOURNAL')
@@ -539,7 +544,9 @@ export function EyewearBoutiqueEntry({ locale, category = 'eyewear', serviceCont
         : isBrands
           ? (fa ? 'برندهای منتخب' : 'SELECTED BRANDS')
           : (fa ? 'عینک‌ها' : 'EYEWEAR');
-  const welcome = isService
+  const welcome = isDashboard
+    ? (fa ? 'به فضای شخصی نوروا خوش آمدی' : 'WELCOME TO YOUR NOORÉVA SPACE')
+    : isService
     ? (serviceContent?.welcome || (fa ? 'به تجربهٔ همراهی نوروا خوش آمدی' : 'WELCOME TO THE NOORÉVA SERVICE EXPERIENCE'))
     : isJournal
     ? (fa ? 'به دنیای روایت‌های نوروا خوش آمدی' : 'WELCOME TO THE NOORÉVA JOURNAL')
@@ -552,7 +559,9 @@ export function EyewearBoutiqueEntry({ locale, category = 'eyewear', serviceCont
         : isAccessories
           ? (fa ? 'به دنیای اکسسوری‌های NOORÉVA خوش آمدی' : 'WELCOME TO NOORÉVA ACCESSORIES')
           : (fa ? 'به فروشگاه NOORÉVA خوش آمدی' : 'WELCOME TO THE NOORÉVA STORE');
-  const interiorLine = isService
+  const interiorLine = isDashboard
+    ? (fa ? 'همهٔ انتخاب‌هایت، در یک فضای شخصی.' : 'Everything you choose, in one considered space.')
+    : isService
     ? (serviceContent?.headline || (fa ? 'با همراهی دقیق، انتخابی بهتر بساز.' : 'Make a better choice with thoughtful guidance.'))
     : isJournal
     ? (fa ? 'هر فریم، فصلی از یک داستان' : 'EVERY FRAME OPENS A STORY')
@@ -583,7 +592,25 @@ export function EyewearBoutiqueEntry({ locale, category = 'eyewear', serviceCont
           <span className="eyewear-entry-floor-line" />
           <span className="eyewear-entry-light eyewear-entry-light-a" />
           <span className="eyewear-entry-light eyewear-entry-light-b" />
-          {isService ? (
+          {isDashboard ? (
+            <div className="eyewear-entry-vitrine eyewear-entry-vitrine--dashboard">
+              <svg className="service-gesture-arch" viewBox="0 0 680 520" fill="none" aria-hidden="true">
+                <path className="service-arch-outer" d="M82 474V235C82 113 181 28 340 28s258 85 258 207v239" />
+                <path className="service-arch-inner" d="M112 474V238c0-105 83-180 228-180s228 75 228 180v236" />
+                <path className="service-arch-crown" d="M245 72c27-16 59-24 95-24s68 8 95 24" />
+                <path className="service-arch-shelf" d="M138 430h404M112 474h456" />
+                <path className="service-arch-support" d="M164 430v44m352-44v44" />
+                <path className="service-arch-detail" d="M145 260v112m390-112v112M274 90c20-9 42-14 66-14s46 5 66 14" />
+                <circle className="service-arch-accent" cx="340" cy="108" r="3.5" />
+                <circle className="service-arch-accent" cx="143" cy="430" r="2.5" />
+                <circle className="service-arch-accent" cx="537" cy="430" r="2.5" />
+              </svg>
+              <span className="service-gesture-ambient" aria-hidden="true" />
+              <div className="service-gesture-icon" aria-hidden="true"><UserRound size={154} strokeWidth={1.05}/></div>
+              <span className="service-gesture-caption">{fa ? 'مشتری ویژه · فضای شخصی' : 'PRIVATE CLIENT · PERSONAL SPACE'}</span>
+              <span className="eyewear-entry-vitrine-glow" />
+            </div>
+          ) : isService ? (
             <div className="eyewear-entry-vitrine eyewear-entry-vitrine--service">
               <svg className="service-gesture-arch" viewBox="0 0 680 520" fill="none" aria-hidden="true">
                 <path className="service-arch-outer" d="M82 474V235C82 113 181 28 340 28s258 85 258 207v239" />
@@ -699,7 +726,9 @@ export function EyewearBoutiqueEntry({ locale, category = 'eyewear', serviceCont
           <b className="eyewear-entry-door-edge" />
           <div className="eyewear-entry-door-category" dir={fa ? 'rtl' : 'ltr'}>{categoryDoorTitle}</div>
           <div className="eyewear-entry-door-copy eyewear-entry-door-copy-right">
-            <span>{isService
+            <span>{isDashboard
+              ? (fa ? 'مدیریت فضای شخصی' : 'YOUR PRIVATE SPACE')
+              : isService
               ? (fa ? 'همراهی در مسیر انتخاب' : 'GUIDANCE FOR A CONSIDERED CHOICE')
               : isJournal
               ? (fa ? 'روایت‌هایی از دنیای دیدن' : 'STORIES FROM THE WORLD OF SEEING')
@@ -712,7 +741,9 @@ export function EyewearBoutiqueEntry({ locale, category = 'eyewear', serviceCont
               : isAccessories
                 ? (fa ? 'جزئیاتی برای همراهی هر روز' : 'DETAILS FOR EVERY DAY')
                 : (fa ? 'نگاهت را زندگی کن' : 'DISCOVER YOUR POINT OF VIEW')}</span>
-            <p>{isService
+            <p>{isDashboard
+              ? (fa ? 'سفارش‌ها، کیف پول، آدرس‌ها و انتخاب‌های محبوبت را یک‌جا مدیریت کن.' : 'Manage orders, wallet, addresses and favourite pieces in one place.')
+              : isService
               ? (serviceContent?.description || (fa ? 'با همراهی دقیق‌تر، مسیر انتخابی آگاهانه‌تر را تجربه کن.' : 'Discover a more considered way to choose, with thoughtful guidance.'))
               : isJournal
               ? (fa ? 'مقاله‌ها، راهنماها و نگاهی عمیق‌تر به عینک، لنز و فرهنگ اپتیک.' : 'Articles, guides and a closer look at eyewear, lenses and optical culture.')

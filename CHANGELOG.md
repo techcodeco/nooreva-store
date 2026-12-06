@@ -1,4 +1,29 @@
+## 4.6.26 — Refined cart and saved-address checkout
+- Rebuilt the cart page with a minimal dashboard-style heading, compact item rows, fixed-width quantity steppers and per-line totals for multi-product carts.
+- Added in-cart quantity indicators to product cards and product detail pages so the cart state is visible after adding items.
+- Reworked checkout into the same minimal page language, with recipient details and a saved-address selector that preselects the user's default address.
+- The checkout now displays saved address details when selected and only reveals manual province, city, full-address and postal-code fields for a new address.
+- Moved the discount section above payment and refined the payment-method cards; demo orders require complete recipient and delivery details.
+
+## 4.6.25
+- حذف Intro سینمایی از داشبورد برای دسترسی سریع‌تر به فضای شخصی و کاهش ارتفاع شروع صفحه.
+- بازطراحی انتخاب موقعیت آدرس با نقشهٔ CARTO Voyager، قاب مدرن، کنترل‌های شیشه‌ای، نشانگر سفارشی و راهنمای حرکت نقشه.
+- جداسازی بصری بخش نقشه از فیلد نشانی و افزایش فاصلهٔ دکمهٔ «موقعیت من» از فرم آدرس.
+
 # Changelog
+
+## 4.6.24
+- Added a localized cinematic double-door introduction to the customer dashboard route, reusing the shared inner-page entrance architecture with a personal-client emblem and dashboard-specific copy.
+- Kept the dashboard content and navigation below the entrance, while legacy `/account` continues redirecting to `/dashboard`.
+
+## 4.6.23
+- Replaced the primary localized account destination with `/{locale}/dashboard`; retained `/{locale}/account` as a compatibility redirect and updated header, wishlist and footer links.
+- Rebuilt the customer area as a responsive private-client dashboard with a profile identity card and wallet grouped in the sidebar, plus a structured section navigation.
+- Added overview order status summaries for active, delivered and returned orders, recent orders, a saved-for-later collection, a full wishlist view and paginated/filterable order history.
+- Expanded profile editing into separate first/last name, phone, email and gender fields, persisted locally in the browser.
+- Added a multi-address book with create/edit/delete/default controls, recipient details, full postal address, required postal code and an interactive OpenStreetMap pin picker with browser geolocation support.
+- Persisted demo profile, wallet balance, addresses and saved-for-later items in localStorage; no live authentication, payment or backend integration was introduced.
+- Added responsive RTL/LTR dashboard layouts and regression coverage for route migration, sections, profile fields and address coordinates.
 
 ## 4.6.22
 - Restored the shared architectural domed-vitrine treatment for the Services overview and all dedicated service pages, with matching double-arch, crown, shelf and support detailing.

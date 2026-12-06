@@ -88,5 +88,6 @@ export const mockOrders: Order[] = [
   { id: 'NR-2047', customer: 'محمد رضایی', date: '۱۴۰۵/۰۹/۰۷', total: 12100000, status: 'در حال پردازش', items: 2 },
   { id: 'NR-2046', customer: 'سارا کریمی', date: '۱۴۰۵/۰۹/۰۶', total: 1450000, status: 'در انتظار پرداخت', items: 1 },
   { id: 'NR-2045', customer: 'پارسا احمدی', date: '۱۴۰۵/۰۹/۰۵', total: 9850000, status: 'ارسال شده', items: 1 },
-  { id: 'NR-2044', customer: 'نیلوفر حسینی', date: '۱۴۰۵/۰۹/۰۴', total: 620000, status: 'لغو شده', items: 1 }
+  { id: 'NR-2044', customer: 'نیلوفر حسینی', date: '۱۴۰۵/۰۹/۰۴', total: 620000, status: 'لغو شده', items: 1 },
+  { id: 'NR-2043', customer: 'سیاوش رحیمی', date: '۱۴۰۵/۰۹/۰۳', total: 2150000, status: 'مرجوع شده', items: 1 }
 ];

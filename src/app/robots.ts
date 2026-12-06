@@ -9,6 +9,7 @@ export default function robots(): MetadataRoute.Robots {
       disallow: [
         '/fa/admin', '/en/admin',
         '/fa/account', '/en/account',
+        '/fa/dashboard', '/en/dashboard',
         '/fa/checkout', '/en/checkout',
         '/fa/cart', '/en/cart',
         '/fa/compare', '/en/compare',
