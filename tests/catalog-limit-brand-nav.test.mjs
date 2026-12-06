@@ -49,7 +49,7 @@ test('brands collection uses the shared two-door entrance and selected-brands la
   assert.match(entry, /eyewear-entry-vitrine-art--brands/);
   assert.match(entry, /brand-emblem-mark/);
   assert.match(entry, /محبوب‌ترین برندها/);
-  assert.match(entry, /id=\{!isBrands && !isJournal \? titleId : undefined\}>NOORÉVA/);
+  assert.match(entry, /id=\{!isBrands && !isJournal && !isService \? titleId : undefined\}>NOORÉVA/);
   assert.match(navCss, /eyewear-entry--brands \.eyewear-entry-vitrine-art--brands/);
 });
 
@@ -88,6 +88,6 @@ test('Explore page is removed, hidden from sitemap and legacy routes redirect to
 });
 
 test('new regression suite is included in the project check command', () => {
-  assert.equal(pkg.version, '4.6.20');
+  assert.equal(pkg.version, '4.6.21');
   assert.match(pkg.scripts.check, /tests\/\*\.test\.mjs/);
 });

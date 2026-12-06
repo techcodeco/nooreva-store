@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.6.21
+- Redesigned the services overview with animated, full-card links and clear calls to explore each service.
+- Added dedicated localized detail pages for frame consultation, virtual try-on and personal shopping, including benefits, guided steps and contextual next actions.
+- Added a service-only scroll-led boutique entrance with a central handshake emblem symbolizing trust and personal connection; existing category and homepage entrances remain unchanged.
+- Added service detail routes to the sitemap.
+
+
 ## 4.6.20
 - Replaced the navbar search-page link with an expandable, live product search panel that works on desktop and mobile.
 - Added localized Persian/English search placeholders, live product matches across eyewear, contact lenses and accessories, keyboard Escape handling, and responsive result rows.

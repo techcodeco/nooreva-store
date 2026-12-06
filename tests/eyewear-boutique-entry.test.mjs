@@ -44,7 +44,7 @@ test('reduced-motion preference opens the scene without a long scroll animation'
 test('left door carries the localized brand identity and its sentence', () => {
   const leftDoor = component.match(/eyewear-entry-door-left[\s\S]*?<\/div>\s*<div className="eyewear-entry-door eyewear-entry-door-right"/);
   assert.ok(leftDoor, 'left door markup should exist');
-  assert.match(leftDoor[0], /id=\{!isBrands && !isJournal \? titleId : undefined\}>NOORÉVA/);
+  assert.match(leftDoor[0], /id=\{!isBrands && !isJournal && !isService \? titleId : undefined\}>NOORÉVA/);
   assert.match(leftDoor[0], /هر نگاه، روایت تازه‌ای از توست/);
   assert.match(leftDoor[0], /Every glance tells a story that is yours/);
 });

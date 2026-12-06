@@ -1,12 +1,22 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { Handshake } from 'lucide-react';
 
-type BoutiqueEntryCategory = 'eyewear' | 'contact-lenses' | 'accessories' | 'brands' | 'stands' | 'journal';
+type BoutiqueEntryCategory = 'eyewear' | 'contact-lenses' | 'accessories' | 'brands' | 'stands' | 'journal' | 'service';
+
+type ServiceEntranceContent = {
+  eyebrow: string;
+  title: string;
+  welcome: string;
+  headline: string;
+  description: string;
+};
 
 type EyewearBoutiqueEntryProps = {
   locale: 'fa' | 'en';
   category?: BoutiqueEntryCategory;
+  serviceContent?: ServiceEntranceContent;
 };
 
 function ContactLensRevealArtwork({ locale }: { locale: 'fa' | 'en' }) {
@@ -452,7 +462,7 @@ function BrandSelectionArtwork({ locale }: { locale: 'fa' | 'en' }) {
   );
 }
 
-export function EyewearBoutiqueEntry({ locale, category = 'eyewear' }: EyewearBoutiqueEntryProps) {
+export function EyewearBoutiqueEntry({ locale, category = 'eyewear', serviceContent }: EyewearBoutiqueEntryProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const fa = locale === 'fa';
   const isContactLenses = category === 'contact-lenses';
@@ -460,8 +470,11 @@ export function EyewearBoutiqueEntry({ locale, category = 'eyewear' }: EyewearBo
   const isBrands = category === 'brands';
   const isStands = category === 'stands';
   const isJournal = category === 'journal';
-  const titleId = isContactLenses ? 'contact-lens-entry-title' : isBrands ? 'brands-entry-title' : isAccessories ? 'accessories-entry-title' : isStands ? 'stands-entry-title' : isJournal ? 'journal-entry-title' : 'eyewear-entry-title';
-  const scrollCueText = isJournal
+  const isService = category === 'service';
+  const titleId = isService ? 'service-entry-title' : isContactLenses ? 'contact-lens-entry-title' : isBrands ? 'brands-entry-title' : isAccessories ? 'accessories-entry-title' : isStands ? 'stands-entry-title' : isJournal ? 'journal-entry-title' : 'eyewear-entry-title';
+  const scrollCueText = isService
+    ? (fa ? 'برای کشف جزئیات این خدمت، اسکرول کن' : 'SCROLL TO EXPLORE THIS SERVICE')
+    : isJournal
     ? (fa ? 'برای خواندن روایت‌های نوروا، اسکرول کن' : 'SCROLL TO EXPLORE THE JOURNAL')
     : isBrands
     ? (fa ? 'برای دیدن برندهای منتخب، اسکرول کن' : 'SCROLL TO DISCOVER SELECTED BRANDS')
@@ -512,8 +525,10 @@ export function EyewearBoutiqueEntry({ locale, category = 'eyewear' }: EyewearBo
     };
   }, []);
 
-  const introClass = `eyewear-entry${fa ? ' is-fa' : ' is-en'}${isContactLenses ? ' is-contact-lenses eyewear-entry--contact-lenses' : isAccessories ? ' is-accessories eyewear-entry--accessories' : isBrands ? ' is-brands eyewear-entry--brands' : isStands ? ' is-stands eyewear-entry--stands' : isJournal ? ' is-journal eyewear-entry--journal' : ' is-eyewear'}`;
-  const categoryDoorTitle = isJournal
+  const introClass = `eyewear-entry${fa ? ' is-fa' : ' is-en'}${isService ? ' is-service eyewear-entry--service' : ''}${isContactLenses ? ' is-contact-lenses eyewear-entry--contact-lenses' : isAccessories ? ' is-accessories eyewear-entry--accessories' : isBrands ? ' is-brands eyewear-entry--brands' : isStands ? ' is-stands eyewear-entry--stands' : isJournal ? ' is-journal eyewear-entry--journal' : ' is-eyewear'}`;
+  const categoryDoorTitle = isService
+    ? (serviceContent?.title || (fa ? 'خدمات اختصاصی' : 'PERSONAL SERVICES'))
+    : isJournal
     ? (fa ? 'مجله' : 'JOURNAL')
     : isContactLenses
     ? (fa ? 'لنزها' : 'CONTACT LENSES')
@@ -524,7 +539,9 @@ export function EyewearBoutiqueEntry({ locale, category = 'eyewear' }: EyewearBo
         : isBrands
           ? (fa ? 'برندهای منتخب' : 'SELECTED BRANDS')
           : (fa ? 'عینک‌ها' : 'EYEWEAR');
-  const welcome = isJournal
+  const welcome = isService
+    ? (serviceContent?.welcome || (fa ? 'به تجربهٔ همراهی نوروا خوش آمدی' : 'WELCOME TO THE NOORÉVA SERVICE EXPERIENCE'))
+    : isJournal
     ? (fa ? 'به دنیای روایت‌های نوروا خوش آمدی' : 'WELCOME TO THE NOORÉVA JOURNAL')
     : isContactLenses
     ? (fa ? 'به دنیای لنزهای تماسی خوش آمدی' : 'WELCOME TO CONTACT LENSES')
@@ -535,7 +552,9 @@ export function EyewearBoutiqueEntry({ locale, category = 'eyewear' }: EyewearBo
         : isAccessories
           ? (fa ? 'به دنیای اکسسوری‌های NOORÉVA خوش آمدی' : 'WELCOME TO NOORÉVA ACCESSORIES')
           : (fa ? 'به فروشگاه NOORÉVA خوش آمدی' : 'WELCOME TO THE NOORÉVA STORE');
-  const interiorLine = isJournal
+  const interiorLine = isService
+    ? (serviceContent?.headline || (fa ? 'با همراهی دقیق، انتخابی بهتر بساز.' : 'Make a better choice with thoughtful guidance.'))
+    : isJournal
     ? (fa ? 'هر فریم، فصلی از یک داستان' : 'EVERY FRAME OPENS A STORY')
     : isContactLenses
     ? (fa ? 'رنگ و شفافیت را با نگاهی تازه تجربه کن.' : 'Discover a clearer, more colourful point of view.')
@@ -564,7 +583,17 @@ export function EyewearBoutiqueEntry({ locale, category = 'eyewear' }: EyewearBo
           <span className="eyewear-entry-floor-line" />
           <span className="eyewear-entry-light eyewear-entry-light-a" />
           <span className="eyewear-entry-light eyewear-entry-light-b" />
-          {isContactLenses ? (
+          {isService ? (
+            <div className="eyewear-entry-vitrine eyewear-entry-vitrine--service">
+              <div className="service-gesture-orbit service-gesture-orbit-one" />
+              <div className="service-gesture-orbit service-gesture-orbit-two" />
+              <span className="service-gesture-spark service-gesture-spark-one" />
+              <span className="service-gesture-spark service-gesture-spark-two" />
+              <div className="service-gesture-icon" aria-hidden="true"><Handshake size={150} strokeWidth={1.15}/></div>
+              <span className="service-gesture-caption">{serviceContent?.eyebrow || 'TRUST · CARE · CONNECTION'}</span>
+              <span className="eyewear-entry-vitrine-glow" />
+            </div>
+          ) : isContactLenses ? (
             <>
               <div className="eyewear-entry-vitrine eyewear-entry-vitrine--contact-lenses">
                 <ContactLensRevealArtwork locale={locale} />
@@ -652,7 +681,7 @@ export function EyewearBoutiqueEntry({ locale, category = 'eyewear' }: EyewearBo
           <span /><span /><span /><span /><i />
           <b className="eyewear-entry-door-edge" />
           <div className="eyewear-entry-door-copy eyewear-entry-door-copy-left">
-            <h1 id={!isBrands && !isJournal ? titleId : undefined}>NOORÉVA</h1>
+            <h1 id={!isBrands && !isJournal && !isService ? titleId : undefined}>NOORÉVA</h1>
             <span>{fa ? 'هر نگاه، روایت تازه‌ای از توست.' : 'Every glance tells a story that is yours.'}</span>
             <i />
           </div>
@@ -662,7 +691,9 @@ export function EyewearBoutiqueEntry({ locale, category = 'eyewear' }: EyewearBo
           <b className="eyewear-entry-door-edge" />
           <div className="eyewear-entry-door-category" dir={fa ? 'rtl' : 'ltr'}>{categoryDoorTitle}</div>
           <div className="eyewear-entry-door-copy eyewear-entry-door-copy-right">
-            <span>{isJournal
+            <span>{isService
+              ? (serviceContent?.title || (fa ? 'خدمات اختصاصی نوروا' : 'NOORÉVA PERSONAL SERVICES'))
+              : isJournal
               ? (fa ? 'روایت‌هایی از دنیای دیدن' : 'STORIES FROM THE WORLD OF SEEING')
               : isContactLenses
               ? (fa ? 'رنگ نگاهت را کشف کن' : 'DISCOVER A NEW SHADE OF YOU')
@@ -673,7 +704,9 @@ export function EyewearBoutiqueEntry({ locale, category = 'eyewear' }: EyewearBo
               : isAccessories
                 ? (fa ? 'جزئیاتی برای همراهی هر روز' : 'DETAILS FOR EVERY DAY')
                 : (fa ? 'نگاهت را زندگی کن' : 'DISCOVER YOUR POINT OF VIEW')}</span>
-            <p>{isJournal
+            <p>{isService
+              ? (serviceContent?.description || (fa ? 'با همراهی دقیق‌تر، مسیر انتخابی آگاهانه‌تر را تجربه کن.' : 'Discover a more considered way to choose, with thoughtful guidance.'))
+              : isJournal
               ? (fa ? 'مقاله‌ها، راهنماها و نگاهی عمیق‌تر به عینک، لنز و فرهنگ اپتیک.' : 'Articles, guides and a closer look at eyewear, lenses and optical culture.')
               : isContactLenses
               ? (fa
