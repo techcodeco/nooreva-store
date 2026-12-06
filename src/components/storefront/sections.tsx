@@ -18,7 +18,33 @@ export function FeaturedProducts({ locale, products }: { locale: 'fa'|'en'; prod
 }
 export function FinderBanner({ locale }: { locale: 'fa'|'en' }) {
  const fa=locale==='fa';
- return <section className="finder-banner section-wrap"><div className="finder-image"><Image src="/images/editorial/nooreva-model.webp" alt="Portrait with eyewear" fill sizes="(max-width: 700px) 100vw, 50vw"/></div><div className="finder-copy"><span className="section-kicker">A FRAME THAT FEELS LIKE YOU</span><h2>{fa?<>فریم مناسب چهره‌ات<br/><em>را پیدا کن.</em></>:<>Find the frame<br/><em>that feels like you.</em></>}</h2><p>{fa?'با یک تجربه کوتاه تحلیل فرم صورت، پیشنهادهایی متناسب با استایل خودت را کشف کن.':'Explore a considered selection through a face-shape styling experience.'}</p><Link href={`/${locale}/find-your-frame`} className="button button-dark">{fa?'شروع تحلیل چهره':'Start face analysis'} <ArrowUpLeft size={17}/></Link></div></section>;
+ return (
+  <section className={`finder-banner section-wrap${fa ? ' is-fa' : ' is-en'}`} aria-labelledby="finder-banner-title">
+   <div className="finder-image">
+    <Image
+     src="/images/editorial/nooreva-model.webp"
+     alt={fa ? 'مدلی با عینک آفتابی مشکی در عکاسی ادیتوریال نوروا' : 'Editorial portrait wearing black NOORÉVA eyewear'}
+     fill
+     sizes="(max-width: 700px) 100vw, (max-width: 1024px) 100vw, 50vw"
+    />
+    <span className="finder-image-frame" aria-hidden="true" />
+    <span className="finder-image-index" dir="ltr">NOORÉVA / FACE STUDY</span>
+    <span className="finder-image-caption">{fa ? 'شناخت فرم چهره · انتخاب شخصی' : 'FACE SHAPE · PERSONAL STYLE'}</span>
+   </div>
+   <div className="finder-copy">
+    <div className="finder-copy-inner">
+     <span className="section-kicker" dir="ltr"><i aria-hidden="true" />A FRAME THAT FEELS LIKE YOU</span>
+     <h2 id="finder-banner-title">{fa?<>فریم مناسب چهره‌ات<br/><em>را پیدا کن.</em></>:<>Find the frame<br/><em>that feels like you.</em></>}</h2>
+     <p>{fa?'با یک تجربه کوتاه تحلیل فرم صورت، پیشنهادهایی متناسب با استایل خودت را کشف کن.':'Explore a considered selection through a face-shape styling experience.'}</p>
+     <Link href={`/${locale}/find-your-frame`} className="button button-dark finder-cta">
+      <span>{fa?'شروع تحلیل چهره':'Start face analysis'}</span>
+      <ArrowUpLeft size={17} aria-hidden="true" />
+     </Link>
+     <span className="finder-copy-foot">{fa ? 'یک تجربه کوتاه · انتخابی نزدیک‌تر به تو' : 'A SHORT JOURNEY · A MORE PERSONAL FIT'}</span>
+    </div>
+   </div>
+  </section>
+ );
 }
 export function JournalTeaser({ locale }: { locale: 'fa'|'en' }) {
  const fa=locale==='fa';

@@ -1,6 +1,6 @@
 {
   "name": "noreva-store",
-  "version": "4.6.14",
+  "version": "4.6.19",
   "private": true,
   "scripts": {
     "dev": "node ./node_modules/next/dist/bin/next dev",

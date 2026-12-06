@@ -1,5 +1,32 @@
 # Changelog
 
+## 4.6.19
+- At widths below the `lg` breakpoint, expanded the shared inner-page intro doors to exactly half the viewport each, so together they span the full page width with no side gutters.
+- Kept the full-open translation and fade-out behavior from 4.6.18, and left the homepage cinematic entrance untouched.
+
+## 4.6.18
+- Fixed inner-page intro doors below the `lg` breakpoint: horizontal travel now occurs outside the 3D rotation, carrying each door fully beyond the viewport.
+- Added a progressive opacity fade so both doors are completely invisible at the end of the opening sequence.
+- Scoped the change to shared inner-page entrances; the homepage entrance remains untouched.
+
+
+## 4.6.17
+- Fixed mobile double-door entrances that previously remained partially visible at the end of the reveal because the narrowed door leaves were translated by too small a percentage of their own width.
+- Increased the mobile-only door travel so both leaves clear the viewport completely at full scroll progress; desktop opening geometry remains unchanged.
+
+## 4.6.16
+- Expanded the bottom glass halo to the full viewport width and reduced footer bottom spacing while preserving safe-area support.
+- Made shared inner-page boutique entrances full-bleed at every breakpoint, shortened their mobile stage heights, and left the homepage cinematic entrance untouched.
+- Removed the selected-frame panel's internal scroll containment so wheel and touch gestures over it continue scrolling the page while the panel remains section-bounded sticky.
+
+
+## 4.6.15
+- Narrowed the shared inner-page boutique doors at tablet and mobile breakpoints while leaving the homepage cinematic entrance untouched.
+- Redesigned the homepage “A FRAME THAT FEELS LIKE YOU” banner with a framed editorial portrait, clearer copy hierarchy and a more prominent call to action.
+- Stacked the finder banner at widths up to 1024px and used a square portrait crop on mobile to keep the model’s face and eyewear properly framed.
+- Added localized image descriptions and preserved light/dark theme and reduced-motion support.
+
+
 ## 4.6.14
 - Narrowed the fixed bottom glass halo to a centered 680px maximum width, reduced its height and backdrop blur, and softened its surface so it reads as a subtle glass accent instead of a full-width fog layer.
 - Added a responsive footer bottom safe area, including device safe-area inset, and kept the footer-bottom row above the halo so the copyright and “Made with an eye for detail” lines remain comfortably visible.
