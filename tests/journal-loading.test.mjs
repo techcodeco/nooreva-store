@@ -5,6 +5,7 @@ import { readFile } from 'node:fs/promises';
 const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
 const layout = await read('../src/app/[locale]/layout.tsx');
 const progress = await read('../src/components/layout/route-progress-indicator.tsx');
+const loadingEmblem = await read('../src/components/layout/route-loading-emblem.tsx');
 const generalLoading = await read('../src/app/[locale]/loading.tsx');
 const journalLoading = await read('../src/app/[locale]/journal/loading.tsx');
 const explorer = await read('../src/components/storefront/journal-explorer.tsx');
@@ -17,11 +18,18 @@ test('global route progress is mounted in the shared locale layout and tracks sa
   assert.match(progress, /noreva:route-finish/);
   assert.match(progress, /usePathname/);
   assert.match(css, /\.noreva-route-progress \{ position:fixed; z-index:10000; top:0/);
+  assert.doesNotMatch(progress, /<b>/);
+  assert.match(progress, /<span aria-hidden="true" \/>/);
 });
 
 test('locale routes and journal have App Router streaming loading boundaries', () => {
   assert.match(generalLoading, /route-stream-loading/);
   assert.match(journalLoading, /journal-route-loading/);
+  assert.match(generalLoading, /RouteLoadingEmblem/);
+  assert.match(journalLoading, /RouteLoadingEmblem/);
+  assert.doesNotMatch(generalLoading, /NOORÉVA|PLEASE WAIT/i);
+  assert.match(loadingEmblem, /route-loading-emblem-lens-left/);
+  assert.match(loadingEmblem, /route-loading-emblem-orbit/);
   assert.match(css, /@keyframes noreva-skeleton-flow/);
   assert.match(css, /\.journal-route-loading/);
 });
@@ -34,4 +42,5 @@ test('journal URL controls notify the shared progress line for query navigations
 test('stream and article reveal effects respect reduced-motion preferences', () => {
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.journal-card-reveal/);
   assert.match(css, /\.stream-loading-kicker[\s\S]*?animation:none/);
+  assert.match(css, /\.route-loading-emblem[\s\S]*?animation:none/);
 });

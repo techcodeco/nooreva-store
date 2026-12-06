@@ -61,6 +61,6 @@ test('category title occupies the former OPEN-sign position without a status pla
 });
 
 test('category pagination regression test is part of the project check command', () => {
-  assert.match(pkg.version, /^4\.6\.9$/);
+  assert.match(pkg.version, /^4\.6\.10$/);
   assert.match(pkg.scripts.check, /tests\/\*\.test\.mjs/);
 });

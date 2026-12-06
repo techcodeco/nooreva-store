@@ -61,8 +61,7 @@ export function RouteProgressIndicator({ locale }: { locale: 'fa' | 'en' }) {
 
   return (
     <div className={`noreva-route-progress ${status !== 'idle' ? `is-${status}` : ''}`} role="status" aria-live="polite" aria-label={locale === 'fa' ? 'در حال بارگذاری صفحه' : 'Loading page'} aria-hidden={status === 'idle'}>
-      <span />
-      <b>{locale === 'fa' ? 'نوروا' : 'NOORÉVA'}</b>
+      <span aria-hidden="true" />
     </div>
   );
 }

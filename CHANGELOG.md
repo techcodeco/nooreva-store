@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.6.10 — Refined optical loading experience
+- Removed the visible NOORÉVA label from beside the global top-edge route progress indicator.
+- Replaced the plain progress sweep with a gold optical-light trail and a moving lens-like highlight.
+- Added a reusable animated optical emblem to general and journal streaming fallbacks, while retaining skeleton content and reduced-motion support.
+
 ## 4.6.9 — Journal experience and global loading
 - Added the editorial journal boutique entrance with a custom open-book domed vitrine.
 - Added journal search, URL-backed sorting and pagination, plus replayable animated article cards.
