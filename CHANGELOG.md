@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.6.20
+- Replaced the navbar search-page link with an expandable, live product search panel that works on desktop and mobile.
+- Added localized Persian/English search placeholders, live product matches across eyewear, contact lenses and accessories, keyboard Escape handling, and responsive result rows.
+- Changed the cart quantity indicator to a fixed circular badge with a compact 99+ cap and an exact accessible cart label.
+
+
 ## 4.6.19
 - At widths below the `lg` breakpoint, expanded the shared inner-page intro doors to exactly half the viewport each, so together they span the full page width with no side gutters.
 - Kept the full-open translation and fade-out behavior from 4.6.18, and left the homepage cinematic entrance untouched.
