@@ -1,11 +1,18 @@
-# Build status — 4.6.56
+# Build status — 4.6.58
 
-- Source: NOORÉVA 4.6.55 project.
-- Desktop Navbar spacing is slightly wider between links, with a more comfortable gap between the wordmark and the navigation group; the 901–1220px range uses its own fluid scale.
-- Horizontal navigation and the existing hamburger breakpoint (at or below 900px) are unchanged.
-- Removed the face-shape progress rail from the homepage section, including its markup, all CSS rules and the inline scale transform; hover no longer draws a line beneath the frame options.
-- Existing current-frame highlighting, arrows, theme colors and card navigation are preserved.
-- Automated tests and local asset validation are executed before packaging.
-- Next.js production build and live browser visual QA are not performed in this runtime.
+## Delivered
+- Added demo administrator management with add, revoke and restore actions, owner protection, last-active-admin guard and browser-local persistence.
+- Added shared pagination to Products, Orders, Users, Brands, Categories, Reviews, Discount Codes, Journal/Articles and Administrators.
+- Fixed desktop admin sidebar collapse/expand behavior and added accessible hover/focus tooltips to the dashboard chart.
 
-Validation result: `npm run check` passed (225/225 automated tests); local asset validation passed (18 required assets present, no remote stock-image URLs in 112 source files); PostCSS parsing of `src/app/globals.css` passed; TypeScript transpile syntax check of `modern-home.tsx` passed. Next.js production build and live browser visual QA were not run in this runtime.
+## Validation
+- `npm run check`: passed — 233/233 tests.
+- Local asset validation: passed — 18 required assets present; no remote stock-image URLs in 114 source files.
+- TypeScript/TSX syntax transpilation: passed for 7 touched TSX files.
+- Full `src/app/globals.css` PostCSS parse: passed.
+- ZIP integrity: verified after packaging.
+
+## Not run / limitations
+- Full `tsc --noEmit` and production Next.js build were not completed because project dependencies (`node_modules`, including Next/React types and packages) are not installed in this runtime.
+- Browser visual QA was not run.
+- Administrator management is frontend demo state persisted in the current browser's localStorage. It is not production authorization or server-side RBAC; real access control must be implemented in the separate backend before deployment.

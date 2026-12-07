@@ -5507,8 +5507,8 @@ html[dir="rtl"] .entrance-progress-line i { transform-origin: right center; }
     min-width: 0;
     width: auto;
     justify-content: flex-start;
-    gap: clamp(.7rem, .9vw, 1.1rem);
-    margin-inline-start: clamp(.6rem, .9vw, 1.05rem);
+    gap: clamp(.9rem, calc(.9vw + .2rem), 1.3rem);
+    margin-inline-start: clamp(.8rem, calc(.9vw + .2rem), 1.25rem);
   }
   .modern-nav > a:not(.nav-finder),
   .modern-nav .nav-shop-trigger {
@@ -5594,8 +5594,8 @@ html[dir="rtl"] .entrance-progress-line i { transform-origin: right center; }
     letter-spacing: .1em !important;
   }
   .modern-nav {
-    gap: clamp(.54rem, .68vw, .82rem);
-    margin-inline-start: .5rem;
+    gap: clamp(.74rem, calc(.68vw + .2rem), 1.02rem);
+    margin-inline-start: .7rem;
   }
   .modern-nav > a:not(.nav-finder),
   .modern-nav .nav-shop-trigger {
@@ -5684,7 +5684,157 @@ html[dir="rtl"] .entrance-progress-line i { transform-origin: right center; }
 }
 @media (min-width: 901px) and (max-width: 1220px) {
   .modern-nav {
-    gap: clamp(.54rem, .68vw, .82rem);
-    margin-inline-start: .5rem;
+    gap: clamp(.74rem, calc(.68vw + .2rem), 1.02rem);
+    margin-inline-start: .7rem;
   }
+}
+
+
+/* NOORÉVA 4.6.57 — precise +3.2px desktop nav spacing and configured image quality. */
+@media (min-width: 901px) {
+  .modern-nav {
+    gap: clamp(.9rem, calc(.9vw + .2rem), 1.3rem);
+    margin-inline-start: clamp(.8rem, calc(.9vw + .2rem), 1.25rem);
+  }
+}
+@media (min-width: 901px) and (max-width: 1220px) {
+  .modern-nav {
+    gap: .94rem; /* +3.2px from 4.6.56 */
+    margin-inline-start: .9rem; /* +3.2px from 4.6.56 */
+  }
+}
+
+/* NOORÉVA 4.6.58 — admin workspace, pagination and interactive analytics */
+.admin-shell.sidebar-collapsed .admin-sidebar {
+  width: 82px;
+  flex-basis: 82px;
+  padding-inline: 10px;
+}
+.admin-shell.sidebar-collapsed .admin-brand { align-items: center; padding-inline: 0; }
+.admin-shell.sidebar-collapsed .admin-brand .brand-word { font-size: 18px; letter-spacing: .02em; }
+.admin-shell.sidebar-collapsed .admin-brand small,
+.admin-shell.sidebar-collapsed .admin-profile > div:not(.admin-avatar),
+.admin-shell.sidebar-collapsed .admin-profile .online-dot,
+.admin-shell.sidebar-collapsed .admin-nav-label,
+.admin-shell.sidebar-collapsed .admin-nav a > span,
+.admin-shell.sidebar-collapsed .admin-nav-current-indicator,
+.admin-shell.sidebar-collapsed .admin-sidebar-bottom > a span,
+.admin-shell.sidebar-collapsed .admin-version { display: none; }
+.admin-shell.sidebar-collapsed .admin-profile { justify-content: center; padding-inline: 0; }
+.admin-shell.sidebar-collapsed .admin-nav a { justify-content: center; padding-inline: 0; }
+.admin-shell.sidebar-collapsed .admin-nav a > svg:first-child { width: 19px; height: 19px; }
+.admin-shell.sidebar-collapsed .admin-sidebar-bottom > a { justify-content: center; padding-inline: 0; }
+.admin-shell.sidebar-collapsed .admin-sidebar-bottom { display: flex; flex-direction: column; align-items: center; }
+
+.admin-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 13px 17px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+.admin-pagination-info { color: var(--muted); font-size: 10px; }
+.admin-pagination-controls { display: flex; align-items: center; gap: 4px; }
+.admin-pagination-controls button {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--text-soft);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  transition: background .16s ease, border-color .16s ease, color .16s ease;
+}
+.admin-pagination-controls button:hover:not(:disabled),
+.admin-pagination-controls button.active {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 13%, var(--surface));
+  color: var(--text);
+}
+.admin-pagination-controls button:disabled { opacity: .35; cursor: not-allowed; }
+.admin-pagination-page-group { display: inline-flex; align-items: center; gap: 4px; }
+.admin-pagination-ellipsis { color: var(--muted); padding-inline: 2px; }
+
+.bar-chart { overflow: visible; gap: clamp(5px, 1vw, 12px); }
+.bar-column {
+  appearance: none;
+  position: relative;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: crosshair;
+  isolation: isolate;
+}
+.bar-column > span {
+  width: min(30px, 74%);
+  border-radius: 5px 5px 1px 1px;
+  background: linear-gradient(180deg, #d9c49b 0%, #b49a6c 62%, #8f764e 100%);
+  box-shadow: 0 5px 12px rgba(114, 88, 48, .12);
+  transform-origin: center bottom;
+  transition: transform .18s ease, filter .18s ease;
+}
+.bar-column.is-current > span { background: linear-gradient(180deg, #e8d5ae 0%, #bd9b61 58%, #987342 100%); }
+.bar-column:hover > span,
+.bar-column:focus-visible > span { transform: scaleX(1.2); filter: brightness(1.08); }
+.bar-column::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  z-index: 8;
+  left: 50%;
+  bottom: calc(100% + 9px);
+  width: max-content;
+  max-width: 190px;
+  padding: 6px 9px;
+  border: 1px solid rgba(210, 188, 145, .32);
+  border-radius: 4px;
+  background: #28231d;
+  color: #fbf5e9;
+  font: 10px/1.5 Tahoma, sans-serif;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 4px);
+  transition: opacity .14s ease, transform .14s ease, visibility .14s ease;
+}
+.bar-column:hover::after,
+.bar-column:focus-visible::after { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.chart-period-pill { padding: 5px 9px; border: 1px solid var(--line); color: var(--muted); font-size: 9px; white-space: nowrap; }
+
+.admin-access-metrics { margin-top: 3px; }
+.admin-access-note { align-items: flex-start; margin: 0 0 15px; }
+.admin-access-note > span { flex: 0 0 auto; }
+.admin-access-note > span svg { width: 15px; height: 15px; }
+.admin-access-note > p { line-height: 1.9; }
+.admin-person-cell { display: flex; align-items: center; gap: 10px; min-width: 180px; }
+.admin-person-avatar { width: 34px; height: 34px; flex: 0 0 34px; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--surface-2); color: var(--gold); font: 15px Georgia, serif; }
+.admin-person-cell > div { display: flex; flex-direction: column; gap: 2px; }
+.admin-person-cell strong { color: var(--text); font-size: 10px; }
+.admin-person-cell small { color: var(--muted); font: 9px Arial, sans-serif; }
+.protected-admin-label { display: inline-flex; align-items: center; gap: 5px; color: var(--success); font-size: 9px; white-space: nowrap; }
+.admin-access-table .table-toolbar .muted { white-space: nowrap; }
+.status-approved { border-color: color-mix(in srgb, var(--success) 32%, var(--line)); color: var(--success); }
+.status-pending { border-color: color-mix(in srgb, var(--gold) 36%, var(--line)); color: var(--gold); }
+.admin-access-table .data-table { min-width: 760px; }
+
+@media (max-width: 620px) {
+  .admin-pagination { padding: 11px 12px; align-items: flex-start; }
+  .admin-pagination-info { width: 100%; }
+  .admin-pagination-controls { max-width: 100%; flex-wrap: wrap; }
+  .admin-pagination-controls button { width: 29px; height: 29px; }
+  .admin-access-note { flex-direction: column; }
+  .admin-access-note > span { white-space: normal; }
+  .bar-column::after { max-width: 130px; white-space: normal; font-size: 9px; }
 }

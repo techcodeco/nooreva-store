@@ -32,6 +32,6 @@ test('navigation, controls and labels receive a readable minimum size on desktop
 });
 
 test('desktop typography release version is synchronized', () => {
-  assert.equal(packageJson.version, '4.6.56');
+  assert.equal(packageJson.version, '4.6.58');
   assert.match(notes, /فقط در عرض‌های دسکتاپ/);
 });

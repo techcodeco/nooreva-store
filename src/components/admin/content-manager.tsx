@@ -1,8 +1,9 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Plus, Pencil, Trash2, Search, X, Save, ToggleRight, FileText, Eye, Globe2 } from 'lucide-react';
 import { mockArticles, mockFaqs, mockServices } from '@/data/mock/content';
+import { AdminPagination } from '@/components/admin/admin-pagination';
 
 type Kind = 'articles' | 'faqs' | 'services';
 type Status = 'published' | 'draft' | 'active' | 'inactive';
@@ -52,6 +53,8 @@ export function ContentManager({ kind, locale }: { kind: Kind; locale: 'fa' | 'e
   const fa = locale === 'fa';
   const [rows, setRows] = useState<ContentRow[]>(() => makeRows(kind));
   const [query, setQuery] = useState('');
+  const [page, setPage] = useState(1);
+  const pageSize = 5;
   const [editingId, setEditingId] = useState<string | null>(null);
   const [draft, setDraft] = useState<Omit<ContentRow, 'id'>>(EMPTY_ROW);
   const [formOpen, setFormOpen] = useState(false);
@@ -67,6 +70,13 @@ export function ContentManager({ kind, locale }: { kind: Kind; locale: 'fa' | 'e
   const filtered = useMemo(() => rows.filter((row) =>
     `${row.titleFa} ${row.titleEn} ${row.descriptionFa} ${row.descriptionEn}`.toLowerCase().includes(query.toLowerCase())
   ), [rows, query]);
+
+  const visibleRows = filtered.slice((page - 1) * pageSize, page * pageSize);
+
+  useEffect(() => {
+    const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+    if (page > totalPages) setPage(totalPages);
+  }, [filtered.length, page]);
 
   const openEditor = (row?: ContentRow) => {
     setEditingId(row?.id ?? null);
@@ -93,6 +103,7 @@ export function ContentManager({ kind, locale }: { kind: Kind; locale: 'fa' | 'e
     }
     const saved: ContentRow = { ...draft, id: editingId ?? `${kind}-${Date.now()}`, slug: draft.slug || `${kind}-${Date.now()}` };
     setRows((current) => editingId ? current.map((row) => row.id === editingId ? saved : row) : [saved, ...current]);
+    setPage(1);
     setFormOpen(false);
   };
 
@@ -119,11 +130,11 @@ export function ContentManager({ kind, locale }: { kind: Kind; locale: 'fa' | 'e
       </div>
       <div className="admin-card table-card">
         <div className="table-toolbar">
-          <label className="admin-search"><Search size={15}/><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={fa ? 'جست‌وجو در محتوا...' : 'Search content...'}/></label>
+          <label className="admin-search"><Search size={15}/><input value={query} onChange={(event) => { setQuery(event.target.value); setPage(1); }} placeholder={fa ? 'جست‌وجو در محتوا...' : 'Search content...'}/></label>
           <span className="muted small">{rows.length} {fa ? 'مورد' : 'items'}</span>
         </div>
         <div className="resource-list">
-          {filtered.map((row) => (
+          {visibleRows.map((row) => (
             <div className="resource-row" key={row.id}>
               <div className="resource-index">{kind === 'articles' ? <FileText size={17}/> : kind === 'faqs' ? '?' : <Globe2 size={17}/>}</div>
               <div className="resource-copy">
@@ -142,6 +153,7 @@ export function ContentManager({ kind, locale }: { kind: Kind; locale: 'fa' | 'e
           ))}
           {filtered.length === 0 && <div className="empty-state"><Search/><p>{fa ? 'محتوایی پیدا نشد.' : 'No content found.'}</p></div>}
         </div>
+        <AdminPagination locale={locale} page={page} pageSize={pageSize} totalItems={filtered.length} onPageChange={setPage}/>
       </div>
 
       {formOpen && (

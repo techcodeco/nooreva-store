@@ -1,3 +1,15 @@
+## 4.6.58
+- Added a dedicated administrator-management page above Customers in the admin navigation. Demo admins can be added, have access revoked/restored, and be searched/paginated; the owner account and the final active administrator are protected. Demo changes persist in browser localStorage and are clearly marked as frontend-only, not production authorization.
+- Added shared pagination controls below admin products, orders, customers, brands, categories, reviews, discount codes, journal/articles, and administrator lists. Search/filter changes reset to page one and lists clamp safely after deletions.
+- Implemented the desktop sidebar collapse state visually, including compact icon-only navigation and accessible expand/collapse labels.
+- Improved the dashboard traffic chart with keyboard-focusable bars and hover/focus tooltips showing period and visitor counts.
+- Added regression coverage for admin management, list pagination, sidebar collapse and chart interactions.
+
+## 4.6.57
+- Increased the desktop navigation link gap and the brand-to-navigation spacing by approximately 3.2 CSS pixels, including the 901–1220px range, without changing the horizontal layout or hamburger breakpoint.
+- Added Next.js image quality 78 to `images.qualities`, matching the existing local editorial image requests and removing the runtime configuration warning.
+- Added regression coverage for precise spacing increments and configured image qualities.
+
 ## 4.6.56
 - Slightly widened spacing between desktop navigation links and increased the gap between the brand and navigation group without changing the horizontal layout or hamburger breakpoint.
 - Removed the hover-linked progress line below the five face-shape cards, including its obsolete markup, all CSS rules and inline transform.

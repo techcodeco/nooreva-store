@@ -2,13 +2,14 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Search, Plus, Pencil, Trash2, Eye, MessageSquare, Package, ExternalLink, Boxes, Save, X } from 'lucide-react';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { productRemoved, productStatusChanged, productPatched, variantStockChanged, productSelectors } from '@/store/features/products/productsSlice';
 import { formatToman } from '@/lib/format';
 import type { Locale, Product } from '@/types';
 import { CustomSelect } from '@/components/ui/custom-select';
+import { AdminPagination } from '@/components/admin/admin-pagination';
 
 export function ProductsTable({ locale }: { locale: Locale }) {
   const fa = locale === 'fa';
@@ -16,6 +17,8 @@ export function ProductsTable({ locale }: { locale: Locale }) {
   const products = useAppSelector(productSelectors.selectAll);
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('all');
+  const [page, setPage] = useState(1);
+  const pageSize = 5;
   const [confirm, setConfirm] = useState<string | null>(null);
   const [stockProduct, setStockProduct] = useState<Product | null>(null);
   const [stockDraft, setStockDraft] = useState<Record<string, number>>({});
@@ -24,6 +27,13 @@ export function ProductsTable({ locale }: { locale: Locale }) {
     `${product.title[locale]} ${product.brandName}`.toLowerCase().includes(query.toLowerCase()) &&
     (filter === 'all' || product.status === filter)
   ), [products, query, filter, locale]);
+
+  const visibleProducts = list.slice((page - 1) * pageSize, page * pageSize);
+
+  useEffect(() => {
+    const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
+    if (page > totalPages) setPage(totalPages);
+  }, [list.length, page]);
 
   const openStockEditor = (product: Product) => {
     setStockProduct(product);
@@ -42,8 +52,8 @@ export function ProductsTable({ locale }: { locale: Locale }) {
   return (
     <div className="admin-card table-card">
       <div className="table-toolbar">
-        <label className="admin-search"><Search size={15}/><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={fa ? 'جست‌وجوی محصول یا برند' : 'Search products or brands'}/></label>
-        <CustomSelect ariaLabel={fa ? 'وضعیت محصولات' : 'Product status'} value={filter} onChange={setFilter} className="admin-table-select" options={[
+        <label className="admin-search"><Search size={15}/><input value={query} onChange={(event) => { setQuery(event.target.value); setPage(1); }} placeholder={fa ? 'جست‌وجوی محصول یا برند' : 'Search products or brands'}/></label>
+        <CustomSelect ariaLabel={fa ? 'وضعیت محصولات' : 'Product status'} value={filter} onChange={(value) => { setFilter(value); setPage(1); }} className="admin-table-select" options={[
           { value: 'all', label: fa ? 'همه وضعیت‌ها' : 'All statuses' },
           { value: 'published', label: fa ? 'منتشرشده' : 'Published' },
           { value: 'draft', label: fa ? 'پیش‌نویس' : 'Draft' },
@@ -55,7 +65,7 @@ export function ProductsTable({ locale }: { locale: Locale }) {
         <table className="data-table">
           <thead><tr><th>{fa ? 'محصول' : 'Product'}</th><th>{fa ? 'قیمت' : 'Price'}</th><th>{fa ? 'موجودی کل' : 'Total stock'}</th><th>{fa ? 'بازدید' : 'Views'}</th><th>{fa ? 'کامنت' : 'Comments'}</th><th>{fa ? 'وضعیت' : 'Status'}</th><th>{fa ? 'عملیات' : 'Actions'}</th></tr></thead>
           <tbody>
-            {list.map((product) => {
+            {visibleProducts.map((product) => {
               const totalStock = product.variants.reduce((total, variant) => total + variant.stock, 0);
               return <tr key={product.id}>
                 <td><div className="admin-product-cell"><div className="admin-product-thumb"><Image src={product.images[0]} alt={product.title[locale]} fill sizes="56px"/></div><div><strong>{product.title[locale]}</strong><small>{product.brandName} · {product.variants.length} {fa ? 'تنوع' : 'variants'}</small></div></div></td>
@@ -70,6 +80,7 @@ export function ProductsTable({ locale }: { locale: Locale }) {
           </tbody>
         </table>
       </div>
+      <AdminPagination locale={locale} page={page} pageSize={pageSize} totalItems={list.length} onPageChange={setPage}/>
       {list.length === 0 && <div className="empty-state"><Package/><p>{fa ? 'محصولی پیدا نشد.' : 'No products found.'}</p></div>}
 
       {stockProduct && <div className="dialog-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setStockProduct(null); }}>

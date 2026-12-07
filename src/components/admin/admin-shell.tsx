@@ -7,7 +7,7 @@ import {
   LayoutDashboard, Package, ShoppingCart, Users, Tags, Shapes,
   MessageSquare, TicketPercent, FileText, CircleHelp, Sparkles,
   Images, Settings, ExternalLink, PanelRightClose, PanelRightOpen,
-  Search, Bell, ChevronLeft, X
+  Search, Bell, ChevronLeft, X, ShieldCheck
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 
@@ -22,6 +22,7 @@ const groups: NavGroup[] = [
       { href: '/admin', fa: 'داشبورد', en: 'Dashboard', icon: LayoutDashboard },
       { href: '/admin/products', fa: 'محصولات', en: 'Products', icon: Package },
       { href: '/admin/orders', fa: 'سفارش‌ها', en: 'Orders', icon: ShoppingCart },
+      { href: '/admin/admins', fa: 'ادمین‌ها', en: 'Administrators', icon: ShieldCheck },
       { href: '/admin/users', fa: 'کاربران', en: 'Customers', icon: Users },
       { href: '/admin/brands', fa: 'برندها', en: 'Brands', icon: Tags },
       { href: '/admin/categories', fa: 'دسته‌بندی‌ها', en: 'Categories', icon: Shapes }
@@ -76,8 +77,8 @@ export function AdminShell({ locale, children }: { locale: 'fa' | 'en'; children
               {group.items.map(({ href, fa: faLabel, en, icon: Icon }) => {
                 const active = href === currentPath || (href !== '/admin' && currentPath.startsWith(`${href}/`));
                 return (
-                  <Link key={href} href={`/${locale}${href}`} className={active ? 'active' : ''} onClick={() => setMobileOpen(false)} aria-current={active ? 'page' : undefined}>
-                    <Icon size={17}/><span>{fa ? faLabel : en}</span>{active && <ChevronLeft size={14}/>}
+                  <Link key={href} href={`/${locale}${href}`} className={active ? 'active' : ''} onClick={() => setMobileOpen(false)} aria-current={active ? 'page' : undefined} title={fa ? faLabel : en} aria-label={fa ? faLabel : en}>
+                    <Icon size={17}/><span>{fa ? faLabel : en}</span>{active && <ChevronLeft size={14} className="admin-nav-current-indicator"/>}
                   </Link>
                 );
               })}
@@ -93,10 +94,10 @@ export function AdminShell({ locale, children }: { locale: 'fa' | 'en'; children
       <div className="admin-main">
         <header className="admin-topbar">
           <button className="icon-button mobile-admin-menu" onClick={() => setMobileOpen(!mobileOpen)} aria-label={fa ? 'باز کردن منو' : 'Toggle menu'}><PanelRightOpen size={18}/></button>
-          <button className="icon-button desktop-sidebar-toggle" onClick={() => setCollapsed(!collapsed)} aria-label={fa ? 'جمع کردن منو' : 'Collapse sidebar'} title={fa ? 'جمع کردن منو' : 'Collapse sidebar'}>
+          <button className="icon-button desktop-sidebar-toggle" onClick={() => setCollapsed((value) => !value)} aria-expanded={!collapsed} aria-label={collapsed ? (fa ? 'باز کردن نوار کناری' : 'Expand sidebar') : (fa ? 'جمع کردن نوار کناری' : 'Collapse sidebar')} title={collapsed ? (fa ? 'باز کردن نوار کناری' : 'Expand sidebar') : (fa ? 'جمع کردن نوار کناری' : 'Collapse sidebar')}>
             {collapsed ? <PanelRightOpen size={18}/> : <PanelRightClose size={18}/>}
           </button>
-          <div className="admin-breadcrumb">NOORÉVA <ChevronLeft size={14}/> <span>{fa ? activeItem.fa : activeItem.en}</span></div>
+          <div className="admin-breadcrumb">NOORÉVA <ChevronLeft size={14} className="admin-nav-current-indicator"/> <span>{fa ? activeItem.fa : activeItem.en}</span></div>
           <div className="admin-top-actions">
             <label className="admin-search"><Search size={15}/><input placeholder={fa ? 'جست‌وجو در پنل...' : 'Search admin...'}/></label>
             <button className="icon-button" aria-label={fa ? 'اعلان‌ها' : 'Notifications'}><Bell size={17}/><i className="notification-dot"/></button>
