@@ -1,3 +1,36 @@
+## 4.6.33 — Premium global scrollbars
+- Unified every page and nested scroll area with the NOORÉVA muted-gold scrollbar palette, including menus, dashboards, tables, dialogs, product details and Virtual Try-On panels.
+- Added coordinated light/dark theme colors, rounded gradient thumbs, subtle tracks and hover/active states for Chromium/WebKit, plus matching Firefox scrollbar colors.
+- Kept scroll behavior and touch interaction unchanged; reduced scrollbar thickness on small screens and respected reduced-motion preferences.
+- Added regression coverage for the global scrollbar rules and release version.
+
+## 4.6.32 — Cleaner Virtual Try-On controls
+- Removed the redundant head-yaw/automatic-view and calibrated-image explanatory paragraph from the Virtual Try-On controls in Persian and English.
+- Kept automatic head-pose view selection, calibration requirements and live rendering logic unchanged; this is a UI-copy-only refinement.
+- Removed obsolete fine-print CSS rules and added regression coverage.
+
+## 4.6.31 — Expanded Virtual Try-On workspace
+- Removed the Virtual Try-On title, explanatory sentence, introductory label and header SVG icon; retained an accessible text-glyph close control.
+- Reduced the header to a compact close-only row and increased the available modal/camera-stage height on desktop and mobile, including narrow screens.
+- Added regression coverage for the text-free header and expanded canvas area.
+
+## 4.6.30 — Single-product gallery and Virtual Try-On responsive refinement
+- Reduced the product gallery frame and made the selected product photo fill the rounded frame without internal padding or letterboxing.
+- Moved product badges beside the product title in a wrapping horizontal row instead of overlaying the gallery image.
+- Increased the wishlist heart glyph while removing the button border and added a two-column desktop specification grid that stacks on narrow screens.
+- Kept visible previous/next gallery arrows before zoom, retained touch-swipe navigation, and expanded the Solstice product with four local product/detail images.
+- Rendered the Virtual Try-On modal through a document-body portal to prevent the underlying “View details” gallery action from appearing above it.
+- Reworked modal sizing and responsive layout: the modal begins below the sticky navigation, mobile camera stage stays fully visible, controls remain readable, and horizontal overflow is prevented down to 350px.
+- Preserved the existing face-detection, processing, FPS, WebGL/Canvas renderer and live tuning behavior.
+
+## 4.6.29 — Product detail and Virtual Try-On refinement
+- Reduced the single-product gallery footprint and changed the active product image to use the selected variant's own image set, with a safe fallback to the product gallery.
+- Added localized discount, fast-shipping and NOORÉVA selection badges to the single-product gallery; introduced a distinct local black eyewear-case packshot for the black accessory variant.
+- Removed the compare action from single-product details, enlarged the wishlist heart within its existing compact button, and limited the Virtual Try-On CTA to eyewear products only.
+- Added a product-image lightbox with zoom-in, zoom-out, reset, click-to-zoom, wheel zoom and keyboard shortcuts.
+- Raised Virtual Try-On modal stacking order above catalogue/gallery controls and contained desktop layout overflow; mobile now keeps the larger 4:3 live canvas and all three tuning sliders visible together without a separate settings scroll.
+- Applied frame scale, vertical position and bridge-depth changes immediately to the current renderer frame.
+
 ## 4.6.28 — Product detail variant initialization fix
 - Initialized the selected product variant before cart selectors read it, eliminating the runtime Temporal Dead Zone error when opening product detail pages.
 - Added regression coverage to ensure `variantId` is initialized before `quantityInCart` is selected from the cart.

@@ -44,6 +44,16 @@ export function VirtualTryOnRuntime({ variant, locale, onExit }: { variant: Prod
     if (lastLandmarksRef.current) rendererRef.current?.update(lastLandmarksRef.current, lastYawRef.current);
   }, [scale, vertical, depth]);
 
+  const updateTuning = (key: 'fitScale' | 'verticalOffset' | 'bridgeDepth', value: number) => {
+    settingsRef.current[key].value = String(value);
+    if (key === 'fitScale') setScale(value);
+    if (key === 'verticalOffset') setVertical(value);
+    if (key === 'bridgeDepth') setDepth(value);
+    // Apply the new value to the current frame immediately; users can see each
+    // adjustment on the live canvas without scrolling away and back.
+    rendererRef.current?.update(lastLandmarksRef.current, lastYawRef.current);
+  };
+
   const startCamera = useCallback(() => { statusRef.current = 'requesting'; setStatus('requesting'); setSessionActive(true); }, []);
 
   useEffect(() => {
@@ -267,9 +277,9 @@ export function VirtualTryOnRuntime({ variant, locale, onExit }: { variant: Prod
   }, [sessionActive, variant.id]);
 
   const resetControls = () => {
-    setScale(1);
-    setVertical(0);
-    setDepth(9);
+    updateTuning('fitScale', 1);
+    updateTuning('verticalOffset', 0);
+    updateTuning('bridgeDepth', 9);
   };
 
   const stop = () => {
@@ -311,11 +321,10 @@ export function VirtualTryOnRuntime({ variant, locale, onExit }: { variant: Prod
           <div><span><Monitor size={14}/>{fa ? 'رندر' : 'Renderer'}</span><strong>{rendererName}</strong></div>
           <div><span><ScanFace size={14}/>{fa ? 'چرخش سر' : 'Head yaw'}</span><strong>{yaw === null ? '—' : `${yaw.toFixed(1)}°`}</strong></div>
         </div>
-        <div className="tryon-control-item"><label htmlFor="tryon-scale">{fa ? 'اندازه عینک' : 'Frame scale'} <strong>{scale.toFixed(2)}×</strong></label><input id="tryon-scale" type="range" min="0.75" max="1.25" step="0.01" value={scale} onChange={(event) => setScale(Number(event.target.value))}/></div>
-        <div className="tryon-control-item"><label htmlFor="tryon-y">{fa ? 'موقعیت عمودی' : 'Vertical position'} <strong>{vertical}px</strong></label><input id="tryon-y" type="range" min="-35" max="35" step="1" value={vertical} onChange={(event) => setVertical(Number(event.target.value))}/></div>
-        <div className="tryon-control-item"><label htmlFor="tryon-depth">{fa ? 'فاصله از صورت' : 'Bridge depth'} <strong>{depth}px</strong></label><input id="tryon-depth" type="range" min="0" max="28" step="1" value={depth} onChange={(event) => setDepth(Number(event.target.value))}/></div>
+        <div className="tryon-control-item"><label htmlFor="tryon-scale">{fa ? 'اندازه عینک' : 'Frame scale'} <strong>{scale.toFixed(2)}×</strong></label><input id="tryon-scale" type="range" min="0.75" max="1.25" step="0.01" value={scale} onChange={(event) => updateTuning('fitScale', Number(event.target.value))}/></div>
+        <div className="tryon-control-item"><label htmlFor="tryon-y">{fa ? 'موقعیت عمودی' : 'Vertical position'} <strong>{vertical}px</strong></label><input id="tryon-y" type="range" min="-35" max="35" step="1" value={vertical} onChange={(event) => updateTuning('verticalOffset', Number(event.target.value))}/></div>
+        <div className="tryon-control-item"><label htmlFor="tryon-depth">{fa ? 'فاصله از صورت' : 'Bridge depth'} <strong>{depth}px</strong></label><input id="tryon-depth" type="range" min="0" max="28" step="1" value={depth} onChange={(event) => updateTuning('bridgeDepth', Number(event.target.value))}/></div>
         <button className="button button-outline full" onClick={resetControls}><RotateCcw size={15}/>{fa ? 'بازنشانی تنظیمات' : 'Reset controls'}</button>
-        <p className="tryon-fineprint">{fa ? 'زاویه نما به‌صورت خودکار و بدون تأخیر مصنوعی، از روی چرخش سر انتخاب می‌شود. این تجربه برای هر محصول به تصاویر کالیبره‌شده همان رنگ نیاز دارد.' : 'The view switches directly from head yaw. Each product color needs its own calibrated three-view image set.'}</p>
         {status === 'ready' && <button className="button button-danger full" onClick={stop}><XCircle size={15}/>{fa ? 'توقف دوربین و بستن تجربه' : 'Stop camera and close'}</button>}
         {status === 'idle' && <button className="button button-outline full" onClick={onExit}>{fa ? 'بستن' : 'Close'}</button>}
         {status === 'error' && <button className="button button-outline full" onClick={onExit}>{fa ? 'بستن' : 'Close'}</button>}

@@ -28,13 +28,12 @@ test('product cards and detail pages surface the quantity already in the cart', 
   assert.match(detail, /quantityInCart/);
 });
 
-test('product detail initializes the selected variant before reading its cart quantity', () => {
+test('product detail initializes the shared selected variant before the cart selector reads it', () => {
   const detail = read('src/components/storefront/product-detail-actions.tsx');
-  const variantStateIndex = detail.indexOf("const [variantId, setVariantId] = useState(");
-  const cartSelectorIndex = detail.indexOf('const quantityInCart = useAppSelector(');
-  assert.notEqual(variantStateIndex, -1, 'selected variant state should be initialized');
-  assert.notEqual(cartSelectorIndex, -1, 'cart quantity selector should exist');
-  assert.ok(variantStateIndex < cartSelectorIndex, 'variantId must be initialized before the cart selector reads it');
+  const experience = read('src/components/storefront/product-detail-experience.tsx');
+  assert.match(experience, /useState\(product\.variants\[0\]\?\.id \?\? ''\)/);
+  assert.match(detail, /quantityInCart = useAppSelector[\s\S]*?line\.variantId === variantId/);
+  assert.match(detail, /onVariantChange\(variant\.id\)/);
 });
 
 test('checkout loads saved addresses and selects the preferred default address', () => {
@@ -81,8 +80,8 @@ test('checkout payment choices use a compact text-only layout without decorative
   assert.match(css, /payment-options-refined label:focus-within/);
 });
 
-test('release version and notes match 4.6.28', () => {
+test('release version and notes match 4.6.33', () => {
   const pkg = JSON.parse(read('package.json'));
-  assert.equal(pkg.version, '4.6.28');
+  assert.equal(pkg.version, '4.6.33');
   assert.match(read('CHANGELOG.md'), /## 4\.6\.27/);
 });

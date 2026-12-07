@@ -1,7 +1,8 @@
 'use client';
 
 import { useMemo, useState, type CSSProperties } from 'react';
-import { X, Glasses, Info } from 'lucide-react';
+import { createPortal } from 'react-dom';
+import { Glasses, Info } from 'lucide-react';
 import type { Product, ProductVariant } from '@/types';
 import { VirtualTryOnRuntime } from './try-on-runtime';
 
@@ -14,16 +15,11 @@ export function TryOnModal({ product, initialVariantId, locale, onClose }: { pro
   const [variantId, setVariantId] = useState(initialVariantId);
   const variant = useMemo(() => product.variants.find((item) => item.id === variantId), [product.variants, variantId]);
   const ready = isVariantReady(product, variant);
-  return (
+  return createPortal((
     <div className="dialog-backdrop tryon-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
-      <section className="tryon-modal-card" role="dialog" aria-modal="true" aria-labelledby="tryon-modal-title">
+      <section className="tryon-modal-card" role="dialog" aria-modal="true" aria-label={fa ? 'امتحان مجازی عینک' : 'Virtual try-on'}>
         <header className="tryon-modal-header">
-          <div>
-            <span className="section-kicker">NOORÉVA / IMAGE-BASED TRY-ON</span>
-            <h2 id="tryon-modal-title">{fa ? 'این فریم را روی چهره‌ات ببین' : 'See these frames on your face'}</h2>
-            <p>{fa ? 'سه نمای واقعی از همین رنگ، با توجه به جهت چرخش سر انتخاب می‌شوند.' : 'Real product views switch with your head direction.'}</p>
-          </div>
-          <button className="icon-button" onClick={onClose} aria-label={fa ? 'بستن' : 'Close'}><X size={19}/></button>
+          <button className="icon-button" onClick={onClose} aria-label={fa ? 'بستن' : 'Close'}><span className="tryon-close-glyph" aria-hidden="true">×</span></button>
         </header>
         {product.variants.length > 1 && <div className="tryon-variant-strip">
           <span>{fa ? 'رنگ عینک' : 'Frame color'}</span>
@@ -43,5 +39,5 @@ export function TryOnModal({ product, initialVariantId, locale, onClose }: { pro
         </div>}
       </section>
     </div>
-  );
+  ), document.body);
 }

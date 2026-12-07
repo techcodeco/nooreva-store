@@ -39,6 +39,6 @@ test('cart count badge remains circular and has a compact overflow label', () =>
 });
 
 test('release version is incremented for the navbar search and badge refinement', () => {
-  assert.equal(pkg.version, '4.6.28');
+  assert.equal(pkg.version, '4.6.33');
   assert.match(read('CHANGELOG.md'), /## 4\.6\.20/);
 });
