@@ -25,8 +25,9 @@ test('the storefront renders a fixed bottom glass halo that lets content emerge 
 
 test('stand detail sticky offset is measured from the real sticky header height', () => {
   assert.match(header, /const headerRef = useRef<HTMLElement \| null>\(null\)/);
-  assert.match(header, /new ResizeObserver\(updateHeaderHeight\)/);
-  assert.match(header, /getBoundingClientRect\(\)\.height/);
+  assert.match(header, /new ResizeObserver/);
+  assert.match(header, /entry\.borderBoxSize/);
+  assert.doesNotMatch(header, /getBoundingClientRect\(\)/);
   assert.match(header, /setProperty\('--noreva-sticky-header-height'/);
   assert.match(css, /top:var\(--noreva-sticky-header-height, 76px\) !important/);
   assert.match(css, /top:var\(--noreva-sticky-header-height, 63px\) !important/);

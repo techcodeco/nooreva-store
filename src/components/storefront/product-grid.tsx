@@ -31,7 +31,6 @@ export function ProductGrid({ products, locale, filterable = false, animateOnScr
   const [maxPrice, setMaxPrice] = useState(PRICE_CEILING);
   const [sort, setSort] = useState('featured');
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [isGridRevealed, setIsGridRevealed] = useState(false);
   const gridRef = useRef<HTMLDivElement>(null);
   const fa = locale === 'fa';
 
@@ -89,25 +88,6 @@ export function ProductGrid({ products, locale, filterable = false, animateOnScr
   const pageProducts = paginate
     ? visible.slice((safePage - 1) * pageSize, safePage * pageSize)
     : visible;
-  const pageProductKey = pageProducts.map((product) => product.id).join('|');
-
-
-  useEffect(() => {
-    setIsGridRevealed(false);
-    if (!animateOnScroll) return;
-    const node = gridRef.current;
-    if (!node) return;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion || !('IntersectionObserver' in window)) {
-      setIsGridRevealed(true);
-      return;
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      setIsGridRevealed(Boolean(entry?.isIntersecting));
-    }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [animateOnScroll, pageProductKey]);
 
   const pageHref = (page: number) => {
     const params = new URLSearchParams(paginationQuery);
@@ -255,7 +235,7 @@ export function ProductGrid({ products, locale, filterable = false, animateOnScr
     <div className="catalog-layout">
       <div
         ref={gridRef}
-        className={`product-grid${animateOnScroll ? ` eyewear-product-grid${isGridRevealed ? ' is-revealed' : ''}` : ''}`}
+        className={`product-grid${animateOnScroll ? ' eyewear-product-grid' : ''}`}
         data-eyewear-products={animateOnScroll ? 'true' : undefined}
       >
         {pageProducts.map((product, index) => (

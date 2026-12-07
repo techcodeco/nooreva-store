@@ -10,7 +10,7 @@ const accessories = read('src/app/[locale]/accessories/page.tsx');
 const header = read('src/components/layout/site-header.tsx');
 const navCss = read('src/app/globals.css');
 const brandsPage = read('src/app/[locale]/brands/page.tsx');
-const entry = read('src/components/storefront/eyewear-boutique-entry.tsx');
+const pageIntro = read('src/components/storefront/page-intro.tsx');
 const sitemap = read('src/app/sitemap.ts');
 const config = read('next.config.ts');
 const pkg = JSON.parse(read('package.json'));
@@ -41,16 +41,12 @@ test('page-size selection is retained when navigating pagination links', () => {
   }
 });
 
-test('brands collection uses the shared two-door entrance and selected-brands label', () => {
-  assert.match(brandsPage, /EyewearBoutiqueEntry locale=\{locale\} category="brands"/);
-  assert.match(entry, /'برندهای منتخب'/);
-  assert.match(entry, /'SELECTED BRANDS'/);
-  assert.match(entry, /function BrandSelectionArtwork/);
-  assert.match(entry, /eyewear-entry-vitrine-art--brands/);
-  assert.match(entry, /brand-emblem-mark/);
-  assert.match(entry, /محبوب‌ترین برندها/);
-  assert.match(entry, /id=\{!isBrands && !isJournal && !isService \? titleId : undefined\}>NOORÉVA/);
-  assert.match(navCss, /eyewear-entry--brands \.eyewear-entry-vitrine-art--brands/);
+test('brands collection uses a simple editorial intro with selected-brand copy', () => {
+  assert.match(brandsPage, /PageIntro locale=\{locale\} kind="brands"/);
+  assert.match(pageIntro, /امضای نام‌های ماندگار/);
+  assert.match(pageIntro, /The signature of lasting names/);
+  assert.doesNotMatch(brandsPage, /EyewearBoutiqueEntry|eyewear-entry/);
+  assert.match(navCss, /\.brand-grid/);
 });
 
 test('Shop dropdown no longer exposes frame and lens feature shortcuts', () => {
@@ -66,6 +62,13 @@ test('desktop Shop dropdown opens and closes through React hover state and route
   assert.match(header, /\[pathname\]/);
   assert.doesNotMatch(navCss, /\.nav-shop-wrap:hover\s+\.nav-mega-menu/);
   assert.match(navCss, /\.nav-mega-menu\.is-open/);
+});
+
+
+test('mobile Shop dropdown links have no text-width underlines and the finder CTA is separated from Journal', () => {
+  assert.match(navCss, /\.modern-nav \.nav-finder\s*\{[^}]*margin-block-start:\s*9px;[^}]*border-bottom:\s*0 !important;/s);
+  assert.match(navCss, /\.modern-nav \.nav-mega-menu a::after\s*\{\s*display:\s*none !important;/);
+  assert.match(navCss, /\.modern-nav \.mega-menu-column a\s*\{[^}]*border:\s*0 !important;/s);
 });
 
 test('Explore page is removed, hidden from sitemap and legacy routes redirect to eyewear', () => {
@@ -88,6 +91,6 @@ test('Explore page is removed, hidden from sitemap and legacy routes redirect to
 });
 
 test('new regression suite is included in the project check command', () => {
-  assert.equal(pkg.version, '4.6.33');
+  assert.equal(pkg.version, '4.6.50');
   assert.match(pkg.scripts.check, /tests\/\*\.test\.mjs/);
 });

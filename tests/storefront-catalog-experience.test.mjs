@@ -9,7 +9,7 @@ const grid = await read('../src/components/storefront/product-grid.tsx');
 const select = await read('../src/components/ui/custom-select.tsx');
 const css = await read('../src/app/globals.css');
 const eyewear = await read('../src/app/[locale]/eyewear/page.tsx');
-const eyewearEntry = await read('../src/components/storefront/eyewear-boutique-entry.tsx');
+const pageIntro = await read('../src/components/storefront/page-intro.tsx');
 const card = await read('../src/components/storefront/product-card.tsx');
 const detail = await read('../src/app/[locale]/product/[slug]/page.tsx');
 const header = await read('../src/components/layout/site-header.tsx');
@@ -95,24 +95,12 @@ test('product cards and product details render localized frame and lens labels',
   assert.match(detail, /localizeSpecValue\(key, value, locale\)/);
 });
 
-test('eyewear page uses a pinned double-door boutique entrance without photo or CTA buttons', () => {
-  assert.match(eyewear, /EyewearBoutiqueEntry/);
-  assert.match(eyewearEntry, /eyewear-entry-door-left/);
-  assert.match(eyewearEntry, /eyewear-entry-door-right/);
-  assert.match(eyewearEntry, /هر نگاه، روایت تازه‌ای از توست/);
-  assert.match(eyewearEntry, /از میان فرم‌ها، رنگ‌ها و جزئیاتی عبور کن/);
-  assert.match(eyewearEntry, /Every glance tells a story that is yours/);
-  assert.match(eyewearEntry, /Move through the shapes, colours and details/);
-  assert.match(eyewearEntry, /برای دیدن محصولات، اسکرول کن/);
-  assert.match(eyewearEntry, /SCROLL TO EXPLORE THE COLLECTION/);
-  assert.match(eyewearEntry, /eyewear-entry-interior-message/);
-  assert.match(eyewearEntry, /--entry-progress/);
-  assert.doesNotMatch(eyewear, /nooreva-model\.webp|<Image\b|<Link\b/);
-  assert.doesNotMatch(eyewearEntry, /<button\b|next\/link|eyewear-entry-content/);
-  assert.match(css, /\.eyewear-entry\s*\{[^}]*height:\s*calc\(var\(--entry-stage-height\) \+ var\(--entry-open-distance\)\)/s);
-  assert.match(css, /\.eyewear-entry-stage\s*\{[^}]*position:\s*sticky/);
-  assert.match(css, /eyewear-entry-door-left[^}]*translate3d/);
-  assert.match(css, /eyewear-entry-door-right[^}]*translate3d/);
+test('eyewear collection uses a lightweight localized intro instead of a door scene', () => {
+  assert.match(eyewear, /PageIntro locale=\{safeLocale\} kind="eyewear"/);
+  assert.match(pageIntro, /فریم‌هایی برای نگاه تو/);
+  assert.match(pageIntro, /A thoughtful choice begins/);
+  assert.doesNotMatch(eyewear, /EyewearBoutiqueEntry|eyewear-entry/);
+  assert.doesNotMatch(css, /\.eyewear-entry/);
 });
 
 test('navbar frame finder CTA has horizontal breathing room', () => {

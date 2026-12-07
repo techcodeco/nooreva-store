@@ -4,7 +4,7 @@ import type { CSSProperties } from 'react';
 import { getLocale } from 'next-intl/server';
 import { ArrowUpLeft, Glasses, ScanFace, MessagesSquare, Sparkles } from 'lucide-react';
 import { mockServices } from '@/data/mock/content';
-import { EyewearBoutiqueEntry } from '@/components/storefront/eyewear-boutique-entry';
+import { PageIntro } from '@/components/storefront/page-intro';
 import { getServiceDetailById } from '@/data/mock/service-details';
 import { localizedMetadata } from '@/lib/metadata';
 import type { Locale } from '@/types';
@@ -31,28 +31,10 @@ export default async function ServicesPage() {
     .map((service) => ({ service, detail: getServiceDetailById(service.id) }))
     .filter((item): item is { service: (typeof mockServices)[number]; detail: NonNullable<ReturnType<typeof getServiceDetailById>> } => Boolean(item.detail));
 
-  const serviceEntrance = {
-    eyebrow: 'THE NOORÉVA EXPERIENCE / PERSONAL GUIDANCE',
-    title: fa ? 'خدمات نوروا' : 'NOORÉVA SERVICES',
-    welcome: fa ? 'به دنیای خدمات نوروا خوش آمدی' : 'WELCOME TO NOORÉVA SERVICES',
-    headline: fa ? 'همراهی در هر قدم از انتخاب.' : 'Thoughtful guidance at every step.',
-    description: fa
-      ? 'از شناخت فرم فریم تا پیش‌نمایش تصویری و مشاوره خرید، مسیر انتخاب را با اطمینان بیشتری پیش ببر.'
-      : 'From frame guidance to visual previews and personal shopping, move through your next choice with more confidence.'
-  };
-
   return (
-    <>
-      <EyewearBoutiqueEntry locale={locale} category="service" serviceContent={serviceEntrance}/>
       <div className="page-wrap services-page">
-        <header className="services-page-heading">
-          <span className="section-kicker">CHOOSE YOUR NOORÉVA EXPERIENCE</span>
-          <h1>{fa ? 'از کدام همراهی شروع کنیم؟' : 'Choose the guidance that feels right'}</h1>
-          <p>{fa
-            ? 'هر خدمت برای ساده‌تر شدن مسیر تو طراحی شده؛ جزئیات هرکدام را باز کن و بیشتر بشناس.'
-            : 'Each service is designed to make your journey clearer. Explore the details and find the right place to begin.'}</p>
-          <span className="services-heading-rule" aria-hidden="true"><i/></span>
-        </header>
+        <PageIntro locale={locale} kind="services" />
+
 
         <section className="service-grid service-card-grid" aria-label={fa ? 'خدمات نوروا' : 'NOORÉVA services'}>
           {services.map(({ service, detail }, index) => {
@@ -82,6 +64,5 @@ export default async function ServicesPage() {
           })}
         </section>
       </div>
-    </>
   );
 }

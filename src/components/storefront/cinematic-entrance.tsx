@@ -2,22 +2,15 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useRef, type CSSProperties } from 'react';
+import { useEffect, useRef } from 'react';
 import { ArrowDown, ArrowUpLeft, Glasses } from 'lucide-react';
 import type { StorefrontAvailability } from '@/types/storefront';
 
-type EntranceStyle = CSSProperties & {
-  '--entrance-progress'?: number;
-  '--door-left-shift'?: string;
-  '--door-right-shift'?: string;
-  '--interior-opacity'?: number;
-  '--interior-scale'?: number;
-  '--detail-opacity'?: number;
-  '--caption-opacity'?: number;
-  '--progress-width'?: string;
-};
-
-/** Scroll-progress driven entrance. It only updates CSS custom properties; React owns the DOM tree. */
+/**
+ * Homepage-only boutique entrance.
+ * Scroll geometry is measured only on mount/resize; scroll frames read scrollY
+ * and write compositor-friendly transforms/opacities without layout reads.
+ */
 export function CinematicEntrance({ locale, availability = { status: 'open' } }: { locale: 'fa' | 'en'; availability?: StorefrontAvailability }) {
   const root = useRef<HTMLElement>(null);
   const fa = locale === 'fa';
@@ -25,82 +18,114 @@ export function CinematicEntrance({ locale, availability = { status: 'open' } }:
   const closureReason = availability.closureReason?.[locale];
 
   useEffect(() => {
-    const element = root.current;
-    if (!element) return;
+    const section = root.current;
+    if (!section) return;
+
+    const stage = section.querySelector<HTMLElement>('.entrance-sticky-stage');
+    const leftDoor = section.querySelector<HTMLElement>('.entrance-door-left');
+    const rightDoor = section.querySelector<HTMLElement>('.entrance-door-right');
+    const interior = section.querySelector<HTMLElement>('.entry-interior');
+    const details = Array.from(section.querySelectorAll<HTMLElement>('.entry-interior-title, .entry-floating-detail'));
+    const caption = section.querySelector<HTMLElement>('.entrance-caption');
+    const progressBar = section.querySelector<HTMLElement>('.entrance-progress-line i');
+    if (!stage || !leftDoor || !rightDoor || !interior || !caption || !progressBar) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const shouldBeClosed = availability.status === 'closed';
-    const update = () => {
-      if (shouldBeClosed) {
-        element.style.setProperty('--entrance-progress', '0');
-        element.style.setProperty('--door-left-shift', '0%');
-        element.style.setProperty('--door-right-shift', '0%');
-        element.style.setProperty('--interior-opacity', '0');
-        element.style.setProperty('--interior-scale', '1.08');
-        element.style.setProperty('--detail-opacity', '0');
-        element.style.setProperty('--caption-opacity', '1');
-        element.style.setProperty('--progress-width', '0%');
-        return;
-      }
-
-      if (reducedMotion) {
-        element.style.setProperty('--entrance-progress', '1');
-        element.style.setProperty('--door-left-shift', '-104%');
-        element.style.setProperty('--door-right-shift', '104%');
-        element.style.setProperty('--interior-opacity', '1');
-        element.style.setProperty('--interior-scale', '1');
-        element.style.setProperty('--detail-opacity', '1');
-        element.style.setProperty('--caption-opacity', '0');
-        element.style.setProperty('--progress-width', '100%');
-        return;
-      }
-
-      const header = document.querySelector<HTMLElement>('.site-header');
-      const stickyTop = header?.getBoundingClientRect().height || 80;
-      const rect = element.getBoundingClientRect();
-      const stageHeight = Math.max(320, window.innerHeight - stickyTop);
-      const scrollDistance = Math.max(1, element.offsetHeight - stageHeight);
-      const progress = Math.min(1, Math.max(0, (stickyTop - rect.top) / scrollDistance));
-      const details = Math.min(1, Math.max(0, (progress - 0.28) / 0.44));
-      element.style.setProperty('--entrance-progress', progress.toFixed(4));
-      element.style.setProperty('--door-left-shift', `${-104 * progress}%`);
-      element.style.setProperty('--door-right-shift', `${104 * progress}%`);
-      element.style.setProperty('--interior-opacity', Math.min(1, progress * 1.65).toFixed(4));
-      element.style.setProperty('--interior-scale', (1.08 - progress * 0.08).toFixed(4));
-      element.style.setProperty('--detail-opacity', details.toFixed(4));
-      element.style.setProperty('--caption-opacity', Math.max(0, 1 - progress * 2.4).toFixed(4));
-      element.style.setProperty('--progress-width', `${(progress * 100).toFixed(3)}%`);
+    const renderProgress = (rawProgress: number) => {
+      const progress = Math.min(1, Math.max(0, rawProgress));
+      leftDoor.style.transform = `translate3d(${-104 * progress}%, 0, 0)`;
+      rightDoor.style.transform = `translate3d(${104 * progress}%, 0, 0)`;
+      interior.style.opacity = String(Math.min(1, progress * 1.65));
+      interior.style.transform = `scale(${1.08 - progress * 0.08})`;
+      const detailOpacity = Math.min(1, Math.max(0, (progress - 0.28) / 0.44));
+      for (const detail of details) detail.style.opacity = String(detailOpacity);
+      caption.style.opacity = String(Math.max(0, 1 - progress * 2.4));
+      // Keep horizontal placement in CSS: desktop is pinned to the left gutter,
+      // while mobile stays centered. JS only supplies the small vertical drift.
+      caption.style.setProperty('--caption-progress-y', `${-progress * 16}px`);
+      progressBar.style.transform = `scaleX(${progress})`;
     };
 
-    let frame = 0;
-    const schedule = () => {
-      if (frame) return;
-      frame = window.requestAnimationFrame(() => {
-        frame = 0;
-        update();
+    if (isClosed) {
+      renderProgress(0);
+      return;
+    }
+    if (reducedMotion) {
+      renderProgress(1);
+      return;
+    }
+
+    const header = document.querySelector<HTMLElement>('.site-header');
+    const geometry = { sectionTop: 0, scrollDistance: 1, stickyTop: 76 };
+    const measureGeometry = () => {
+      // All geometric reads are grouped here, outside the scroll-frame updater.
+      const sectionRect = section.getBoundingClientRect();
+      const stageRect = stage.getBoundingClientRect();
+      const headerRect = header?.getBoundingClientRect();
+      const stickyOffset = Number.parseFloat(window.getComputedStyle(stage).top);
+      geometry.sectionTop = sectionRect.top + window.scrollY;
+      geometry.scrollDistance = Math.max(1, sectionRect.height - stageRect.height);
+      geometry.stickyTop = Number.isFinite(stickyOffset) ? stickyOffset : (headerRect?.height ?? 76);
+    };
+
+    let scrollFrame = 0;
+    let measureFrame = 0;
+    const updateFromCachedGeometry = () => {
+      scrollFrame = 0;
+      const progress = (window.scrollY + geometry.stickyTop - geometry.sectionTop) / geometry.scrollDistance;
+      renderProgress(progress);
+    };
+    const scheduleScrollUpdate = () => {
+      if (scrollFrame) return;
+      scrollFrame = window.requestAnimationFrame(updateFromCachedGeometry);
+    };
+    const scheduleMeasure = () => {
+      if (measureFrame) return;
+      measureFrame = window.requestAnimationFrame(() => {
+        measureFrame = 0;
+        measureGeometry();
+        scheduleScrollUpdate();
       });
     };
 
-    update();
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule, { passive: true });
+    measureGeometry();
+    scheduleScrollUpdate();
+    window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
+    window.addEventListener('resize', scheduleMeasure, { passive: true });
+    const resizeObserver = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(scheduleMeasure) : null;
+    resizeObserver?.observe(section);
+    resizeObserver?.observe(stage);
+    if (header) resizeObserver?.observe(header);
+
     return () => {
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
-      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', scheduleScrollUpdate);
+      window.removeEventListener('resize', scheduleMeasure);
+      resizeObserver?.disconnect();
+      if (scrollFrame) window.cancelAnimationFrame(scrollFrame);
+      if (measureFrame) window.cancelAnimationFrame(measureFrame);
     };
-  }, [availability.status]);
+  }, [availability.status, isClosed]);
 
   return (
     <section
       className={`cinematic-entrance${isClosed ? ' is-closed' : ''}`}
       data-store-status={availability.status}
       ref={root}
-      aria-label={fa ? 'ورود سینمایی به بوتیک نوروا' : 'Cinematic entrance to the NOORÉVA boutique'}
-      style={{ '--entrance-progress': 0, '--door-left-shift': '0%', '--door-right-shift': '0%', '--interior-opacity': 0, '--interior-scale': 1.08, '--detail-opacity': 0, '--caption-opacity': 1, '--progress-width': '0%' } as EntranceStyle}
+      aria-label={fa ? 'ورود به بوتیک نوروا' : 'The NOORÉVA boutique entrance'}
     >
       <div className="entrance-sticky-stage">
-        <div className="street-backdrop" aria-hidden="true" />
+        <div className="street-backdrop" aria-hidden="true">
+          <Image
+            src="/images/boutique/nooreva-exterior.webp"
+            alt=""
+            fill
+            sizes="100vw"
+            preload
+            fetchPriority="high"
+            quality={78}
+          />
+          <span className="street-backdrop-shade" />
+        </div>
         <div className="boutique-facade">
           <div className="boutique-sign">
             <span className="boutique-sign-mark"><Glasses size={18} strokeWidth={1.2}/></span>
@@ -109,7 +134,7 @@ export function CinematicEntrance({ locale, availability = { status: 'open' } }:
           </div>
           <div className="boutique-entry">
             <div className="entry-interior">
-              <Image src="/images/boutique/nooreva-interior.webp" alt="" fill sizes="(max-width: 700px) 100vw, 55vw" priority={false}/>
+              <Image src="/images/boutique/nooreva-interior.webp" alt="" fill sizes="(max-width: 700px) 100vw, 55vw" />
               <div className="entry-interior-shade" />
               <div className="entry-interior-title">
                 <span>NOORÉVA / INSIDE</span>
@@ -147,9 +172,7 @@ export function CinematicEntrance({ locale, availability = { status: 'open' } }:
             </>
           )}
         </div>
-        {!isClosed ? <Link className="entrance-skip" href={`/${locale}/eyewear`}>
-          {fa ? 'رفتن مستقیم به مجموعه' : 'Skip to collection'} <ArrowUpLeft size={15}/>
-        </Link> : null}
+        {!isClosed ? <Link className="entrance-skip" href={`/${locale}/eyewear`}>{fa ? 'رفتن مستقیم به مجموعه' : 'Skip to collection'} <ArrowUpLeft size={15}/></Link> : null}
         <div className="entrance-progress-line" aria-hidden="true"><i/></div>
       </div>
     </section>

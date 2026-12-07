@@ -490,42 +490,35 @@ export function EyewearBoutiqueEntry({ locale, category = 'eyewear', serviceCont
     const stage = section?.querySelector<HTMLElement>('.eyewear-entry-stage');
     if (!section || !stage) return;
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) {
-      section.dataset.reducedMotion = 'true';
+    const revealImmediately = () => {
+      section.dataset.entered = 'true';
+      section.dataset.opening = 'true';
       section.style.setProperty('--entry-progress', '1');
       section.style.setProperty('--entry-content-reveal', '1');
-      section.dataset.entered = 'true';
+    };
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      section.dataset.reducedMotion = 'true';
+      revealImmediately();
       return;
     }
 
-    let frame = 0;
-    const clamp = (value: number) => Math.min(1, Math.max(0, value));
+    // The entrance is a short, one-shot door transition on every viewport.
+    // IntersectionObserver replaces the former per-scroll layout reads and
+    // continuous CSS-variable writes; the doors themselves move on the GPU.
+    if (!('IntersectionObserver' in window)) {
+      revealImmediately();
+      return;
+    }
 
-    const updateProgress = () => {
-      window.cancelAnimationFrame(frame);
-      frame = window.requestAnimationFrame(() => {
-        const stickyTop = Number.parseFloat(window.getComputedStyle(stage).top) || 0;
-        const sectionTop = section.getBoundingClientRect().top;
-        const scrollDistance = Math.max(1, section.offsetHeight - stage.offsetHeight);
-        const progress = clamp((stickyTop - sectionTop) / scrollDistance);
-        const reveal = clamp((progress - 0.16) / 0.48);
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      requestAnimationFrame(revealImmediately);
+      observer.disconnect();
+    }, { threshold: 0.14, rootMargin: '0px 0px -7% 0px' });
 
-        section.style.setProperty('--entry-progress', progress.toFixed(3));
-        section.style.setProperty('--entry-content-reveal', reveal.toFixed(3));
-        section.dataset.entered = progress >= 0.12 ? 'true' : 'false';
-      });
-    };
-
-    updateProgress();
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    window.addEventListener('resize', updateProgress);
-
-    return () => {
-      window.cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', updateProgress);
-      window.removeEventListener('resize', updateProgress);
-    };
+    observer.observe(stage);
+    return () => observer.disconnect();
   }, []);
 
   const introClass = `eyewear-entry${fa ? ' is-fa' : ' is-en'}${isService ? ' is-service eyewear-entry--service' : isDashboard ? ' is-dashboard eyewear-entry--dashboard' : isContactLenses ? ' is-contact-lenses eyewear-entry--contact-lenses' : isAccessories ? ' is-accessories eyewear-entry--accessories' : isBrands ? ' is-brands eyewear-entry--brands' : isStands ? ' is-stands eyewear-entry--stands' : isJournal ? ' is-journal eyewear-entry--journal' : ' is-eyewear'}`;

@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import type { Locale } from '@/types';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://noreva.example';
+const defaultSiteUrl = process.env.NODE_ENV === 'production' ? 'https://noreva.example' : 'http://localhost:3000';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || defaultSiteUrl;
 
 export function localizedMetadata({
   locale,

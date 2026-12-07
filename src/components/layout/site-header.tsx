@@ -63,22 +63,51 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   }, [searchOpen]);
   useEffect(() => {
     const header = headerRef.current;
+    const announcement = header?.previousElementSibling;
     if (!header) return;
 
     const root = document.documentElement;
-    const updateHeaderHeight = () => {
-      root.style.setProperty('--noreva-sticky-header-height', `${Math.ceil(header.getBoundingClientRect().height)}px`);
+    let headerHeight = 76;
+    let announcementHeight = 27;
+
+    const syncViewportOffset = () => {
+      // Read scrollY only (no geometry query) on scroll; this avoids forced
+      // synchronous layout while keeping overlays below the sticky header.
+      const topOffset = Math.max(headerHeight, announcementHeight + headerHeight - window.scrollY);
+      root.style.setProperty('--noreva-sticky-header-bottom', `${Math.ceil(topOffset)}px`);
     };
 
-    updateHeaderHeight();
-    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updateHeaderHeight) : null;
-    observer?.observe(header);
-    window.addEventListener('resize', updateHeaderHeight, { passive: true });
+    const observer = typeof ResizeObserver !== 'undefined'
+      ? new ResizeObserver((entries) => {
+          for (const entry of entries) {
+            if (entry.target === header) headerHeight = entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height;
+            if (entry.target === announcement) announcementHeight = entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height;
+          }
+          root.style.setProperty('--noreva-sticky-header-height', `${Math.ceil(headerHeight)}px`);
+          syncViewportOffset();
+        })
+      : null;
+
+    if (observer) {
+      observer.observe(header);
+      if (announcement instanceof HTMLElement) observer.observe(announcement);
+    } else {
+      headerHeight = header.offsetHeight || headerHeight;
+      announcementHeight = announcement instanceof HTMLElement ? announcement.offsetHeight : announcementHeight;
+      root.style.setProperty('--noreva-sticky-header-height', `${headerHeight}px`);
+      syncViewportOffset();
+    }
+
+    syncViewportOffset();
+    window.addEventListener('scroll', syncViewportOffset, { passive: true });
+    window.addEventListener('resize', syncViewportOffset, { passive: true });
 
     return () => {
       observer?.disconnect();
-      window.removeEventListener('resize', updateHeaderHeight);
+      window.removeEventListener('scroll', syncViewportOffset);
+      window.removeEventListener('resize', syncViewportOffset);
       root.style.removeProperty('--noreva-sticky-header-height');
+      root.style.removeProperty('--noreva-sticky-header-bottom');
     };
   }, [pathname]);
   if (pathname.includes('/admin')) return null;

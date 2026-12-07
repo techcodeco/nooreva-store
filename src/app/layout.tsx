@@ -5,7 +5,7 @@ import './globals.css';
 import { getLocale } from 'next-intl/server';
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://noreva.example'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || (process.env.NODE_ENV === 'production' ? 'https://noreva.example' : 'http://localhost:3000')),
   title: { default: 'NOORÉVA — Luxury Eyewear', template: '%s | NOORÉVA' },
   description: 'NOORÉVA — تجربه‌ای متفاوت از دنیای عینک، لنز و استایل. A boutique beyond eyewear.',
   applicationName: 'NOORÉVA',
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: [{ media: '(prefers-color-scheme: light)', color: '#f4f0e8' }, { media: '(prefers-color-scheme: dark)', color: '#171715' }]
+  themeColor: [{ media: '(prefers-color-scheme: light)', color: '#f6f0e7' }, { media: '(prefers-color-scheme: dark)', color: '#121713' }]
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {

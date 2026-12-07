@@ -1,6 +1,4 @@
-'use client';
-
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowUpLeft } from 'lucide-react';
@@ -12,31 +10,12 @@ export function BrandCollectionGrid({ brands, locale, page, pageSize }: {
   page: number;
   pageSize: number;
 }) {
-  const rootRef = useRef<HTMLDivElement>(null);
-  const [isRevealed, setIsRevealed] = useState(false);
   const fa = locale === 'fa';
   const numberFormat = new Intl.NumberFormat(fa ? 'fa-IR' : 'en-US');
   const initials = (name: string) => name.replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase();
 
-  useEffect(() => {
-    const node = rootRef.current;
-    if (!node) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
-      setIsRevealed(true);
-      return;
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry?.isIntersecting) {
-        setIsRevealed(true);
-        observer.disconnect();
-      }
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <div ref={rootRef} className={`brand-grid${isRevealed ? ' is-revealed' : ''}`}>
+    <div className="brand-grid">
       {brands.map((brand, index) => (
         <Link
           className="brand-card"

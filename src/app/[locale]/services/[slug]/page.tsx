@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { ArrowUpLeft, Check, ChevronLeft, Sparkles } from 'lucide-react';
 import { getLocale } from 'next-intl/server';
-import { EyewearBoutiqueEntry } from '@/components/storefront/eyewear-boutique-entry';
+import { PageIntro } from '@/components/storefront/page-intro';
 import { mockServices } from '@/data/mock/content';
 import { getServiceDetailBySlug, serviceDetails } from '@/data/mock/service-details';
 import { localizedMetadata } from '@/lib/metadata';
@@ -36,18 +36,11 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
   if (!detail || !service) notFound();
   const locale = (await getLocale()) as Locale;
   const fa = locale === 'fa';
-  const serviceEntrance = {
-    eyebrow: detail.eyebrow[locale],
-    title: service.title[locale],
-    welcome: fa ? 'به تجربهٔ همراهی نوروا خوش آمدی' : 'WELCOME TO THE NOORÉVA SERVICE EXPERIENCE',
-    headline: detail.introHeadline[locale],
-    description: detail.introDescription[locale]
-  };
-
   return (
     <article className="service-detail-page">
-      <EyewearBoutiqueEntry locale={locale} category="service" serviceContent={serviceEntrance}/>
-
+      <div className="page-wrap service-detail-intro-wrap">
+        <PageIntro locale={locale} kind="services" title={service.title[locale]} description={detail.lead[locale]} quote={detail.introHeadline[locale]} />
+      </div>
       <div className="service-detail-shell">
         <nav className="service-detail-breadcrumb" aria-label={fa ? 'مسیر صفحه' : 'Breadcrumb'}>
           <Link href={`/${locale}`}>{fa ? 'خانه' : 'Home'}</Link>
@@ -57,20 +50,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
           <span>{service.title[locale]}</span>
         </nav>
 
-        <section className="service-detail-overview">
-          <div className="service-detail-overview-copy">
-            <span className="section-kicker">{detail.eyebrow[locale]}</span>
-            <h1>{service.title[locale]}</h1>
-            <p>{detail.lead[locale]}</p>
-          </div>
-          <div className="service-detail-signature" aria-hidden="true">
-            <span className="service-detail-signature-orbit service-detail-signature-orbit-a"/>
-            <span className="service-detail-signature-orbit service-detail-signature-orbit-b"/>
-            <Sparkles size={25} strokeWidth={1.2}/>
-            <b>NOORÉVA</b>
-            <small>{fa ? 'با توجه به جزئیات' : 'WITH AN EYE FOR DETAIL'}</small>
-          </div>
-        </section>
+
 
         <section className="service-detail-benefits">
           <div className="service-detail-section-heading">

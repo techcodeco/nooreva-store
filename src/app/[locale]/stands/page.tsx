@@ -6,8 +6,7 @@ import { getLocale } from 'next-intl/server';
 import { mockProducts } from '@/data/mock/products';
 import { InteractiveProductStand } from '@/components/features/interactive-product-stand';
 import { ArrowUpLeft } from 'lucide-react';
-import { EyewearBoutiqueEntry } from '@/components/storefront/eyewear-boutique-entry';
-import { ScrollReplayReveal } from '@/components/storefront/scroll-replay-reveal';
+import { PageIntro } from '@/components/storefront/page-intro';
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = (await getLocale()) as 'fa' | 'en';
@@ -25,9 +24,9 @@ export default async function StandsPage() {
   const eyewear = mockProducts.filter((product) => product.status === 'published' && product.category === 'eyewear');
   return (
     <div className="page-wrap stands-page">
-      <EyewearBoutiqueEntry locale={locale} category="stands" />
+      <PageIntro locale={locale} kind="stands" />
       <InteractiveProductStand locale={locale} products={eyewear}/>
-      <ScrollReplayReveal className="stands-collection-reveal">
+      <div className="stands-collection-reveal">
         <section className="stands-collection-section">
           <div className="section-heading"><div><span className="section-kicker">THE CURATED EDITS</span><h2>{fa ? 'سه انتخاب، سه شخصیت' : 'Three edits, three characters'}</h2></div></div>
           <div className="stands-grid">
@@ -37,7 +36,7 @@ export default async function StandsPage() {
             </article>)}
           </div>
         </section>
-      </ScrollReplayReveal>
+      </div>
     </div>
   );
 }

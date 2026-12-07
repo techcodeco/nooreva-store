@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { ArrowUpLeft, ArrowUpRight, Check, ChevronLeft, ChevronRight, ScanEye } from 'lucide-react';
 import type { Product } from '@/types';
 import { localizeFrameShape } from '@/lib/product-localization';
@@ -13,26 +13,6 @@ export function InteractiveProductStand({ products, locale }: { products: Produc
   const fa = locale === 'fa';
   const items = products.filter((item) => item.category === 'eyewear' && item.images?.[0]).slice(0, 6) as StandProduct[];
   const [selectedId, setSelectedId] = useState<string | null>(items[0]?.id ?? null);
-  const sectionRef = useRef<HTMLElement>(null);
-  const [isRevealed, setIsRevealed] = useState(false);
-
-  useEffect(() => {
-    const node = sectionRef.current;
-    if (!node) return;
-
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion || !('IntersectionObserver' in window)) {
-      setIsRevealed(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(([entry]) => {
-      setIsRevealed(Boolean(entry?.isIntersecting));
-    }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
 
   if (!items.length) return null;
 
@@ -49,7 +29,7 @@ export function InteractiveProductStand({ products, locale }: { products: Produc
   const NextIcon = fa ? ChevronLeft : ChevronRight;
 
   return (
-    <section ref={sectionRef} className={`wall-display-section${isRevealed ? ' is-revealed' : ''}`} aria-labelledby="wall-display-title">
+    <section className="wall-display-section" aria-labelledby="wall-display-title">
       <header className="wall-display-heading">
         <div>
           <span className="section-kicker">NOORÉVA / THE SIGNATURE WALL</span>

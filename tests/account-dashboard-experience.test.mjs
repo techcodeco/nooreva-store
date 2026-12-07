@@ -64,6 +64,6 @@ test('dashboard private data is declared as browser demo data, not a live backen
 });
 
 test('release version and changelog are updated', () => {
-  assert.equal(pkg.version, '4.6.33');
+  assert.equal(pkg.version, '4.6.50');
   assert.match(read('CHANGELOG.md'), /## 4\.6\.23/);
 });

@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { getLocale } from 'next-intl/server';
 import { mockProducts } from '@/data/mock/products';
 import { ProductGrid } from '@/components/storefront/product-grid';
-import { EyewearBoutiqueEntry } from '@/components/storefront/eyewear-boutique-entry';
+import { PageIntro } from '@/components/storefront/page-intro';
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = (await getLocale()) as 'fa' | 'en';
@@ -39,7 +39,7 @@ export default async function ContactLensesPage({ searchParams }: {
 
   return (
     <div className="page-wrap contact-lenses-page">
-      <EyewearBoutiqueEntry locale={locale} category="contact-lenses" />
+      <PageIntro locale={locale} kind="contact-lenses" />
       <div className="notice-box contact-lenses-clinical-note">
         {fa
           ? 'اطلاعات تخصصی، دستور مصرف و مشخصات پزشکی محصولات در این نسخه نمونه است و پیش از عرضه واقعی باید توسط متخصص تأیید شود.'

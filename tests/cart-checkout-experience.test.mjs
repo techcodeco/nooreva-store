@@ -80,8 +80,8 @@ test('checkout payment choices use a compact text-only layout without decorative
   assert.match(css, /payment-options-refined label:focus-within/);
 });
 
-test('release version and notes match 4.6.33', () => {
+test('release version and notes match 4.6.38', () => {
   const pkg = JSON.parse(read('package.json'));
-  assert.equal(pkg.version, '4.6.33');
+  assert.equal(pkg.version, '4.6.50');
   assert.match(read('CHANGELOG.md'), /## 4\.6\.27/);
 });

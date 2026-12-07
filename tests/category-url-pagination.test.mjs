@@ -40,27 +40,16 @@ test('category pagination remains visible for the current one-page demo catalogu
   assert.match(grid, /totalPages > 1 \|\| showSinglePagePagination/);
 });
 
-test('category door title is unframed and more prominent', () => {
-  const category = css.match(/\.eyewear-entry-door-category\s*\{([^}]*)\}/)?.[1] ?? '';
-  assert.match(category, /border:\s*0/);
-  assert.match(category, /background:\s*transparent/);
-  assert.match(category, /box-shadow:\s*none/);
-  assert.match(category, /font:\s*800/);
-  assert.match(category, /top:\s*42%/);
-});
-
-test('category title occupies the former OPEN-sign position without a status plaque', () => {
-  const category = css.match(/\.eyewear-entry-door-category\s*\{([^}]*)\}/)?.[1] ?? '';
-  assert.match(category, /top:\s*42%/);
-  assert.doesNotMatch(css, /\.eyewear-entry-door-status-sign/);
-  const component = fs.readFileSync('src/components/storefront/eyewear-boutique-entry.tsx', 'utf8');
-  assert.doesNotMatch(component, /eyewear-entry-door-status-sign|The boutique is open/);
+test('category pages use a simple intro and do not render old door markup', () => {
+  assert.match(contactPage, /PageIntro locale=\{locale\} kind="contact-lenses"/);
+  assert.match(accessoriesPage, /PageIntro locale=\{locale\} kind="accessories"/);
+  assert.doesNotMatch(contactPage + accessoriesPage, /EyewearBoutiqueEntry|eyewear-entry/);
+  assert.doesNotMatch(css, /\.eyewear-entry/);
   const home = fs.readFileSync('src/components/storefront/cinematic-entrance.tsx', 'utf8');
   assert.match(home, /entrance-door-sign/);
-  assert.match(home, /fa \? 'باز' : 'OPEN'/);
 });
 
 test('category pagination regression test is part of the project check command', () => {
-  assert.match(pkg.version, /^4\.6\.33$/);
+  assert.match(pkg.version, /^4\.6\.50$/);
   assert.match(pkg.scripts.check, /tests\/\*\.test\.mjs/);
 });

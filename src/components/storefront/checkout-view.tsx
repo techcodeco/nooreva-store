@@ -85,7 +85,7 @@ export function CheckoutView({ locale }: { locale: 'fa' | 'en' }) {
 
   return <div className="page-wrap checkout-page" dir={fa ? 'rtl' : 'ltr'}>
     <header className="dashboard-page-heading checkout-page-heading">
-      <div><span className="section-kicker">NOORÉVA / CHECKOUT</span><h1>{fa ? 'تکمیل سفارش' : 'Complete your order'}</h1><p>{fa ? 'اطلاعات تحویل و روش پرداخت را بررسی کن.' : 'Confirm your delivery details and payment preference.'}</p></div>
+      <div><span className="section-kicker">NOORÉVA / CHECKOUT</span><h1>{fa ? 'تکمیل سفارش' : 'Complete your order'}</h1><p>{fa ? 'اطلاعات تحویل و روش پرداخت را بررسی کن.' : 'Confirm your delivery details and payment preference.'}</p><p className="page-intro-quote">{fa ? 'رسیدن به انتخاب دلخواه، با یک پایان آرام کامل می‌شود.' : 'A considered choice deserves a calm and thoughtful finish.'}</p></div>
       <div className="checkout-step-mark"><span>02</span><small>{fa ? 'تسویه‌حساب' : 'CHECKOUT'}</small></div>
     </header>
 

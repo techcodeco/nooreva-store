@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { Glasses, Info } from 'lucide-react';
 import type { Product, ProductVariant } from '@/types';
@@ -15,6 +15,11 @@ export function TryOnModal({ product, initialVariantId, locale, onClose }: { pro
   const [variantId, setVariantId] = useState(initialVariantId);
   const variant = useMemo(() => product.variants.find((item) => item.id === variantId), [product.variants, variantId]);
   const ready = isVariantReady(product, variant);
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.add('noreva-tryon-open');
+    return () => root.classList.remove('noreva-tryon-open');
+  }, []);
   return createPortal((
     <div className="dialog-backdrop tryon-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <section className="tryon-modal-card" role="dialog" aria-modal="true" aria-label={fa ? 'امتحان مجازی عینک' : 'Virtual try-on'}>

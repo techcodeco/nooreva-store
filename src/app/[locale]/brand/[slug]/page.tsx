@@ -5,6 +5,7 @@ import { mockBrands } from '@/data/mock/content';
 import { mockProducts } from '@/data/mock/products';
 import { ProductGrid } from '@/components/storefront/product-grid';
 import { localizedMetadata } from '@/lib/metadata';
+import { PageIntro } from '@/components/storefront/page-intro';
 import type { Locale } from '@/types';
 
 export async function generateStaticParams() { return mockBrands.map((brand) => ({ slug: brand.slug })); }
@@ -21,5 +22,5 @@ export default async function BrandPage({ params }: { params: Promise<{ slug: st
   if (!brand) notFound();
   const locale = (await getLocale()) as Locale;
   const products = mockProducts.filter((product) => product.brandId === brand.id && product.status === 'published');
-  return <div className="page-wrap"><div className="page-hero"><span className="section-kicker">BRAND / {brand.name.toUpperCase()}</span><h1>{brand.name}</h1><p>{brand.description[locale]}</p></div><ProductGrid products={products} locale={locale}/></div>;
+  return <div className="page-wrap"><PageIntro locale={locale} kind="brand-detail" eyebrow={`NOORÉVA / ${brand.name.toUpperCase()}`} title={brand.name} description={brand.description[locale]}/><ProductGrid products={products} locale={locale}/></div>;
 }

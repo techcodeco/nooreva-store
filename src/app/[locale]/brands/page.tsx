@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getLocale } from 'next-intl/server';
 import { mockBrands } from '@/data/mock/content';
-import { EyewearBoutiqueEntry } from '@/components/storefront/eyewear-boutique-entry';
+import { PageIntro } from '@/components/storefront/page-intro';
 import { BrandCollectionGrid } from '@/components/storefront/brand-collection-grid';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -43,7 +43,7 @@ export default async function BrandsPage({ searchParams }: {
 
   return (
     <div className="page-wrap brands-page">
-      <EyewearBoutiqueEntry locale={locale} category="brands" />
+      <PageIntro locale={locale} kind="brands" />
       <section className="brands-collection" aria-label={fa ? 'مجموعه برندهای منتخب' : 'Selected brand collection'}>
         <div className="brands-collection-heading">
           <span>{fa ? 'CURATED NAMES / گزیده‌ای از برندها' : 'CURATED NAMES / THE BRAND EDIT'}</span>

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { ProductGrid } from '@/components/storefront/product-grid';
-import { EyewearBoutiqueEntry } from '@/components/storefront/eyewear-boutique-entry';
+import { PageIntro } from '@/components/storefront/page-intro';
 import { mockProducts } from '@/data/mock/products';
 
 export const metadata: Metadata = {
@@ -28,7 +28,7 @@ export default async function EyewearPage({ params, searchParams }: { params: Pr
 
   return (
     <div className="page-wrap eyewear-page">
-      <EyewearBoutiqueEntry locale={safeLocale} />
+      <PageIntro locale={safeLocale} kind="eyewear" />
       <ProductGrid products={products} locale={safeLocale} filterable filterProfile="eyewear" animateOnScroll paginate showSinglePagePagination pageSize={pageSize} currentPage={currentPage} paginationBaseHref={`/${safeLocale}/eyewear`} paginationQuery={paginationParams.toString()} />
     </div>
   );

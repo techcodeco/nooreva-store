@@ -2,16 +2,14 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { useMemo, useState, type CSSProperties } from 'react';
 import {
   ArrowUpLeft, ArrowUpRight, BadgeCheck, ChevronLeft, ChevronRight, CircleHelp,
   ScanFace, ShieldCheck, Sparkles, Truck
 } from 'lucide-react';
 import type { Product } from '@/types';
-import type { StorefrontAvailability } from '@/types/storefront';
-import { CinematicEntrance } from './cinematic-entrance';
 import { ProductCard } from './product-card';
-import { InteractiveProductStand } from '@/components/features/interactive-product-stand';
+import { DeferredInteractiveProductStand } from './deferred-interactive-stand';
 import { FinderBanner, JournalTeaser } from './sections';
 
 type Locale = 'fa' | 'en';
@@ -55,7 +53,7 @@ function FrameSilhouette({ type }: { type: FrameType }) {
   );
 }
 
-export function ModernHome({ locale, products, storefrontAvailability = { status: 'open' } }: { locale: Locale; products: Product[]; storefrontAvailability?: StorefrontAvailability }) {
+export function ModernHome({ locale, products }: { locale: Locale; products: Product[] }) {
   const fa = locale === 'fa';
   const [shapeIndex, setShapeIndex] = useState(0);
   const [activeTab, setActiveTab] = useState<'all' | 'sun' | 'optical' | 'new'>('all');
@@ -65,27 +63,7 @@ export function ModernHome({ locale, products, storefrontAvailability = { status
     return (source.length ? source : eyewear).slice(0, 4);
   }, [activeTab, eyewear]);
 
-  useEffect(() => {
-    const nodes = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce || !('IntersectionObserver' in window)) {
-      nodes.forEach((node) => node.classList.add('is-revealed'));
-      return;
-    }
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-revealed');
-        } else {
-          // Remove the reveal state when a section leaves the viewport so its
-          // entrance animation can replay the next time the visitor reaches it.
-          entry.target.classList.remove('is-revealed');
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    nodes.forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
-  }, []);
+
 
   const shapes = [
     { en: 'Aviator', fa: 'خلبانی', type: 'aviator', hint: fa ? 'فرمی کلاسیک و همیشه محبوب' : 'A timeless icon' },
@@ -104,7 +82,6 @@ export function ModernHome({ locale, products, storefrontAvailability = { status
 
   return (
     <>
-      <CinematicEntrance locale={locale} availability={storefrontAvailability} />
       <main className="modern-storefront">
         <div className="motion-marquee" aria-label={fa ? 'دنیای نوروا' : 'The NOORÉVA edit'}>
           <div className="motion-marquee-track">
@@ -123,8 +100,8 @@ export function ModernHome({ locale, products, storefrontAvailability = { status
             </div>
             <div className="modern-hero-proof"><span><b>4.9/5</b> {fa ? 'رضایت مشتریان' : 'client rating'}</span><i/><span>{fa ? 'انتخاب‌شده با دقت' : 'Thoughtfully curated'}</span></div>
           </div>
-          <div className="modern-hero-visual">
-            <Image src="/images/campaign/nooreva-sunlight-editorial.webp" alt={fa ? 'مدل با عینک آفتابی در فضای روشن و معماری مینیمال' : 'Eyewear campaign portrait in a sunlit architectural setting'} fill priority sizes="(max-width: 760px) 100vw, 58vw" />
+          <div className="modern-hero-visual" data-scroll-parallax>
+            <Image src="/images/campaign/nooreva-sunlight-editorial.webp" alt={fa ? 'مدل با عینک آفتابی در فضای روشن و معماری مینیمال' : 'Eyewear campaign portrait in a sunlit architectural setting'} fill loading="lazy" sizes="(max-width: 760px) 100vw, 58vw" />
             <div className="hero-visual-shape" aria-hidden="true"/>
             <div className="hero-floating-note"><span className="floating-note-icon"><Sparkles size={17}/></span><span><small>{fa ? 'کالکشن جدید' : 'JUST LANDED'}</small><b>{fa ? 'فصل تازه، نگاه تازه' : 'A fresh point of view'}</b></span><ArrowUpRight size={17}/></div>
             <div className="hero-side-index" role="img" aria-label={fa ? 'بخش ۱ از ۴' : 'Section 1 of 4'}><span>01</span><i/><span>04</span></div>
@@ -160,7 +137,7 @@ export function ModernHome({ locale, products, storefrontAvailability = { status
             {categories.map((item, index) => <Link href={item.href} className={`category-feature-card ${item.tint}`} key={item.title} style={{'--card-order': index} as CSSProperties & { '--card-order': number }}>
               <div className="category-card-depth">
                 <span className="category-card-number">{item.mark} / NOORÉVA</span>
-                <div className="category-card-image"><Image src={item.image} alt="" fill sizes="(max-width: 650px) 46vw, 25vw"/></div>
+                <div className="category-card-image" data-scroll-parallax><Image src={item.image} alt="" fill sizes="(max-width: 650px) 46vw, 25vw"/></div>
                 <div className="category-card-copy"><span>{item.sub}</span><h3>{item.title}</h3><i><ArrowUpLeft size={17}/></i></div>
               </div>
             </Link>)}
@@ -177,7 +154,7 @@ export function ModernHome({ locale, products, storefrontAvailability = { status
               <span className="shape-tile-index">0{index + 1}</span><FrameSilhouette type={shape.type} /><strong>{fa ? shape.fa : shape.en}</strong><small>{shape.hint}</small><span className="shape-tile-arrow"><ArrowUpLeft size={17}/></span>
             </Link>)}
           </div>
-          <div className="shape-progress"><span style={{width: `${((shapeIndex + 1) / shapes.length) * 100}%`}}/></div>
+          <div className="shape-progress"><span style={{ transform: `scaleX(${(shapeIndex + 1) / shapes.length})` }}/></div>
         </section>
 
         <section className="products-edit section-wrap" data-reveal>
@@ -188,7 +165,7 @@ export function ModernHome({ locale, products, storefrontAvailability = { status
           <div className="product-grid modern-product-grid">{shownProducts.map((product, index) => <div className="modern-product-entry" key={`${activeTab}-${product.id}`} style={{ "--product-order": index } as CSSProperties & { "--product-order": number }}><ProductCard product={product} locale={locale}/></div>)}</div>
         </section>
 
-        <div data-reveal><InteractiveProductStand locale={locale} products={eyewear.filter((p) => p.featured).slice(0, 6)}/></div>
+        <DeferredInteractiveProductStand locale={locale} products={eyewear.filter((p) => p.featured).slice(0, 6)}/>
 
         <section className="lens-feature-section section-wrap" data-reveal>
           <div className="modern-section-heading"><div><span className="modern-kicker"><i/> {fa ? 'انتخاب دقیق‌تر' : 'DETAILS THAT MATTER'}</span><h2>{fa ? 'جزئیات عدسی را بشناس' : 'Get to know your lenses'}</h2><p>{fa ? 'فقط فریم مهم نیست؛ ویژگی عدسی تجربه دید تو را می‌سازد.' : 'The right lenses make the difference between looking good and seeing well.'}</p></div><Link href={`/${locale}/eyewear`} className="modern-arrow-link">{fa ? 'راهنمای عدسی' : 'Lens guide'} <ArrowUpLeft size={17}/></Link></div>

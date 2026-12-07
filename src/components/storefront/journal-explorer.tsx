@@ -6,7 +6,6 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { ArrowDownUp, ArrowUpLeft, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import { CustomSelect } from '@/components/ui/custom-select';
-import { ScrollReplayReveal } from '@/components/storefront/scroll-replay-reveal';
 import type { Article, Locale } from '@/types';
 
 type JournalCardArticle = Pick<Article, 'id' | 'slug' | 'title' | 'excerpt' | 'category' | 'author' | 'date' | 'readTime' | 'image' | 'views' | 'popularity'>;
@@ -107,7 +106,7 @@ export function JournalExplorer({ articles, locale }: { articles: JournalCardArt
       {pageArticles.length ? (
         <div className="journal-grid">
           {pageArticles.map((article, index) => (
-            <ScrollReplayReveal className="journal-card-reveal" key={article.id}>
+            <div className="journal-card-reveal" key={article.id}>
               <article className="journal-article-card" style={{ '--journal-order': index } as CSSProperties}>
                 <Link href={`/${locale}/journal/${article.slug}`} className="journal-card-media">
                   <Image src={article.image} alt={article.title[locale]} fill sizes="(max-width:700px) 100vw, (max-width:1050px) 50vw, 33vw" />
@@ -124,7 +123,7 @@ export function JournalExplorer({ articles, locale }: { articles: JournalCardArt
                   </div>
                 </div>
               </article>
-            </ScrollReplayReveal>
+            </div>
           ))}
         </div>
       ) : (

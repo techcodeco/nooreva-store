@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 
 export function RouteProgressIndicator({ locale }: { locale: 'fa' | 'en' }) {
@@ -25,6 +25,18 @@ export function RouteProgressIndicator({ locale }: { locale: 'fa' | 'en' }) {
   }, [finish]);
 
   useEffect(() => {
+    const resetScrollPosition = () => {
+      // Snap before the route fallback mounts, so it is always visible from
+      // the top of the destination instead of inheriting the previous footer.
+      const root = document.documentElement;
+      const previousBehavior = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      window.scrollTo(0, 0);
+      root.scrollTop = 0;
+      document.body.scrollTop = 0;
+      root.style.scrollBehavior = previousBehavior;
+    };
+
     const handleClick = (event: MouseEvent) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const target = event.target instanceof Element ? event.target.closest('a[href]') : null;
@@ -33,10 +45,11 @@ export function RouteProgressIndicator({ locale }: { locale: 'fa' | 'en' }) {
       if (next.origin !== window.location.origin) return;
       const current = new URL(window.location.href);
       if (next.pathname === current.pathname && next.search === current.search) return;
+      resetScrollPosition();
       start();
     };
-    const handlePopState = () => start();
-    const handleCustomStart = () => start();
+    const handlePopState = () => { resetScrollPosition(); start(); };
+    const handleCustomStart = () => { resetScrollPosition(); start(); };
     const handleCustomFinish = () => finish();
     document.addEventListener('click', handleClick, true);
     window.addEventListener('popstate', handlePopState);
@@ -52,9 +65,16 @@ export function RouteProgressIndicator({ locale }: { locale: 'fa' | 'en' }) {
     };
   }, [finish, start]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (previousPath.current !== pathname) {
       previousPath.current = pathname;
+      const root = document.documentElement;
+      const previousBehavior = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      root.scrollTop = 0;
+      document.body.scrollTop = 0;
+      root.style.scrollBehavior = previousBehavior;
       finish();
     }
   }, [pathname, finish]);

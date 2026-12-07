@@ -47,18 +47,18 @@ function ProductCardView({ product, locale }: { product: Product; locale: 'fa'|'
         <Image src={product.images[0]} alt={title} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" className="product-main-image"/>
         {product.hoverImage && product.hoverImage !== product.images[0] && <Image src={product.hoverImage} alt={`${title} alternate view`} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" className="product-hover-image"/>}
       </Link>
-      <div className="product-card-badges">
-        {discountPercent > 0 && <span className="product-discount-badge"><Tag size={12}/>{fa ? `${discountPercent}٪ تخفیف` : `${discountPercent}% OFF`}</span>}
-        {product.fastShipping && <span className="product-fast-shipping-badge"><Truck size={12}/>{fa ? 'ارسال سریع' : 'Fast shipping'}</span>}
-        {product.featured && <span className="product-badge">{fa ? 'انتخاب نوروا' : 'NOORÉVA edit'}</span>}
-      </div>
-      <button className={`product-favorite ${wished ? 'is-active' : ''}`} onClick={() => dispatch(toggleWishlist(product.id))} aria-label={fa ? 'افزودن به علاقه‌مندی‌ها' : 'Toggle wishlist'}><Heart size={17} fill={wished ? 'currentColor' : 'none'}/></button>
+      <button className={`product-favorite ${wished ? 'is-active' : ''}`} onClick={() => dispatch(toggleWishlist(product.id))} aria-label={wished ? (fa ? 'حذف از علاقه‌مندی‌ها' : 'Remove from wishlist') : (fa ? 'افزودن به علاقه‌مندی‌ها' : 'Add to wishlist')} aria-pressed={wished}><Heart size={23} strokeWidth={1.9} fill={wished ? 'currentColor' : 'none'}/></button>
       <div className="product-quick-actions">
         <button onClick={() => dispatch(toggleComparison(product.id))} className={compared ? 'is-active' : ''} aria-label={fa ? 'مقایسه محصول' : 'Compare product'}><GitCompareArrows size={15}/></button>
         {product.tryOnEnabled && product.variants.some((variant) => variant.tryOn.enabled && variant.tryOn.front && variant.tryOn.left && variant.tryOn.right) && <Link href={`/${locale}/product/${product.slug}#try-on`} aria-label={fa ? 'امتحان مجازی' : 'Virtual try on'}><ScanFace size={15}/></Link>}
       </div>
       <Link className="product-open" href={`/${locale}/product/${product.slug}`} aria-label={fa ? 'مشاهده محصول' : 'View product'}><ArrowUpLeft size={18}/></Link>
     </div>
+    {(discountPercent > 0 || product.fastShipping || product.featured) && <div className="product-card-badges" aria-label={fa ? 'ویژگی‌های محصول' : 'Product highlights'}>
+      {discountPercent > 0 && <span className="product-discount-badge"><Tag size={12}/>{fa ? `${discountPercent}٪ تخفیف` : `${discountPercent}% OFF`}</span>}
+      {product.fastShipping && <span className="product-fast-shipping-badge"><Truck size={12}/>{fa ? 'ارسال سریع' : 'Fast shipping'}</span>}
+      {product.featured && <span className="product-badge">{fa ? 'انتخاب نوروا' : 'NOORÉVA edit'}</span>}
+    </div>}
     <div className="product-card-info">
       <div className="product-card-meta"><span>{product.brandName}</span><span>★ {product.rating.toFixed(1)}</span></div>
       <Link href={`/${locale}/product/${product.slug}`} className="product-title">{title}</Link>
@@ -69,7 +69,7 @@ function ProductCardView({ product, locale }: { product: Product; locale: 'fa'|'
           <strong>{formatToman(product.price, locale)}</strong>
           {discountPercent > 0 && product.compareAtPrice && <del>{formatToman(product.compareAtPrice, locale)}</del>}
         </div>
-        <div className="swatches">{product.variants.slice(0, 4).map((variant) => <i key={variant.id} style={{ background: variant.colorHex }} title={variant.colorName[locale]} aria-label={variant.colorName[locale]}/>)}</div>
+        <div className="swatches" aria-label={locale === 'fa' ? 'رنگ‌های محصول' : 'Product colours'}>{product.variants.slice(0, 4).map((variant) => <span className="swatch-dot" key={variant.id} style={{ background: variant.colorHex }} title={variant.colorName[locale]} role="img" aria-label={variant.colorName[locale]}/>)}</div>
       </div>
       <div className="product-card-purchase">
         <div className="product-card-quantity" aria-label={fa ? 'تعداد خرید' : 'Purchase quantity'}>

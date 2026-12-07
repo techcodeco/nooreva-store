@@ -19,7 +19,7 @@ export function CartView({ locale }: { locale: 'fa' | 'en' }) {
 
   return <div className="page-wrap cart-page" dir={fa ? 'rtl' : 'ltr'}>
     <header className="dashboard-page-heading cart-page-heading">
-      <div><span className="section-kicker">NOORÉVA / YOUR SELECTION</span><h1>{fa ? 'سبد خرید' : 'Your bag'}</h1><p>{fa ? 'انتخاب‌هایت را با آرامش مرور کن و برای ادامه آماده شو.' : 'Review your selected pieces before moving on.'}</p></div>
+      <div><span className="section-kicker">NOORÉVA / YOUR SELECTION</span><h1>{fa ? 'سبد خرید' : 'Your bag'}</h1><p>{fa ? 'انتخاب‌هایت را با آرامش مرور کن و برای ادامه آماده شو.' : 'Review your selected pieces before moving on.'}</p><p className="page-intro-quote">{fa ? 'هر انتخاب ارزشمند، شایستهٔ لحظه‌ای برای دوباره دیدن است.' : 'Every meaningful choice deserves a moment to be seen again.'}</p></div>
       <div className="cart-heading-meta"><span className="cart-heading-icon"><ShoppingBag size={19}/></span><div><strong>{totalUnits.toLocaleString(fa ? 'fa-IR' : 'en-US')}</strong><small>{fa ? 'تعداد کالا' : 'ITEMS'}</small></div></div>
     </header>
 

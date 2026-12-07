@@ -1,3 +1,94 @@
+## 4.6.49 — Mobile product badge placement
+- Moved discount, fast-shipping and featured-product badges out of the product image area on mobile; they now render in a compact responsive row between the image and product details.
+- Preserved the existing image-overlay placement on desktop.
+- Omitted the badge row entirely for products without badges to avoid empty spacing.
+- Added regression coverage for mobile placement, desktop overlay and conditional badge rendering.
+
+## 4.6.48 — Match homepage editorial features and secure mobile intro
+- Rebuilt the homepage Journal feature using the same two-column editorial panel as the face-finder section: matching image frame, inset details, title hierarchy, benefit row and pill CTA, with Journal-specific image, copy and route.
+- Removed the obsolete one-off Journal teaser CSS after both feature panels began sharing the face-guide visual system.
+- Moved the “A fresh point of view” / “فصل تازه، نگاه تازه” note fully inward from the edge of the hero image on desktop and mobile, preventing clipping.
+- Re-anchored the homepage boutique caption to fixed mobile viewport gutters instead of centering it with a half-width transform; added safe-area padding, bounded type sizing and wrapping so the caption cannot leave narrow phone screens.
+- Preserved the homepage-only animated doors, desktop caption placement and reduced-motion behavior.
+- Added regression coverage for the shared editorial structure, removal of obsolete Journal styles, inset campaign note and mobile caption geometry.
+
+## 4.6.47 — Fix boutique caption spacing and mega-menu contrast
+- Move and pad the homepage boutique caption to keep the OPEN sign visible.
+- Lock featured frame-guide text and CTA contrast across hover/focus/active states in light and dark themes.
+
+## 4.6.44 — Keep the homepage boutique introduction within the desktop viewport
+- Fixed the desktop entrance caption anchoring: it now stays in the left content gutter without translating half of its own width outside the viewport.
+- Kept the mobile caption behavior and the homepage-only scroll-driven doors unchanged.
+- Added a regression test for desktop caption positioning and bumped the project version.
+
+## 4.6.43 — Restore the homepage boutique doors with optimized scroll progress
+
+- Restored the original homepage-only scroll-driven double-door opening effect.
+- Kept the inner-page PageIntro treatment simple and unchanged.
+- Replaced per-frame layout measurements with cached section/header geometry measured on mount and resize.
+- Scroll updates are coalesced with requestAnimationFrame and only write transform/opacity styles.
+- Added ResizeObserver-based geometry refresh and reduced-motion handling.
+- Preserved open/closed boutique status, skip-to-collection link, interior details and progress indicator.
+- Removed the fragile homepage-only CSS view-timeline mapping so the doors follow the same predictable scroll progress across browsers.
+
+## 4.6.42 — Luxury palette, simple intros and performance refinement
+- Replaced the night theme with a warm espresso, cacao, ivory and champagne-gold palette aligned with NOORÉVA’s luxury editorial direction; tuned homepage, boutique display, cards, links, navigation, footer and loading surfaces to the same tonal system.
+- Standardized inner storefront page introductions to the calm cart-style layout with localized page-specific titles, descriptions and short reflective lines. The homepage-only cinematic double-door entrance remains isolated to the homepage.
+- Rebuilt the homepage face-finder feature as a compact editorial split panel with a dedicated local portrait, controlled image crop, responsive stack and clearer call to action; product demo imagery remains untouched.
+- Removed unused editorial helper sections and obsolete virtual-store intro rules after the new page-intro component replaced them.
+- Deferred the homepage interactive product stand into a separately loaded chunk until it approaches the viewport, reserving layout space to avoid cumulative layout shift.
+- Converted the frame-shape progress indicator from width animation to transform scaling and limited high-frequency storefront transitions to transform/opacity; removed image filters and paint-heavy stand effects from the homepage path.
+- Compressed the homepage exterior LCP image from about 149 KB to about 102 KB while retaining the preload and high fetch priority.
+- Kept scroll storytelling CSS-native and hydration-stable; the `journal-explorer` markup no longer receives post-hydration attribute mutations.
+- Added regression coverage for the warm dark palette, simple intro isolation, deferred stand loading, transform-based progress and hydration safety.
+
+## 4.6.41 — Simplified intros and performance cleanup
+- Replaced every inner storefront double-door intro with a lightweight localized PageIntro containing page-specific copy and a reflective quote; the cinematic double-door entrance remains only on the homepage.
+- Moved the homepage entrance into the server page, outside the hydrated ModernHome client island, so its markup and preloaded exterior image do not require client hydration.
+- Removed the imperative scroll-motion mutator that added `data-scroll-motion` after hydration; journal and stand reveal wrappers are now plain markup with CSS-native view timelines, eliminating the reported hydration mismatch.
+- Removed remaining observer/state-driven reveal paths from catalogue, brand, homepage and stand sections; scroll storytelling is driven by CSS view timelines with reduced-motion fallbacks.
+- Flattened featured-product and display-stand card transforms, removed animated filters/blur/box-shadows/background-position transitions, and retained short transform/opacity motion only.
+- Simplified route loading to an in-flow static NOORÉVA wordmark and non-animated skeleton surfaces; the route progress bar remains transform-only and scroll resets before navigation/loading.
+- Compressed the homepage exterior image from about 302 KB to about 153 KB and made it discoverable as a preloaded Next Image with high fetch priority.
+- Improved Lighthouse accessibility findings by replacing non-semantic swatch icons, correcting heading levels and increasing brand/footer contrast.
+- Kept the face-finder editorial redesign and all non-product editorial images from 4.6.40; demo product photography was not changed.
+- Added regression coverage for intro isolation, hydration stability, view-timeline motion, no forced layout reads on header scroll, static loading fallbacks and release metadata.
+
+## 4.6.39 — Inner-page intro header alignment
+- Removed the inherited top padding only from page wrappers whose first child is the shared boutique intro, placing those intros flush beneath the site header.
+- Kept the homepage and Journal intro layouts unchanged by scoping the rule to `.page-wrap:has(> .eyewear-entry)`; neither uses that wrapper structure.
+- Preserved bottom spacing and all content spacing after the intro; added regression coverage for scoping and page isolation.
+
+## 4.6.38 — Full-width mobile inner-page intro
+- Made the shared intro stage on mobile reach both viewport edges instead of leaving page-wrapper gutters.
+- Removed the mobile stage's inset width and rounded side frame while keeping desktop and homepage entrance layouts unchanged.
+- Added regression coverage for viewport-edge alignment and homepage isolation.
+
+## 4.6.37 — Lightweight mobile entrance and cleaner navigation dropdown
+- Replaced continuous scroll-linked 3D door updates on phone-sized screens with a one-shot IntersectionObserver trigger and a short 2D horizontal transition; desktop entrance behavior remains unchanged.
+- Simplified the inner-page mobile entrance by removing sticky positioning, perspective transforms, heavy shadows, large blur filters, decorative grid/light layers and backdrop blur; the homepage cinematic entrance is untouched.
+- Reduced mobile intro height and removed its animated scroll cue to lower repaint and compositing work.
+- Added breathing room above the mobile “Find my frame” CTA after the Journal navigation row.
+- Removed inherited text-width underline borders from links inside the mobile Shop dropdown while preserving the navigation links and desktop dropdown behavior.
+- Added regression coverage for the mobile-only entrance path, homepage isolation, CTA spacing and dropdown link decoration.
+
+## 4.6.36 — Compact purchase actions and header-safe Virtual Try-On
+- Reduced the add-to-cart and wishlist controls to a compact, aligned 42px height/diameter, with a proportionally smaller heart glyph.
+- Anchored the Virtual Try-On scrim below the live bottom edge of the sticky header, updated on scroll and resize.
+- Lowered the Try-On overlay stacking layer beneath the header/navigation and constrained the modal to the remaining visible viewport height.
+- Hid the decorative fixed glass halo while Try-On is open so it cannot appear above the dialog.
+
+## 4.6.35 — Product actions and Virtual Try-On layout
+- Reduced the add-to-cart button height and aligned it with the circular wishlist control while preserving the larger heart glyph.
+- Kept the Virtual Try-On frame-color label directly beside the color choices at desktop and mobile widths, with wrapping rather than horizontal overflow.
+- Anchored the Virtual Try-On backdrop below the measured sticky-header height so it no longer covers the navbar/header.
+
+## 4.6.34 — Product favorites and focal-point zoom
+- Reworked wishlist actions on product cards and product details with a larger heart inside a circular outline; active favorites use a solid red heart and matching red circular border.
+- Added accessible pressed state and localized add/remove labels for wishlist controls.
+- Upgraded the product lightbox to zoom toward the clicked point or mouse-wheel cursor position, pan by mouse/touch, and pinch-zoom on touch screens up to 400%.
+- Preserved image navigation (including swipe at 100%), zoom controls, reset behavior and keyboard shortcuts; added regression coverage.
+
 ## 4.6.33 — Premium global scrollbars
 - Unified every page and nested scroll area with the NOORÉVA muted-gold scrollbar palette, including menus, dashboards, tables, dialogs, product details and Virtual Try-On panels.
 - Added coordinated light/dark theme colors, rounded gradient thumbs, subtle tracks and hover/active states for Chromium/WebKit, plus matching Firefox scrollbar colors.
@@ -208,3 +299,32 @@
 ## 4.6.11
 - Centered the optical loading emblem in the viewport and added a smooth full-emblem rotation.
 - Preserved the underlying streaming skeleton and reduced-motion support.
+
+## 4.6.40 — Smooth navigation, editorial scroll motion and face-finder redesign
+- Reset document scroll to the top before route progress and App Router loading fallbacks appear, including link, history and custom route starts, so loading content no longer appears at the previous page's footer position.
+- Kept the inner-page double-door intro on both mobile and desktop, now triggered once by IntersectionObserver and animated with compositor-friendly transforms; removed continuous scroll/resize listeners and the artificial sticky scroll segment.
+- Reduced heavy intro effects, blur and persistent `will-change` layers while preserving the visible door-opening moment.
+- Added one-shot section-sheet reveals across internal pages and the homepage, plus progressive native scroll-timeline parallax on editorial imagery with a restrained mobile range and reduced-motion fallback.
+- Rebuilt the homepage face-finder feature around a dedicated editorial portrait, controlled image height/crop and a compact responsive layout.
+- Replaced repeated editorial artwork with distinct local visuals across the journal cards; kept all product catalogue demo images intact.
+- Added regression checks for route scroll reset, one-shot motion, parallax fallbacks, responsive face-finder layout and unique article image assignments.
+
+## 4.6.45 — Fix desktop boutique caption, remove Journal intro and refine night navigation
+- Fixed the root cause of the homepage caption overflow: scroll updates now write only a vertical CSS variable and never overwrite horizontal positioning.
+- Constrained the desktop boutique caption to the safe left half of the viewport while keeping mobile centered.
+- Removed the redundant Journal masthead intro and its unused generic PageIntro copy.
+- Refined dark mode to midnight graphite, muted olive and champagne gold, with coordinated surfaces across navigation, cards and footer.
+- Increased Navbar typography for clearer reading in both themes and on mobile.
+
+
+## 4.6.46 — Keep boutique caption in frame and refine Journal, night theme and navigation
+
+- Fixed the homepage boutique entrance caption with a physical left-gutter anchor, viewport-bounded width and vertical-only scroll transform.
+- Removed the redundant editorial masthead from the Journal listing route.
+- Refined the dark palette to midnight graphite, muted olive and champagne gold, and increased navbar typography in both themes.
+
+## 4.6.50 — Desktop typography readability
+- Raised desktop navigation, editorial copy, product information, catalogue controls, journal metadata, account/dashboard, checkout, finder and virtual try-on typography to a clear role-based scale.
+- Kept desktop supporting labels at a readable 12px floor and primary body copy at 14–15px; retained only deliberately compact decorative counters at smaller sizes.
+- Scoped the changes to viewports from 901px upward so mobile and tablet typography remain unchanged.
+- Added regression coverage for desktop font-size floors and responsive scope.

@@ -11,7 +11,7 @@ const types = read('src/types/index.ts');
 const products = read('src/data/mock/products.ts');
 const brandsPage = read('src/app/[locale]/brands/page.tsx');
 const brandGrid = read('src/components/storefront/brand-collection-grid.tsx');
-const entry = read('src/components/storefront/eyewear-boutique-entry.tsx');
+const pageIntro = read('src/components/storefront/page-intro.tsx');
 const css = read('src/app/globals.css');
 const pkg = JSON.parse(read('package.json'));
 
@@ -64,40 +64,18 @@ test('page-size select is rendered after every category-specific select field', 
   assert.match(grid, /\[20, 50, 100, 150, 200\]/);
 });
 
-test('brands entrance reuses the category domed vitrine and displays a dedicated brand-house emblem', () => {
-  assert.match(entry, /function BrandSelectionArtwork/);
-  assert.match(entry, /eyewear-entry-vitrine-art--brands/);
-  assert.match(entry, /M72 500V276C72 120 190 35 360 35s288 85 288 241v224/);
-  assert.match(entry, /brand-portal-main/);
-  assert.match(entry, /brand-emblem-mark/);
-  assert.match(entry, /محبوب‌ترین برندها/);
-  assert.match(entry, /THE MOST LOVED BRANDS/);
-  assert.match(entry, /از نام‌های شناخته‌شده تا نگاه‌های تازه/);
-  assert.match(entry, /A CURATED WORLD OF OPTICAL BRANDS/);
-  assert.match(entry, /eyewear-entry-vitrine-label-top/);
-  assert.match(entry, /eyewear-entry-door-copy eyewear-entry-door-copy-left/);
-  assert.match(entry, /id=\{!isBrands && !isJournal && !isService \? titleId : undefined\}>NOORÉVA/);
-  assert.doesNotMatch(css, /eyewear-entry--brands \.eyewear-entry-brands-centre::before/);
-  assert.match(css, /eyewear-entry--brands \.eyewear-entry-vitrine-art--brands/);
-  assert.match(css, /eyewear-entry--brands \.brand-emblem-mark/);
-  assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?brand-emblem-mark/);
-  assert.match(entry, /برای دیدن برندهای منتخب، اسکرول کن/);
-  assert.match(entry, /SCROLL TO DISCOVER SELECTED BRANDS/);
-  assert.match(entry, /به مجموعه برندهای منتخب NOORÉVA خوش آمدی/);
-});
-test('brand cards use typographic wordmarks, staged reveal animation and URL pagination', () => {
-  assert.match(brandsPage, /pageSize = 6/);
-  assert.match(brandsPage, /resolvedSearchParams\.page/);
-  assert.match(brandsPage, /catalog-pagination brands-pagination/);
+test('brands page uses simple contextual copy and unique typographic brand cards', () => {
+  assert.match(brandsPage, /PageIntro locale=\{locale\} kind="brands"/);
+  assert.match(pageIntro, /امضای نام‌های ماندگار/);
   assert.match(brandGrid, /brand-card-wordmark/);
   assert.match(brandGrid, /brand\.logo \?/);
   assert.match(brandGrid, /brand-card-official-logo/);
-  assert.match(brandGrid, /IntersectionObserver/);
-  assert.match(css, /brand-grid\.is-revealed \.brand-card/);
-  assert.match(css, /brand-card:hover/);
+  assert.doesNotMatch(brandGrid, /IntersectionObserver|useEffect|useState/);
+  assert.match(css, /\.brand-card:hover/);
+  assert.match(css, /\.brand-card[\s\S]*?animation-timeline: view\(block\)/);
 });
 
 test('new brand and filter profile tests are included in check and package version is bumped', () => {
-  assert.equal(pkg.version, '4.6.33');
+  assert.equal(pkg.version, '4.6.50');
   assert.match(pkg.scripts.check, /tests\/\*\.test\.mjs/);
 });

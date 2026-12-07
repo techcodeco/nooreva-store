@@ -17,13 +17,16 @@ test('footer bottom padding is reduced while safe-area support remains', () => {
   assert.doesNotMatch(tail, /clamp\(96px, 11vh, 128px\)/);
 });
 
-test('inner-page intro stages use full viewport width without changing homepage entrance', () => {
-  assert.match(tail, /\.eyewear-entry\s*\{[^}]*width:\s*100vw;[^}]*max-width:\s*100vw;[^}]*margin-inline:\s*calc\(50% - 50vw\)/s);
-  assert.match(tail, /\.eyewear-entry \.eyewear-entry-stage\s*\{[^}]*width:\s*100%;[^}]*max-width:\s*none/s);
-  assert.match(tail, /@media \(max-width: 700px\)[\s\S]*?--entry-stage-height:\s*clamp\(340px, 64svh, 470px\)/);
-  assert.match(tail, /@media \(max-width: 390px\)[\s\S]*?--entry-stage-height:\s*clamp\(320px, 58svh, 410px\)/);
-  assert.doesNotMatch(tail, /\.cinematic-entrance|\.entrance-sticky-stage/);
-  assert.match(modernHome, /modern-storefront/);
+test('only homepage has cinematic doors; Journal starts directly with its content while other inner pages use PageIntro', async () => {
+  const homeEntrance = await read('../src/components/storefront/cinematic-entrance.tsx');
+  const pageIntro = await read('../src/components/storefront/page-intro.tsx');
+  assert.match(homeEntrance, /cinematic-entrance/);
+  assert.match(homeEntrance, /entrance-door-left/);
+  assert.match(homeEntrance, /entrance-door-right/);
+  assert.match(pageIntro, /page-intro/);
+  const journal = await read('../src/app/[locale]/journal/page.tsx');
+  assert.doesNotMatch(journal, /PageIntro|kind="journal"/);
+  assert.doesNotMatch(css, /\.eyewear-entry/);
 });
 
 test('selected-frame sticky panel lets wheel and touch scrolling continue through the page', () => {
@@ -34,24 +37,3 @@ test('selected-frame sticky panel lets wheel and touch scrolling continue throug
 });
 
 
-test('all inner-page doors below lg translate beyond the viewport and fade completely out', () => {
-  const doorFix = css.slice(css.lastIndexOf('/* NOORÉVA 4.6.18'));
-  assert.match(doorFix, /@media \(max-width: 1023\.98px\)/);
-  assert.match(doorFix, /\.eyewear-entry \.eyewear-entry-door\s*\{[^}]*opacity:\s*clamp\(0, calc\(\(1 - var\(--entry-progress\)\) \* 2\.5\), 1\)/s);
-  assert.match(doorFix, /eyewear-entry \.eyewear-entry-door-left\s*\{[^}]*translate3d\(calc\(var\(--entry-progress\) \* -112vw\)/s);
-  assert.match(doorFix, /eyewear-entry \.eyewear-entry-door-right\s*\{[^}]*translate3d\(calc\(var\(--entry-progress\) \* 112vw\)/s);
-  assert.match(doorFix, /rotateY\(calc\(var\(--entry-progress\) \* -78deg\)\)/);
-  assert.match(doorFix, /rotateY\(calc\(var\(--entry-progress\) \* 78deg\)\)/);
-  assert.match(doorFix, /pointer-events:\s*none/);
-});
-
-
-test('inner-page intro doors span the full viewport together below lg while homepage entry stays isolated', () => {
-  const mobileDoors = css.slice(css.lastIndexOf('/* NOORÉVA 4.6.19'));
-  assert.match(mobileDoors, /@media \(max-width: 1023\.98px\)/);
-  assert.match(mobileDoors, /\.eyewear-entry \.eyewear-entry-door\s*\{[^}]*width:\s*50%;/s);
-  assert.match(mobileDoors, /\.eyewear-entry \.eyewear-entry-door-left\s*\{[^}]*left:\s*0;[^}]*right:\s*auto;/s);
-  assert.match(mobileDoors, /\.eyewear-entry \.eyewear-entry-door-right\s*\{[^}]*right:\s*0;[^}]*left:\s*auto;/s);
-  assert.match(mobileDoors, /\.eyewear-entry \.eyewear-entry-door\s*\{[^}]*width:\s*50%;/s);
-  assert.doesNotMatch(mobileDoors, /\.cinematic-entrance|\.entrance-door/);
-});
