@@ -36,7 +36,7 @@ test('product gallery zoom targets an arbitrary cursor point and supports image 
 
 test('4.6.38 release metadata is synchronized', () => {
   const pkg = JSON.parse(read('package.json'));
-  assert.equal(pkg.version, '4.6.58');
+  assert.equal(pkg.version, '4.6.60');
   assert.match(read('CHANGELOG.md'), /## 4\.6\.36 — Compact purchase actions and header-safe Virtual Try-On/);
   assert.match(read('RELEASE-NOTES-4.6.36-FA.md'), /لبه پایینی واقعی هدر/);
 });

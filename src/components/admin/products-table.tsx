@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { Search, Plus, Pencil, Trash2, Eye, MessageSquare, Package, ExternalLink, Boxes, Save, X } from 'lucide-react';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
-import { productRemoved, productStatusChanged, productPatched, variantStockChanged, productSelectors } from '@/store/features/products/productsSlice';
+import { productRemoved, productStatusChanged, variantStockChanged, productSelectors } from '@/store/features/products/productsSlice';
 import { formatToman } from '@/lib/format';
 import type { Locale, Product } from '@/types';
 import { CustomSelect } from '@/components/ui/custom-select';
@@ -69,7 +69,7 @@ export function ProductsTable({ locale }: { locale: Locale }) {
               const totalStock = product.variants.reduce((total, variant) => total + variant.stock, 0);
               return <tr key={product.id}>
                 <td><div className="admin-product-cell"><div className="admin-product-thumb"><Image src={product.images[0]} alt={product.title[locale]} fill sizes="56px"/></div><div><strong>{product.title[locale]}</strong><small>{product.brandName} · {product.variants.length} {fa ? 'تنوع' : 'variants'}</small></div></div></td>
-                <td><input className="inline-edit-input" type="number" min="0" aria-label={fa ? 'قیمت به تومان' : 'Price in toman'} defaultValue={product.price} onBlur={(event) => { const value = Number(event.target.value); if (value >= 0 && value !== product.price) dispatch(productPatched({ id: product.id, changes: { price: value } })); }}/></td>
+                <td><div className="admin-product-price"><strong>{formatToman(product.price, locale)}</strong>{product.compareAtPrice && product.compareAtPrice > product.price && <s>{formatToman(product.compareAtPrice, locale)}</s>}</div></td>
                 <td><button className="stock-manage-button" onClick={() => openStockEditor(product)}><Boxes size={14}/><strong>{totalStock.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')}</strong><small>{fa ? 'مدیریت رنگ‌ها' : 'Manage variants'}</small></button></td>
                 <td><span className="table-stat"><Eye size={14}/>{product.views.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')}</span></td>
                 <td><span className="table-stat"><MessageSquare size={14}/>{product.comments}</span></td>

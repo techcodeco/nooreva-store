@@ -76,6 +76,6 @@ test('brands page uses simple contextual copy and unique typographic brand cards
 });
 
 test('new brand and filter profile tests are included in check and package version is bumped', () => {
-  assert.equal(pkg.version, '4.6.58');
+  assert.equal(pkg.version, '4.6.60');
   assert.match(pkg.scripts.check, /tests\/\*\.test\.mjs/);
 });

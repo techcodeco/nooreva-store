@@ -82,6 +82,6 @@ test('checkout payment choices use a compact text-only layout without decorative
 
 test('release version and notes match 4.6.38', () => {
   const pkg = JSON.parse(read('package.json'));
-  assert.equal(pkg.version, '4.6.58');
+  assert.equal(pkg.version, '4.6.60');
   assert.match(read('CHANGELOG.md'), /## 4\.6\.27/);
 });

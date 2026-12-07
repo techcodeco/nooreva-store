@@ -9,7 +9,7 @@ import {
   Images, Settings, ExternalLink, PanelRightClose, PanelRightOpen,
   Search, Bell, ChevronLeft, X, ShieldCheck
 } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 type AdminIcon = typeof LayoutDashboard;
 type NavItem = { href: string; fa: string; en: string; icon: AdminIcon };
@@ -58,9 +58,31 @@ export function AdminShell({ locale, children }: { locale: 'fa' | 'en'; children
       .sort((a, b) => b.href.length - a.href.length)[0] ?? all[0];
   }, [currentPath]);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileOpen(false);
+    };
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    const closeDrawerOnDesktop = () => {
+      if (window.innerWidth > 900) setMobileOpen(false);
+    };
+    window.addEventListener('resize', closeDrawerOnDesktop, { passive: true });
+    return () => window.removeEventListener('resize', closeDrawerOnDesktop);
+  }, []);
+
   return (
     <div className={`admin-shell ${collapsed ? 'sidebar-collapsed' : ''} ${mobileOpen ? 'mobile-sidebar-open' : ''}`}>
-      <aside className="admin-sidebar" aria-label={fa ? 'ناوبری مدیریت' : 'Admin navigation'}>
+      <aside id="admin-navigation" className="admin-sidebar" aria-label={fa ? 'ناوبری مدیریت' : 'Admin navigation'}>
         <Link href={`/${locale}/admin`} className="admin-brand" onClick={() => setMobileOpen(false)}>
           <span className="brand-word">N<span className="brand-glasses"><i/><i/></span>RÉVA</span>
           <small>ADMIN STUDIO</small>
@@ -90,11 +112,11 @@ export function AdminShell({ locale, children }: { locale: 'fa' | 'en'; children
           <div className="admin-version">NOORÉVA ADMIN · DEMO</div>
         </div>
       </aside>
-      {mobileOpen && <button className="admin-sidebar-backdrop" aria-label={fa ? 'بستن منو' : 'Close menu'} onClick={() => setMobileOpen(false)}><X size={20}/></button>}
+      {mobileOpen && <button type="button" className="admin-sidebar-backdrop" aria-label={fa ? 'بستن منو' : 'Close menu'} onClick={() => setMobileOpen(false)}><X size={20}/></button>}
       <div className="admin-main">
         <header className="admin-topbar">
-          <button className="icon-button mobile-admin-menu" onClick={() => setMobileOpen(!mobileOpen)} aria-label={fa ? 'باز کردن منو' : 'Toggle menu'}><PanelRightOpen size={18}/></button>
-          <button className="icon-button desktop-sidebar-toggle" onClick={() => setCollapsed((value) => !value)} aria-expanded={!collapsed} aria-label={collapsed ? (fa ? 'باز کردن نوار کناری' : 'Expand sidebar') : (fa ? 'جمع کردن نوار کناری' : 'Collapse sidebar')} title={collapsed ? (fa ? 'باز کردن نوار کناری' : 'Expand sidebar') : (fa ? 'جمع کردن نوار کناری' : 'Collapse sidebar')}>
+          <button type="button" className="icon-button mobile-admin-menu" onClick={() => setMobileOpen((open) => !open)} aria-controls="admin-navigation" aria-expanded={mobileOpen} aria-label={mobileOpen ? (fa ? 'بستن منو' : 'Close menu') : (fa ? 'باز کردن منو' : 'Open menu')}><PanelRightOpen size={18}/></button>
+          <button type="button" className="icon-button desktop-sidebar-toggle" onClick={() => setCollapsed((value) => !value)} aria-controls="admin-navigation" aria-expanded={!collapsed} aria-label={collapsed ? (fa ? 'باز کردن نوار کناری' : 'Expand sidebar') : (fa ? 'جمع کردن نوار کناری' : 'Collapse sidebar')} title={collapsed ? (fa ? 'باز کردن نوار کناری' : 'Expand sidebar') : (fa ? 'جمع کردن نوار کناری' : 'Collapse sidebar')}>
             {collapsed ? <PanelRightOpen size={18}/> : <PanelRightClose size={18}/>}
           </button>
           <div className="admin-breadcrumb">NOORÉVA <ChevronLeft size={14} className="admin-nav-current-indicator"/> <span>{fa ? activeItem.fa : activeItem.en}</span></div>

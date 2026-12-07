@@ -1,3 +1,18 @@
+## 4.6.60
+- Rebuilt the admin responsive shell for widths from 350px upward.
+- Replaced the broken tablet/mobile sidebar flow with a fixed, direction-aware drawer and full-screen backdrop.
+- Added Escape handling, body scroll locking, route/desktop-resize close behavior, and accessible menu state.
+- Kept sidebar labels visible on mobile even when the desktop collapsed state was active.
+- Reflowed the admin topbar and bounded dashboard, tables, dialogs and product editor to the viewport.
+
+## 4.6.59
+- تبدیل قیمت جدول محصولات به نمایش فقط‌خواندنی.
+- جایگزینی دو ورودی قیمت با قیمت اصلی و درصد تخفیف و محاسبهٔ خودکار قیمت نهایی.
+- نمایش زندهٔ قیمت اصلی، قیمت پس از تخفیف و صرفه‌جویی.
+- بازطراحی فرم افزودن/ویرایش محصول بر اساس دستهٔ عینک، لنز تماسی، لوازم جانبی و مراقبت از لنز.
+- حذف فیلدهای نامرتبط عینک/لنز از فرم لوازم جانبی و محدودکردن Virtual Try-On به عینک.
+- بهبود واکنش‌گرایی پنل مدیریت و فرم‌های محصول در موبایل، تبلت و دسکتاپ.
+
 ## 4.6.58
 - Added a dedicated administrator-management page above Customers in the admin navigation. Demo admins can be added, have access revoked/restored, and be searched/paginated; the owner account and the final active administrator are protected. Demo changes persist in browser localStorage and are clearly marked as frontend-only, not production authorization.
 - Added shared pagination controls below admin products, orders, customers, brands, categories, reviews, discount codes, journal/articles, and administrator lists. Search/filter changes reset to page one and lists clamp safely after deletions.

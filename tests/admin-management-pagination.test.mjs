@@ -67,7 +67,7 @@ test('dashboard chart supports hover and keyboard-focus tooltips with visitor va
 });
 
 test('release metadata is synchronized', async () => {
-  assert.equal(pkg.version, '4.6.58');
+  assert.equal(pkg.version, '4.6.60');
   assert.match(await read('../CHANGELOG.md'), /^## 4\.6\.58/m);
   assert.match(await read('../RELEASE-NOTES-4.6.58-FA.md'), /مدیریت ادمین‌ها/);
 });
