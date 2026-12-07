@@ -29,11 +29,14 @@ test('only homepage has cinematic doors; Journal starts directly with its conten
   assert.doesNotMatch(css, /\.eyewear-entry/);
 });
 
-test('selected-frame sticky panel lets wheel and touch scrolling continue through the page', () => {
+test('selected-frame panel remains sticky on desktop but returns to normal flow on mobile', () => {
   assert.match(tail, /\.wall-display-section \{ overflow:\s*visible !important; \}/);
   assert.match(tail, /\.wall-display-detail\s*\{[\s\S]*?position:\s*sticky !important;[\s\S]*?overflow:\s*visible !important;[\s\S]*?overscroll-behavior:\s*auto !important;/);
-  assert.match(tail, /max-height:\s*none !important;/);
-  assert.doesNotMatch(tail, /overscroll-behavior:\s*contain/);
+  const mobileFlow = tail.slice(tail.lastIndexOf('/* On phones, the selected-frame panel'));
+  assert.match(mobileFlow, /@media \(max-width: 700px\)[\s\S]*?\.wall-display-detail,[\s\S]*?position: relative !important;[\s\S]*?top: auto !important;[\s\S]*?grid-row: 2 !important;/);
+  assert.match(mobileFlow, /\.wall-display-architecture \{\s*grid-row: 1 !important;/);
+  assert.match(mobileFlow, /max-height: none !important;/);
+  assert.doesNotMatch(mobileFlow, /position: sticky !important/);
 });
 
 

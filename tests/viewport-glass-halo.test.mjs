@@ -23,15 +23,13 @@ test('the storefront renders a fixed bottom glass halo that lets content emerge 
   assert.match(css, /@media \(prefers-reduced-motion:reduce\)\s*\{[\s\S]*?\.viewport-glass-halo::after\s*\{\s*animation:none !important/);
 });
 
-test('stand detail sticky offset is measured from the real sticky header height', () => {
+test('header offset remains available for overlays without any stand-specific sticky layout', () => {
   assert.match(header, /const headerRef = useRef<HTMLElement \| null>\(null\)/);
   assert.match(header, /new ResizeObserver/);
   assert.match(header, /entry\.borderBoxSize/);
   assert.doesNotMatch(header, /getBoundingClientRect\(\)/);
   assert.match(header, /setProperty\('--noreva-sticky-header-height'/);
-  assert.match(css, /top:var\(--noreva-sticky-header-height, 76px\) !important/);
-  assert.match(css, /top:var\(--noreva-sticky-header-height, 63px\) !important/);
-  assert.doesNotMatch(css.slice(css.lastIndexOf('/* NOORÉVA 4.6.14')), /top:(?:94|72)px !important/);
+  assert.doesNotMatch(css, /wall-display-|interactive-stand|stands-collection/);
 });
 
 test('the bottom glass halo is narrower and less intrusive', () => {

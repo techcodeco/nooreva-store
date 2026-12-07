@@ -53,7 +53,7 @@ test('mobile boutique caption uses viewport gutters and no horizontal centering 
 test('homepage retains both feature panels and all links remain locale-aware', () => {
   assert.ok(home.includes('<FinderBanner locale={locale}/>'));
   assert.ok(home.includes('<JournalTeaser locale={locale}/>'));
-  assert.equal(pkg.version, '4.6.50');
+  assert.equal(pkg.version, '4.6.56');
   assert.match(notes, /سکشن «THE JOURNAL \/ 01» با همان ساختار بصری سکشن «راهنمای انتخاب فریم»/);
   assert.match(notes, /Intro بوتیک در موبایل با فاصلهٔ فیزیکی امن از دو لبهٔ viewport قرار می‌گیرد/);
 });

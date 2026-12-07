@@ -31,7 +31,7 @@ test('desktop retains the badge overlay position near the image upper corner', (
 });
 
 test('badge release version and documentation are synchronized', () => {
-  assert.equal(pkg.version, '4.6.50');
+  assert.equal(pkg.version, '4.6.56');
   assert.match(notes, /Badgeهای تخفیف، ارسال سریع و انتخاب نوروا از روی عکس محصول خارج شدند/);
   assert.match(notes, /در دسکتاپ موقعیت قبلی Badgeها روی گوشهٔ تصویر حفظ شده است/);
 });

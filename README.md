@@ -11,10 +11,9 @@ NOORÉVA is a lively, editorial eyewear storefront inspired by category-led opti
 - Persian (default, RTL) and English (LTR) routes through `next-intl`.
 - Eyewear, contact lenses, lens care and accessory catalogue pages.
 - Search, combined product filters, sorting, wishlist, compare, product detail galleries, product specifications and a demo shopping bag.
-- An on-demand 3D cylindrical eyewear display. Three.js / React Three Fiber is not requested until the user opens the stand.
 - Photo-based Virtual Try-On. Its camera and face-processing worker are activated only after the user opens Try-On.
 - Smart Eyewear Finder using MediaPipe Face Landmarker in a dedicated worker. The model is requested only after the user starts face analysis. The app processes camera frames in the browser and does not upload them to an application server.
-- On-demand virtual boutique scene with adaptive quality controls.
+- On-demand virtual boutique room with adaptive quality controls and a clean architectural interior.
 - Journal, FAQ, contact, login/register, account, compare, cart and checkout UI.
 - Demo admin modules for analytics, products, categories, brands, orders, users, discounts, reviews, media, FAQ, services, magazine and settings.
 - Local images and SVG packshots; the storefront does not hot-link Unsplash/Pexels images.

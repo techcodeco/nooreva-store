@@ -47,7 +47,6 @@ export function SiteHeader({ locale }: { locale: Locale }) {
     { href: '', fa: 'خانه', en: 'Home' },
     { href: '/eyewear', fa: 'فروشگاه', en: 'Shop' },
     { href: '/brands', fa: 'برندها', en: 'Brands' },
-    { href: '/stands', fa: 'استند منتخب', en: 'The stand' },
     { href: '/contact-lenses', fa: 'لنز تماسی', en: 'Contact lenses' },
     { href: '/journal', fa: 'مجله', en: 'Journal' },
   ];

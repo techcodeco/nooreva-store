@@ -24,10 +24,9 @@
 - [x] Profile/register gender preference stored in the current browser for Finder defaults
 - [x] Journal, FAQ, contact, services, privacy and terms routes
 
-## Cinematic stand and virtual experiences
-- [x] On-demand cylindrical 3D product stand; loaded only after the user opens it
-- [x] Stand drag/touch rotation, accessible rotation buttons, product selection and detail link
-- [x] Non-WebGL fallback for the product stand
+## Cinematic entrance and virtual experiences
+- [x] Homepage-only scroll-progress-driven double-door entrance with reduced-motion fallback
+- [x] On-demand virtual boutique 3D room with adaptive quality controls
 - [x] Virtual Store 3D room dynamically loaded only after entering
 - [x] Photo-based Virtual Try-On with separate front / left / right assets per variant
 - [x] Explicit camera activation; no Try-On worker/model on normal product-page load
@@ -35,7 +34,7 @@
 - [x] Local in-browser face-frame analysis and mock catalogue recommendations by face shape and audience
 - [ ] Camera permission / tracking QA on real Android, iOS and desktop browsers
 - [ ] Per-product and per-colour Try-On calibration for the real sellable catalogue
-- [ ] Full end-to-end visual QA of the Virtual Store and every 3D stand device profile
+- [ ] Full end-to-end visual QA of the Virtual Store across mobile, tablet and desktop device profiles
 
 ## Product admin and demo operations
 - [x] Bilingual product content fields; at least one language required for demo publish
@@ -53,7 +52,7 @@
 - [x] API-ready repository/service boundary and mock data separation
 - [x] Metadata, sitemap, robots and localized canonical/hreflang helpers
 - [x] Product JSON-LD foundation; admin/private pages noindex metadata
-- [x] Lazy/dynamic module boundaries for Stand, Try-On, Finder and Virtual Store
+- [x] Lazy/dynamic module boundaries for Try-On, Finder and Virtual Store
 - [x] No external stock-image URL in application source; local assets only
 - [x] Responsive styles for mobile, tablet, laptop and desktop; narrow-screen safeguards
 - [x] Viewport acceptance matrix from 351px to 1920px recorded

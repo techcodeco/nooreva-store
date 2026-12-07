@@ -8,7 +8,6 @@ const productGrid = await read('../src/components/storefront/product-grid.tsx');
 const brandGrid = await read('../src/components/storefront/brand-collection-grid.tsx');
 const css = await read('../src/app/globals.css');
 const journalExplorer = await read('../src/components/storefront/journal-explorer.tsx');
-const deferredStand = await read('../src/components/storefront/deferred-interactive-stand.tsx');
 
 test('hydration is deterministic: no imperative scroll-motion component mutates server markup', () => {
   assert.doesNotMatch(layout, /StorefrontScrollMotion|storefront-scroll-motion/);
@@ -53,16 +52,13 @@ test('the homepage door animation follows scroll with cached geometry and compos
 });
 
 
-test('below-the-fold interactive stand is code-split and requested only near the viewport', () => {
-  assert.match(modernHome, /DeferredInteractiveProductStand/);
-  assert.doesNotMatch(modernHome, /import \{ InteractiveProductStand \}/);
-  assert.match(deferredStand, /dynamic\(/);
-  assert.match(deferredStand, /IntersectionObserver/);
-  assert.match(deferredStand, /rootMargin: '520px 0px'/);
-  assert.match(css, /\.deferred-stand-shell[\s\S]*?min-height: 610px/);
+test('removed product stand contributes no homepage markup or deferred JavaScript', async () => {
+  assert.doesNotMatch(modernHome, /DeferredInteractiveProductStand|InteractiveProductStand|wall-display/);
+  assert.doesNotMatch(css, /wall-display-|stands-collection|deferred-stand|interactive-stand/);
 });
 
-test('shape progress animates with compositor transforms rather than width layout changes', () => {
-  assert.match(modernHome, /transform: `scaleX\(\$\{\(shapeIndex \+ 1\) \/ shapes\.length\}\)`/);
-  assert.match(css, /\.shape-progress span \{ width: 100% !important; transform-origin: right center; transition: transform \.28s ease;/);
+test('the obsolete hover-linked progress line below face-shape cards is removed', () => {
+  assert.doesNotMatch(modernHome, /shape-progress/);
+  assert.doesNotMatch(css, /\.shape-progress(?:\s|\{|:)/);
+  assert.match(modernHome, /onMouseEnter=\{\(\) => setShapeIndex\(index\)\}/);
 });

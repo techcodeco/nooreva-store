@@ -9,7 +9,6 @@ import {
 } from 'lucide-react';
 import type { Product } from '@/types';
 import { ProductCard } from './product-card';
-import { DeferredInteractiveProductStand } from './deferred-interactive-stand';
 import { FinderBanner, JournalTeaser } from './sections';
 
 type Locale = 'fa' | 'en';
@@ -150,11 +149,10 @@ export function ModernHome({ locale, products }: { locale: Locale; products: Pro
             <div className="shape-arrows"><button onClick={() => setShapeIndex((v) => (v - 1 + shapes.length) % shapes.length)} aria-label={fa ? 'فرم قبلی' : 'Previous shape'}><ChevronRight size={19}/></button><button onClick={() => setShapeIndex((v) => (v + 1) % shapes.length)} aria-label={fa ? 'فرم بعدی' : 'Next shape'}><ChevronLeft size={19}/></button></div>
           </div>
           <div className="shape-stage">
-            {shapes.map((shape, index) => <Link key={shape.type} href={`/${locale}/eyewear?frame=${encodeURIComponent(shape.en)}`} className={`shape-tile ${shape.type} ${index === shapeIndex ? 'is-current' : ''}`} style={{ '--shape-order': index } as CSSProperties & { '--shape-order': number }} onMouseEnter={() => setShapeIndex(index)}>
+            {shapes.map((shape, index) => <Link key={shape.type} href={`/${locale}/eyewear?frame=${encodeURIComponent(shape.en)}`} className={`shape-tile ${shape.type} ${index === shapeIndex ? 'is-current' : ''}`} onMouseEnter={() => setShapeIndex(index)}>
               <span className="shape-tile-index">0{index + 1}</span><FrameSilhouette type={shape.type} /><strong>{fa ? shape.fa : shape.en}</strong><small>{shape.hint}</small><span className="shape-tile-arrow"><ArrowUpLeft size={17}/></span>
             </Link>)}
           </div>
-          <div className="shape-progress"><span style={{ transform: `scaleX(${(shapeIndex + 1) / shapes.length})` }}/></div>
         </section>
 
         <section className="products-edit section-wrap" data-reveal>
@@ -164,8 +162,6 @@ export function ModernHome({ locale, products }: { locale: Locale; products: Pro
           </div>
           <div className="product-grid modern-product-grid">{shownProducts.map((product, index) => <div className="modern-product-entry" key={`${activeTab}-${product.id}`} style={{ "--product-order": index } as CSSProperties & { "--product-order": number }}><ProductCard product={product} locale={locale}/></div>)}</div>
         </section>
-
-        <DeferredInteractiveProductStand locale={locale} products={eyewear.filter((p) => p.featured).slice(0, 6)}/>
 
         <section className="lens-feature-section section-wrap" data-reveal>
           <div className="modern-section-heading"><div><span className="modern-kicker"><i/> {fa ? 'انتخاب دقیق‌تر' : 'DETAILS THAT MATTER'}</span><h2>{fa ? 'جزئیات عدسی را بشناس' : 'Get to know your lenses'}</h2><p>{fa ? 'فقط فریم مهم نیست؛ ویژگی عدسی تجربه دید تو را می‌سازد.' : 'The right lenses make the difference between looking good and seeing well.'}</p></div><Link href={`/${locale}/eyewear`} className="modern-arrow-link">{fa ? 'راهنمای عدسی' : 'Lens guide'} <ArrowUpLeft size={17}/></Link></div>

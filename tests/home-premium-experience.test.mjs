@@ -4,7 +4,6 @@ import { readFile } from 'node:fs/promises';
 
 const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
 const home = await read('../src/components/storefront/modern-home.tsx');
-const stand = await read('../src/components/features/interactive-product-stand.tsx');
 const css = await read('../src/app/globals.css');
 
 test('quick discovery hover remains high-contrast in the final dark palette', () => {
@@ -29,41 +28,11 @@ test('featured products keep a lightweight CSS scroll reveal with stable filteri
   assert.match(css, /prefers-reduced-motion: reduce[\s\S]*?\.modern-product-entry[\s\S]*?animation: none !important/);
 });
 
-test('stand navigation is grouped above the selected-frame content', () => {
-  const head = stand.indexOf('className="wall-display-detail-head"');
-  const controls = stand.indexOf('className="wall-display-controls"');
-  const image = stand.indexOf('className="wall-display-detail-image"');
-  assert.ok(head >= 0 && controls > head && image > controls, 'navigation must precede selected-frame image');
-  assert.equal((stand.match(/className="wall-display-controls"/g) ?? []).length, 1, 'there must be one control group');
-});
-
-test('stand is constrained and the detail panel never overlays its clickable frame grid', () => {
-  assert.match(css, /\.wall-display-section\s*\{[\s\S]*?width:\s*min\(1480px, calc\(100% - 48px\)\)/);
-  const hitAreaFix = css.slice(css.lastIndexOf('/* NOORÉVA 4.6.8 —'));
-  assert.match(hitAreaFix, /\.wall-display-detail\s*\{[\s\S]*?position:\s*relative !important[\s\S]*?top:\s*auto !important/);
-  assert.match(hitAreaFix, /\.wall-display-room\s*\{[\s\S]*?isolation:\s*isolate[\s\S]*?perspective:\s*none !important/);
-});
-
-test('four featured frames occupy one balanced row and six remain a three-column display', () => {
-  assert.match(stand, /className=\"wall-display-bays\" data-count=\{items\.length\}/);
-  assert.match(css, /\.wall-display-bays\[data-count=\"4\"\] \{ grid-template-columns: repeat\(4, minmax\(0, 1fr\)\); \}/);
-  assert.match(css, /@media \(max-width: 1100px\)[\s\S]*?\.wall-display-bays,\s*\.wall-display-bays\[data-count=\"4\"\] \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\); \}/);
-});
-
-test('stand selection uses flat pointer-safe card geometry instead of perspective hit areas', () => {
-  const hitAreaFix = css.slice(css.lastIndexOf('/* NOORÉVA 4.6.8 —'));
-  assert.match(hitAreaFix, /perspective: none !important/);
-  assert.match(hitAreaFix, /transform-style: flat !important/);
-  assert.match(hitAreaFix, /backface-visibility: visible !important/);
-  assert.match(hitAreaFix, /pointer-events: auto !important/);
-  assert.match(hitAreaFix, /wall-display-bay:hover[\s\S]*?translateY\(-3px\) scale\(1\.008\)/);
-  assert.match(hitAreaFix, /prefers-reduced-motion: reduce[\s\S]*?wall-display-bay:hover[\s\S]*?transform: none !important/);
-});
-
-test('stand footnote uses customer-facing language rather than implementation details', () => {
-  assert.match(stand, /هر فریم، با دقت انتخاب شده تا جزئیاتش را از نزدیک کشف کنی/);
-  assert.match(stand, /A considered selection, made to be explored up close/);
-  assert.doesNotMatch(stand, /heavy 3D scene|بارگذاری صحنه سه‌بعدی سنگین/);
+test('the removed signature stand is absent from the homepage and its styles', async () => {
+  assert.doesNotMatch(home, /DeferredInteractiveProductStand|InteractiveProductStand|wall-display-section/);
+  assert.doesNotMatch(css, /wall-display-|stands-collection|deferred-stand|interactive-stand/);
+  const header = await read('../src/components/layout/site-header.tsx');
+  assert.doesNotMatch(header, /href: '\/stands'|استند منتخب|The stand/);
 });
 
 test('featured products avoid layered 3D transforms that increase paint and compositing work', () => {

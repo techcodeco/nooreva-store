@@ -1,21 +1,11 @@
-# Build status — 4.6.48
+# Build status — 4.6.56
 
-- Rebuilt the homepage Journal feature with the same responsive `face-guide` editorial panel structure as the face-finder feature; Journal-specific image, copy, details and CTA are retained.
-- Removed obsolete one-off `.journal-teaser` CSS after the two homepage features began sharing the same component styling.
-- Moved the seasonal hero note inward from the image edge on desktop and mobile so it remains fully visible.
-- Anchored the homepage mobile entrance caption with physical viewport gutters and safe-area-aware spacing; the text no longer relies on a horizontal half-width transform.
-- Preserved the homepage-only scroll-driven double doors, desktop caption behavior and reduced-motion handling.
+- Source: NOORÉVA 4.6.55 project.
+- Desktop Navbar spacing is slightly wider between links, with a more comfortable gap between the wordmark and the navigation group; the 901–1220px range uses its own fluid scale.
+- Horizontal navigation and the existing hamburger breakpoint (at or below 900px) are unchanged.
+- Removed the face-shape progress rail from the homepage section, including its markup, all CSS rules and the inline scale transform; hover no longer draws a line beneath the frame options.
+- Existing current-frame highlighting, arrows, theme colors and card navigation are preserved.
+- Automated tests and local asset validation are executed before packaging.
+- Next.js production build and live browser visual QA are not performed in this runtime.
 
-## Validation
-
-- `npm run check`: 215/215 automated tests passed; local-asset check passed (18 required assets present, no remote stock-image URLs in 115 source files).
-- TypeScript/TSX syntax check: passed for the three affected storefront components.
-- CSS parser: passed for 3,038 top-level rules.
-- Full Next.js production build and visual browser test: not run because project dependencies are not installed in this environment.
-
-## 4.6.50 — Desktop typography readability
-- Automated suite: 223/223 passed (`npm run check`).
-- Local asset check: 18 required assets present; no remote stock-image URLs found in 115 source files.
-- PostCSS parser successfully parsed `src/app/globals.css`.
-- Desktop type scale is scoped to viewports >= 901px; mobile/tablet rules remain unchanged.
-- Next.js production build and browser visual QA were not run in this environment (Next.js CLI/dependencies are not installed locally).
+Validation result: `npm run check` passed (225/225 automated tests); local asset validation passed (18 required assets present, no remote stock-image URLs in 112 source files); PostCSS parsing of `src/app/globals.css` passed; TypeScript transpile syntax check of `modern-home.tsx` passed. Next.js production build and live browser visual QA were not run in this runtime.

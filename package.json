@@ -1,6 +1,6 @@
 {
   "name": "noreva-store",
-  "version": "4.6.50",
+  "version": "4.6.56",
   "private": true,
   "scripts": {
     "dev": "node ./node_modules/next/dist/bin/next dev",
@@ -37,8 +37,7 @@
     "test:accessories-entry": "node --test tests/accessories-boutique-entry.test.mjs",
     "test:category-url-pagination": "node --test tests/category-url-pagination.test.mjs",
     "test:catalog-limit-brand-nav": "node --test tests/catalog-limit-brand-nav.test.mjs",
-    "test:brands-and-filter-profiles": "node --test tests/brands-and-category-filter-profiles.test.mjs",
-    "test:stands-replay-experience": "node --test tests/stands-replay-experience.test.mjs"
+    "test:brands-and-filter-profiles": "node --test tests/brands-and-category-filter-profiles.test.mjs"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "1.2.3",

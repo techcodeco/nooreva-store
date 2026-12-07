@@ -5,7 +5,8 @@ const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
 const css = await read('../src/app/globals.css');
 const packageJson = JSON.parse(await read('../package.json'));
 const changelog = await read('../CHANGELOG.md');
-const releaseNotes = await read('../RELEASE-NOTES-4.6.49-FA.md');
+const releaseNotes = await read('../RELEASE-NOTES-4.6.53-FA.md');
+const editorialNotes = await read('../RELEASE-NOTES-4.6.48-FA.md');
 
 test('old inner-page door selectors are removed while simple intro styles remain', () => {
   assert.doesNotMatch(css, /\.eyewear-entry/);
@@ -25,11 +26,13 @@ test('homepage doors remain isolated and Journal skips its redundant intro', asy
 });
 
 test('version and release notes are synchronized', () => {
-  assert.equal(packageJson.version, '4.6.50');
-  assert.match(changelog, /^## 4\.6\.49 — Mobile product badge placement/m);
-  assert.match(releaseNotes, /سکشن «THE JOURNAL \/ 01» با همان ساختار بصری سکشن «راهنمای انتخاب فریم»/);
-  assert.match(releaseNotes, /برچسب «فصل تازه، نگاه تازه»/);
-  assert.match(releaseNotes, /Intro بوتیک در موبایل با فاصلهٔ فیزیکی امن از دو لبهٔ viewport قرار می‌گیرد/);
+  assert.equal(packageJson.version, '4.6.56');
+  assert.match(changelog, /## 4\.6\.49 — Mobile product badge placement/);
+  assert.match(editorialNotes, /سکشن «THE JOURNAL \/ 01» با همان ساختار بصری سکشن «راهنمای انتخاب فریم»/);
+  assert.match(editorialNotes, /برچسب «فصل تازه، نگاه تازه»/);
+  assert.match(editorialNotes, /Intro بوتیک در موبایل با فاصلهٔ فیزیکی امن از دو لبهٔ viewport قرار می‌گیرد/);
+  assert.match(releaseNotes, /منوی افقی کامل در تمام عرض‌های بزرگ‌تر از ۹۰۰ پیکسل/);
+  assert.match(releaseNotes, /پایه‌های سه‌بعدی از صحنهٔ Virtual Store نیز برداشته شدند/);
 });
 
 
@@ -38,7 +41,7 @@ test('all public inner routes use the simple PageIntro and only the homepage mou
     '../src/app/[locale]/eyewear/page.tsx', '../src/app/[locale]/accessories/page.tsx',
     '../src/app/[locale]/contact-lenses/page.tsx', '../src/app/[locale]/brands/page.tsx',
     '../src/app/[locale]/services/page.tsx',
-    '../src/app/[locale]/stands/page.tsx', '../src/app/[locale]/faq/page.tsx',
+    '../src/app/[locale]/faq/page.tsx',
     '../src/app/[locale]/lens-care/page.tsx', '../src/app/[locale]/contact/page.tsx',
     '../src/app/[locale]/compare/page.tsx', '../src/app/[locale]/privacy/page.tsx',
     '../src/app/[locale]/terms/page.tsx', '../src/app/[locale]/virtual-store/page.tsx'

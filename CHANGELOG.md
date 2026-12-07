@@ -1,3 +1,29 @@
+## 4.6.56
+- Slightly widened spacing between desktop navigation links and increased the gap between the brand and navigation group without changing the horizontal layout or hamburger breakpoint.
+- Removed the hover-linked progress line below the five face-shape cards, including its obsolete markup, all CSS rules and inline transform.
+- Added regression coverage for the updated navigation scale and progress-line removal.
+
+## 4.6.55 — Refined navbar grouping and frame-card hover
+- Grouped desktop navigation links beside the NOORÉVA wordmark instead of distributing them across the full header width.
+- Added balanced internal gutters for the brand and the language/theme/action controls; the action group remains inset from the viewport edge.
+- Increased nav link and “Find my frame” button sizing with fluid `rem`/`clamp()` values, retaining the horizontal desktop menu and the mobile hamburger breakpoint.
+- Locked the finder CTA foreground/background contrast for hover, focus and active states in both themes.
+- Removed pseudo-element and silhouette hover motion from the face-shape frame cards so no decorative line/sweep crosses the frame artwork.
+
+## 4.6.54 — Compact grouped desktop navigation
+- Restored a compact centered group of desktop navigation links; removed the excessive visual spacing created by `justify-content: space-between`.
+- Tuned link gaps, finder CTA, header gutters and action controls to keep the nav visually close to its earlier balanced layout.
+- Added a dedicated 901–1220px fluid type/spacing scale using `rem` and `clamp()` so labels remain readable without colliding or switching to the hamburger menu.
+- Kept the hamburger menu limited to widths at or below 900px and preserved the removed stand feature state.
+- Added regression assertions for compact link grouping and responsive sizing.
+
+## 4.6.53 — Fluid desktop navigation and complete stand-feature removal
+- Restored the full horizontal navbar for all desktop widths above 900px; retained the hamburger menu only through 900px.
+- Replaced conflicting tablet breakpoint rules with one fluid `rem` / `clamp()` layout for navigation labels, gaps, brand, finder CTA and action icons.
+- Removed the stand page, menu/footer links, homepage module, interactive components, stand-specific CSS and 3D pedestals from the Virtual Store scene.
+- Kept the Virtual Store experience and the homepage cinematic doors intact.
+- Updated regression tests and product documentation.
+
 ## 4.6.49 — Mobile product badge placement
 - Moved discount, fast-shipping and featured-product badges out of the product image area on mobile; they now render in a compact responsive row between the image and product details.
 - Preserved the existing image-overlay placement on desktop.
@@ -144,6 +170,12 @@
 - جداسازی بصری بخش نقشه از فیلد نشانی و افزایش فاصلهٔ دکمهٔ «موقعیت من» از فرم آدرس.
 
 # Changelog
+
+## 4.6.51 — Responsive tablet navigation and mobile stand flow
+- Switch the storefront header to an accessible menu between 901px and 1220px; use a fluid, smaller desktop link scale above 1220px.
+- Remove sticky positioning from the selected-frame panel on mobile and restore natural document flow below the stand display.
+- Keep the desktop sticky selected-frame detail panel unchanged.
+
 
 ## 4.6.24
 - Added a localized cinematic double-door introduction to the customer dashboard route, reusing the shared inner-page entrance architecture with a personal-client emblem and dashboard-specific copy.

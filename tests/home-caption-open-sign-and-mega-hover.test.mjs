@@ -32,7 +32,7 @@ test('frame guide card keeps readable colors in normal, hover, focus and active 
 });
 
 test('package version and release notes are synchronized', () => {
-  assert.equal(pkg.version, '4.6.50');
+  assert.equal(pkg.version, '4.6.56');
   assert.match(notes, /Intro بوتیک در موبایل/);
   assert.match(notes, /حاشیهٔ امن دستگاه/);
 });

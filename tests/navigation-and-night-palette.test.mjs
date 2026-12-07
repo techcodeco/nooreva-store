@@ -18,7 +18,7 @@ test('dark theme uses the final graphite, olive and champagne palette', () => {
   assert.match(tokens, /--gold:\s*#c8a56e/);
   assert.match(theme, /\.dark \.modern-header\s*\{/);
   assert.match(theme, /\.dark \.face-guide\s*\{/);
-  assert.match(theme, /\.dark \.wall-display-section\s*\{/);
+  assert.doesNotMatch(theme, /wall-display|interactive-stand/);
 });
 
 test('desktop and mobile navigation labels use readable type sizes', () => {
@@ -35,5 +35,5 @@ test('Journal route has no redundant masthead and the unused journal PageIntro c
 });
 
 test('release version is synchronized', () => {
-  assert.equal(pkg.version, '4.6.50');
+  assert.equal(pkg.version, '4.6.56');
 });

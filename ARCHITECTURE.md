@@ -50,8 +50,7 @@ Domain service / repository contract
 
 ## On-demand feature loading
 
-- The cylindrical product stand's Three.js / React Three Fiber scene is a dynamic import and is rendered only after the user opens the stand. A non-WebGL fallback remains available.
-- The Virtual Store 3D scene is separate from the initial storefront bundle and loads only after entering that experience.
+- The Virtual Store 3D room is separate from the initial storefront bundle and loads only after entering that experience; its architectural scene uses a clean, uncluttered room without product-display pedestals.
 - Virtual Try-On imports its modal and renderer after a product-level Try-On action. Only then does it ask for camera permission, create its worker and initialize MediaPipe/WASM.
 - Smart Eyewear Finder creates a dedicated MediaPipe worker only after the user chooses a shopping preference and explicitly starts camera analysis. Its model is requested at that time, not during normal site navigation.
 - MediaPipe's generated WASM loader is fetched as text and passed through a Blob URL; the binary is served from the same-origin `/wasm` directory copied by `predev` / `prebuild`.

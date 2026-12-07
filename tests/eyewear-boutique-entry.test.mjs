@@ -5,7 +5,7 @@ import { readFileSync, existsSync } from 'node:fs';
 const read = (file) => readFileSync(file, 'utf8');
 const intro = read('src/components/storefront/page-intro.tsx');
 const css = read('src/app/globals.css');
-const pages = ['eyewear','accessories','contact-lenses','brands','services','stands'];
+const pages = ['eyewear','accessories','contact-lenses','brands','services'];
 
 test('all inner collection pages except the intentionally intro-free Journal use the simple PageIntro, not door scenes', () => {
   for (const page of pages) {

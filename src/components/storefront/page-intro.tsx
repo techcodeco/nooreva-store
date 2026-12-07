@@ -6,7 +6,6 @@ export type PageIntroKind =
   | 'accessories'
   | 'brands'
   | 'services'
-  | 'stands'
   | 'faq'
   | 'lens-care'
   | 'contact'
@@ -39,10 +38,6 @@ const pageCopy: Record<PageIntroKind, LocalizedCopy> = {
   services: {
     fa: { eyebrow: 'NOORÉVA / PERSONAL GUIDANCE', title: 'همراهی در مسیر انتخاب', description: 'از شناخت فرم فریم تا پیش‌نمایش و مشاوره؛ راه‌هایی برای انتخابی آگاهانه‌تر.', quote: 'انتخاب بهتر، با پرسیدن سؤال درست آغاز می‌شود.' },
     en: { eyebrow: 'NOORÉVA / PERSONAL GUIDANCE', title: 'Thoughtful guidance at every step', description: 'From frame guidance to visual previews and personal shopping, find the support that fits.', quote: 'A better choice begins with the right question.' }
-  },
-  stands: {
-    fa: { eyebrow: 'NOORÉVA / SIGNATURE DISPLAY', title: 'ویترینی از انتخاب‌های نوروا', description: 'فریم‌های منتخب را در ویترینی متفاوت ببین و جزئیات هرکدام را از نزدیک کشف کن.', quote: 'گاهی برای پیدا کردن انتخاب خودت، کافی‌ست از زاویه‌ای تازه نگاه کنی.' },
-    en: { eyebrow: 'NOORÉVA / SIGNATURE DISPLAY', title: 'A display of considered choices', description: 'Explore selected frames in a different setting and take a closer look at every detail.', quote: 'Sometimes finding your choice begins with seeing things from a new angle.' }
   },
   faq: {
     fa: { eyebrow: 'NOORÉVA / CLIENT CARE', title: 'پاسخ‌هایی برای انتخابی آسوده', description: 'پاسخ پرسش‌های رایج دربارهٔ محصولات، سفارش و تجربهٔ خرید در نوروا.', quote: 'آرامش در انتخاب، از دانستن جزئیات آغاز می‌شود.' },
