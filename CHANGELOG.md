@@ -1,3 +1,8 @@
+## 4.6.71 — Login remember-me control refinement
+- Kept the Persian and English remember-me labels on a single line in the login form, with wrapping handled by the surrounding row instead of splitting the label text.
+- Replaced the oversized browser checkbox with a compact 16px custom checkbox, including themed checked and keyboard-focus states.
+- Preserved the existing remember-me interaction; this is a presentation-only refinement.
+
 ## 4.6.64 — Product status workflow and analytics chart granularity
 - Restyled the product table status control as a compact order-style coloured pill: green for published, blue for draft and red for out of stock. Selecting a different value now requires an explicit confirmation before the status is committed.
 - Added the same confirmed status control to the product editor; the selected status is included when the product changes are saved.
@@ -422,3 +427,36 @@
 - Added a consistent 152px minimum width to product status dropdown menus in both the products table and product editor, preventing longer status labels from overflowing narrow triggers.
 - Aligned wider dropdown menus to the trigger's right edge in RTL and left edge in LTR, while clamping them inside the viewport.
 - Added regression coverage for table/editor status menu sizing and RTL alignment.
+
+## 4.6.66 — Remove stale Stands route artifacts
+- Added an idempotent pre-dev/pre-build cleanup script that removes the retired localized and unlocalized Stands route folders, plus stale generated Next.js route artifacts. This prevents old files from surviving ZIP extraction over an existing Windows project directory and triggering a stale `PageIntroKind` type error.
+- Kept `PageIntroKind` free of a `stands` member; no retired Stands page or navigation was restored.
+- Added regression coverage for cleanup behavior and release version synchronization.
+
+
+## 4.6.67 — Remove stale Next.js dev route validators
+- Extended the retired Stands cleanup to remove `.next/dev/types` before dev/build starts. This clears the generated `validator.ts` from a previous development session, which can continue importing the deleted `/stands` route and fail the production TypeScript check on Windows.
+- Added regression coverage that creates a stale `.next/dev/types/validator.ts` fixture and verifies the cleanup removes it together with other retired route artifacts.
+
+## 4.6.68 — Admin profile, sign-out and mobile homepage refinements
+- Added an admin-sidebar sign-out action that clears the demo admin session keys and returns to the storefront; linked the admin identity card and topbar avatar to a dedicated profile page.
+- Added an admin profile page with locally saved account details, a security section with current/new/confirm password fields, validation and a password-recovery link. Added a dedicated localized forgot-password route; password changes and email delivery remain demo-only until authentication is connected.
+- Reworked the homepage “Shop by shape” stage for mobile into a two-column, non-scrollable grid, with the fifth frame centered on the final row.
+- Centered the homepage “Find frames for my face shape” action in the “I am looking for” section and changed the remaining mobile discovery chips to a two-column, non-scrolling grid.
+- Restored the NOORÉVA loading wordmark as a staggered letter animation with a reduced-motion fallback.
+- Added regression coverage for admin profile navigation, sign-out, security fields, recovery route, mobile homepage layout and loading animation.
+
+## 4.6.69 — Admin account menus, notification centre and customer security
+- Replaced the admin topbar avatar link with an accessible profile dropdown containing Profile, Go to Storefront and Sign out actions.
+- Added one shared sign-out confirmation dialog for both the sidebar action and the profile dropdown; demo session keys are cleared only after confirmation.
+- Added a notification dropdown to the admin navbar with unread count, recent alert previews and mark-all-read action.
+- Added a dedicated admin notification centre in the sidebar with all/unread/read filters, per-item read-state controls, deletion and bulk actions; demo notification state is synchronized through local storage and a same-tab event.
+- Added the same three-field account-security form and password-recovery link to the customer dashboard's Account Details section. Passwords are validated locally and never persisted; actual changes remain dependent on a connected authentication backend.
+- Added regression coverage for both admin menus, logout confirmation, notification management and customer account security.
+
+
+## 4.6.70 — Confirm customer dashboard sign-out
+- Replaced the customer dashboard's immediate sign-out link with a confirmation action.
+- Added an accessible, localized confirmation dialog matching the admin sign-out treatment; cancel, backdrop click and Escape keep the customer on the dashboard.
+- Redirects to the localized login route only after explicit confirmation.
+- Added regression coverage for customer sign-out confirmation and synchronized release metadata.

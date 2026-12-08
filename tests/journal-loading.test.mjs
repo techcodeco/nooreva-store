@@ -29,10 +29,11 @@ test('locale routes and journal have App Router streaming loading boundaries', (
   assert.match(journalLoading, /RouteLoadingEmblem/);
   assert.doesNotMatch(generalLoading, /NOORÉVA|PLEASE WAIT/i);
   assert.match(loadingEmblem, /route-loading-word/);
-  assert.match(loadingEmblem, /NOORÉVA/);
-  assert.doesNotMatch(loadingEmblem, /Array\.from|route-loading-letter/);
+  assert.ok(loadingEmblem.includes("const letters = ['N', 'O', 'O', 'R', 'É', 'V', 'A']"));
+  assert.match(loadingEmblem, /route-loading-letter/);
   assert.match(css, /\.route-stream-loading > \.route-loading-emblem[\s\S]*?position: relative/);
-  assert.doesNotMatch(css, /@keyframes route-loading-letter-float|@keyframes noreva-skeleton-flow/);
+  assert.match(css, /@keyframes route-loading-letter-arrive/);
+  assert.match(css, /route-loading-letter \{ animation: none !important/);
   assert.match(css, /route-loading-track-sweep/);
   assert.match(css, /\.journal-route-loading/);
 });

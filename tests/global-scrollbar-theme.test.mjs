@@ -21,7 +21,7 @@ test('all scrollable elements use the shared NOORÉVA scrollbar palette', () => 
 
 test('release version is current while historical scrollbar releases remain documented', () => {
   const pkg = JSON.parse(read('package.json'));
-  assert.equal(pkg.version, '4.6.65');
+  assert.equal(pkg.version, '4.6.71');
   assert.match(read('CHANGELOG.md'), /## 4\.6\.34 — Product favorites and focal-point zoom/);
   assert.match(read('RELEASE-NOTES-4.6.36-FA.md'), /علاقه‌مندی/);
 });

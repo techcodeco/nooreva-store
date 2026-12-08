@@ -123,8 +123,8 @@ export function ModernHome({ locale, products }: { locale: Locale; products: Pro
             <Link href={`/${locale}/eyewear?feature=Polarized`}>{fa ? 'عدسی پلاریزه' : 'Polarized lenses'} <i>↗</i></Link>
             <Link href={`/${locale}/eyewear?feature=Photochromic`}>{fa ? 'فوتوکرومیک' : 'Photochromic'} <i>↗</i></Link>
             <Link href={`/${locale}/accessories`}>{fa ? 'اکسسوری' : 'Accessories'} <i>↗</i></Link>
-            <Link href={`/${locale}/find-your-frame`}>{fa ? 'پیشنهاد برای فرم صورتم' : 'For my face shape'} <i>↗</i></Link>
           </div>
+          <Link href={`/${locale}/find-your-frame`} className="quick-discovery-face-link">{fa ? 'پیشنهاد برای فرم صورتم' : 'Find frames for my face shape'} <i>↗</i></Link>
         </section>
 
         <section className="category-explorer section-wrap" data-reveal>

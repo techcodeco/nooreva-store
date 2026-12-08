@@ -26,7 +26,7 @@ test('homepage doors remain isolated and Journal skips its redundant intro', asy
 });
 
 test('version and release notes are synchronized', () => {
-  assert.equal(packageJson.version, '4.6.65');
+  assert.equal(packageJson.version, '4.6.71');
   assert.match(changelog, /## 4\.6\.49 — Mobile product badge placement/);
   assert.match(editorialNotes, /سکشن «THE JOURNAL \/ 01» با همان ساختار بصری سکشن «راهنمای انتخاب فریم»/);
   assert.match(editorialNotes, /برچسب «فصل تازه، نگاه تازه»/);

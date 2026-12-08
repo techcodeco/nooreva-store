@@ -50,6 +50,6 @@ test('category pages use a simple intro and do not render old door markup', () =
 });
 
 test('category pagination regression test is part of the project check command', () => {
-  assert.match(pkg.version, /^4\.6\.65$/);
+  assert.match(pkg.version, /^4\.6\.71$/);
   assert.match(pkg.scripts.check, /tests\/\*\.test\.mjs/);
 });

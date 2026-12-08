@@ -91,6 +91,6 @@ test('Explore page is removed, hidden from sitemap and legacy routes redirect to
 });
 
 test('new regression suite is included in the project check command', () => {
-  assert.equal(pkg.version, '4.6.65');
+  assert.equal(pkg.version, '4.6.71');
   assert.match(pkg.scripts.check, /tests\/\*\.test\.mjs/);
 });

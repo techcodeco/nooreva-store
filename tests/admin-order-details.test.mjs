@@ -118,6 +118,6 @@ test('order details reflow to one column and keep line-item table scroll contain
 });
 
 test('release metadata records the order management experience', () => {
-  assert.equal(pkg.version, '4.6.65');
+  assert.equal(pkg.version, '4.6.71');
   assert.match(changelog, /^## 4\.6\.64/m);
 });

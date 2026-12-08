@@ -35,5 +35,5 @@ test('Journal route has no redundant masthead and the unused journal PageIntro c
 });
 
 test('release version is synchronized', () => {
-  assert.equal(pkg.version, '4.6.65');
+  assert.equal(pkg.version, '4.6.71');
 });

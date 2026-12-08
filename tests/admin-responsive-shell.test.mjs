@@ -55,7 +55,7 @@ test('admin content, tables, dialogs and product editor remain bounded from 350p
 });
 
 test('release metadata is synchronized for the responsive admin shell', () => {
-  assert.equal(pkg.version, '4.6.65');
+  assert.equal(pkg.version, '4.6.71');
   assert.match(changelog, /^## 4\.6\.61/m);
   assert.match(notes, /Drawer/);
   assert.match(notes, /۳۵۰/);

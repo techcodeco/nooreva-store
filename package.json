@@ -1,6 +1,6 @@
 {
   "name": "noreva-store",
-  "version": "4.6.65",
+  "version": "4.6.71",
   "private": true,
   "scripts": {
     "dev": "node ./node_modules/next/dist/bin/next dev",
@@ -8,8 +8,8 @@
     "start": "node ./node_modules/next/dist/bin/next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "predev": "node scripts/copy-mediapipe-wasm.mjs",
-    "prebuild": "node scripts/copy-mediapipe-wasm.mjs",
+    "predev": "node scripts/cleanup-retired-stands.mjs && node scripts/copy-mediapipe-wasm.mjs",
+    "prebuild": "node scripts/cleanup-retired-stands.mjs && node scripts/copy-mediapipe-wasm.mjs",
     "download:face-model": "node scripts/download-face-model.mjs",
     "test:face-pose": "node --test tests/face-pose.test.mjs",
     "check:assets": "node scripts/check-local-assets.mjs",

@@ -10,6 +10,7 @@ import {
   ShoppingBag, Trash2, UserRound, Wallet, X, LocateFixed,
 } from 'lucide-react';
 import { CustomSelect } from '@/components/ui/custom-select';
+import { AccountSecurityCard } from '@/components/account/account-security-card';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { addToCart } from '@/store/features/shopping/shoppingSlice';
 import { mockOrders } from '@/data/mock/content';
@@ -157,6 +158,7 @@ export function AccountDashboard({ locale }: { locale: 'fa' | 'en' }) {
   const [orderFilter, setOrderFilter] = useState<'all' | 'active' | 'delivered' | 'returned' | 'cancelled'>('all');
   const [orderPage, setOrderPage] = useState(0);
   const [notice, setNotice] = useState('');
+  const [logoutConfirmOpen, setLogoutConfirmOpen] = useState(false);
   const [adminOrderOverrides, setAdminOrderOverrides] = useState<AdminOrderOverrides>({});
 
   useEffect(() => {
@@ -179,6 +181,20 @@ export function AccountDashboard({ locale }: { locale: 'fa' | 'en' }) {
       window.removeEventListener('storage', syncOrderOverrides);
     };
   }, []);
+
+  useEffect(() => {
+    if (!logoutConfirmOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setLogoutConfirmOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [logoutConfirmOpen]);
+
+  const confirmSignOut = () => {
+    setLogoutConfirmOpen(false);
+    window.location.assign(`/${locale}/login`);
+  };
 
   const setSavedIds = (next: string[]) => { setSavedForLater(next); window.localStorage.setItem(LATER_KEY, JSON.stringify(next)); };
   const saveProfile = (event: FormEvent<HTMLFormElement>) => {
@@ -271,7 +287,7 @@ export function AccountDashboard({ locale }: { locale: 'fa' | 'en' }) {
           <span className="dashboard-nav-caption">{fa ? 'حساب و خرید' : 'ACCOUNT & SHOPPING'}</span>
           {navItems.map((item) => { const Icon = item.icon; return <button key={item.id} type="button" className={tab === item.id ? 'is-active' : ''} onClick={() => openTab(item.id)}><Icon size={17}/><span>{fa ? item.label : item.en}</span>{item.id === 'orders' && <small>{accountOrders.length.toLocaleString(fa ? 'fa-IR' : 'en-US')}</small>}{item.id === 'wishlist' && wished.length > 0 && <small>{wished.length.toLocaleString(fa ? 'fa-IR' : 'en-US')}</small>}<ChevronLeft size={14} className="dashboard-nav-arrow"/></button>; })}
         </nav>
-        <div className="dashboard-sidebar-bottom"><div><ShieldCheck size={15}/><span>{fa ? 'اطلاعاتت فقط در این نسخهٔ نمایشی نگهداری می‌شود.' : 'Your data is stored locally in this demo.'}</span></div><Link href={`/${locale}/login`}><LogOut size={16}/>{fa ? 'خروج از حساب' : 'Sign out'}<ChevronLeft size={14}/></Link></div>
+        <div className="dashboard-sidebar-bottom"><div><ShieldCheck size={15}/><span>{fa ? 'اطلاعاتت فقط در این نسخهٔ نمایشی نگهداری می‌شود.' : 'Your data is stored locally in this demo.'}</span></div><button type="button" className="account-logout-trigger" onClick={() => setLogoutConfirmOpen(true)}><LogOut size={16}/>{fa ? 'خروج از حساب' : 'Sign out'}<ChevronLeft size={14}/></button></div>
       </aside>
 
       <section className="dashboard-main" aria-live="polite">
@@ -311,7 +327,7 @@ export function AccountDashboard({ locale }: { locale: 'fa' | 'en' }) {
             <div className="account-select-field"><span>{fa ? 'جنسیت (اختیاری)' : 'Gender (optional)'}</span><CustomSelect ariaLabel={fa ? 'جنسیت' : 'Gender'} value={profileDraft.gender} onChange={(value) => setProfileDraft({ ...profileDraft, gender: value })} options={[{ value: '', label: fa ? 'انتخاب نشده' : 'Not selected' }, { value: 'women', label: fa ? 'زن' : 'Woman' }, { value: 'men', label: fa ? 'مرد' : 'Man' }, { value: 'other', label: fa ? 'سایر / ترجیح می‌دهم اعلام نکنم' : 'Other / Prefer not to say' }]}/></div>
             <div className="dashboard-form-hint"><ShieldCheck size={16}/><span>{fa ? 'این اطلاعات در نسخهٔ فعلی فقط در مرورگر ذخیره می‌شود و هنوز به سرور ارسال نمی‌شود.' : 'In this version, these details are stored in this browser and are not sent to a server.'}</span></div>
             <div className="dashboard-form-actions"><button className="button button-dark" type="submit"><Save size={15}/>{fa ? 'ذخیره تغییرات' : 'Save changes'}</button><button className="button button-outline" type="button" onClick={() => setProfileDraft(profile)}>{fa ? 'بازنشانی فرم' : 'Reset form'}</button></div>
-          </form></div></div>}
+          </form></div><AccountSecurityCard locale={locale}/></div>}
 
         {tab === 'addresses' && <div className="dashboard-tab-content"><div className="dashboard-panel"><div className="dashboard-panel-heading"><div><span className="dashboard-panel-index">DELIVERY / DESTINATIONS</span><h3>{fa ? 'دفترچه آدرس‌ها' : 'Address book'}</h3><p>{fa ? 'چند نشانی مختلف ذخیره کن و یکی را برای ارسال پیش‌فرض قرار بده.' : 'Save multiple destinations and choose a default delivery address.'}</p></div><button type="button" className="dashboard-primary-soft" onClick={() => startAddressEdit()}><Plus size={15}/>{fa ? 'افزودن آدرس' : 'Add address'}</button></div>
           {addresses.length ? <div className="dashboard-address-list">{addresses.map((item) => <article className={`dashboard-address-card ${item.isDefault ? 'is-default' : ''}`} key={item.id}><div className="dashboard-address-card-head"><span className="dashboard-address-icon"><MapPin size={17}/></span><div><strong>{item.title}</strong>{item.isDefault && <span className="dashboard-default-tag"><Check size={11}/>{fa ? 'آدرس پیش‌فرض' : 'Default address'}</span>}</div><div className="dashboard-address-actions"><button type="button" onClick={() => startAddressEdit(item)} aria-label={fa ? 'ویرایش آدرس' : 'Edit address'}><Pencil size={15}/></button><button type="button" onClick={() => deleteAddress(item.id)} aria-label={fa ? 'حذف آدرس' : 'Delete address'}><Trash2 size={15}/></button></div></div><p>{item.recipient} · <span dir="ltr">{item.phone}</span></p><p>{[item.province, item.city, item.address].filter(Boolean).join('، ')}</p><div className="dashboard-address-meta"><span>{fa ? 'کد پستی:' : 'Postal code:'} <b dir="ltr">{item.postalCode}</b></span>{item.coordinates && <span><MapPin size={12}/><code dir="ltr">{item.coordinates.lat.toFixed(4)}, {item.coordinates.lng.toFixed(4)}</code></span>}</div>{!item.isDefault && <button type="button" className="dashboard-set-default" onClick={() => setDefaultAddress(item.id)}>{fa ? 'تنظیم به‌عنوان پیش‌فرض' : 'Set as default'}</button>}</article>)}</div> : !addressEditorOpen && <div className="dashboard-empty-state"><MapPin size={30}/><strong>{fa ? 'هنوز نشانی ذخیره‌شده‌ای نداری.' : 'Your address book is empty.'}</strong><p>{fa ? 'برای ثبت سریع‌تر سفارش‌ها، اولین آدرس را اضافه کن.' : 'Add your first address for a smoother checkout.'}</p><button type="button" className="button button-outline" onClick={() => startAddressEdit()}><Plus size={15}/>{fa ? 'ثبت اولین آدرس' : 'Add your first address'}</button></div>}
@@ -323,5 +339,13 @@ export function AccountDashboard({ locale }: { locale: 'fa' | 'en' }) {
         </div><p className="dashboard-demo-note"><CircleHelp size={14}/>{fa ? 'نشانی‌ها و مختصات در این نسخه روی همین مرورگر ذخیره می‌شوند. پس از اتصال بک‌اند، همین ساختار می‌تواند به حساب کاربر ارسال شود.' : 'Addresses and coordinates are stored in this browser for now. The same data shape can be connected to the account API later.'}</p></div>}
       </section>
     </div>
+    {logoutConfirmOpen && <div className="dialog-backdrop admin-logout-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setLogoutConfirmOpen(false); }}>
+      <section className="confirm-dialog admin-logout-confirm" role="alertdialog" aria-modal="true" aria-labelledby="account-logout-title" aria-describedby="account-logout-description">
+        <span className="admin-logout-confirm-icon"><LogOut size={21}/></span>
+        <h3 id="account-logout-title">{fa ? 'تأیید خروج از حساب' : 'Confirm sign out'}</h3>
+        <p id="account-logout-description">{fa ? 'آیا مطمئنی می‌خواهی از حساب کاربری خود خارج شوی؟' : 'Are you sure you want to sign out of your account?'}</p>
+        <div><button type="button" className="button button-outline" onClick={() => setLogoutConfirmOpen(false)}>{fa ? 'انصراف' : 'Cancel'}</button><button type="button" className="button button-dark admin-logout-confirm-action" onClick={confirmSignOut}><LogOut size={15}/>{fa ? 'بله، خارج شو' : 'Yes, sign out'}</button></div>
+      </section>
+    </div>}
   </div>;
 }

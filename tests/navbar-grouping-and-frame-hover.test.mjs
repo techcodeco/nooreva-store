@@ -35,7 +35,7 @@ test('frame-shape hover has no underline, sweep or progress rail beneath the car
 });
 
 test('release version is synchronized', () => {
-  assert.equal(pkg.version, '4.6.65');
+  assert.equal(pkg.version, '4.6.71');
 });
 
 test('Next image optimizer accepts the existing quality 78 requests', async () => {
