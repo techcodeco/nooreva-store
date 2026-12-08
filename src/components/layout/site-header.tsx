@@ -34,9 +34,9 @@ export function SiteHeader({ locale }: { locale: Locale }) {
       const haystack = normalizeSearchText([
         product.title.fa, product.title.en, product.subtitle.fa, product.subtitle.en,
         product.brandName, product.slug,
-        product.category === 'eyewear' ? 'عینک eyewear sunglasses' : '',
-        product.category === 'contact-lens' ? 'لنز تماسی contact lenses' : '',
-        product.category === 'accessory' ? 'اکسسوری لوازم جانبی accessories' : '',
+        (product.categoryType ?? product.category) === 'eyewear' ? 'عینک eyewear sunglasses' : '',
+        (product.categoryType ?? product.category) === 'contact-lens' ? 'لنز تماسی contact lenses' : '',
+        (product.categoryType ?? product.category) === 'accessory' ? 'اکسسوری لوازم جانبی accessories' : '',
       ].join(' '));
       return terms.every((term) => haystack.includes(term));
     }).slice(0, 5);

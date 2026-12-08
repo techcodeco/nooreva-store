@@ -346,7 +346,7 @@ export function FaceFinder({ locale }: { locale: 'fa' | 'en' }) {
 
   const suggestions = useMemo(() => {
     if (!shape || !gender) return [];
-    return mockProducts.filter((product) => product.status === 'published' && product.category === 'eyewear' && (product.audience === 'unisex' || product.audience === gender) && isProductRecommendedForFace(product, shape));
+    return mockProducts.filter((product) => product.status === 'published' && (product.categoryType ?? product.category) === 'eyewear' && (product.audience === 'unisex' || product.audience === gender) && isProductRecommendedForFace(product, shape));
   }, [gender, shape]);
 
   const setFinderStatus = useCallback((next: FinderStatus) => {

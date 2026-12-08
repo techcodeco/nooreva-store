@@ -13,6 +13,8 @@ import { CustomSelect } from '@/components/ui/custom-select';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { addToCart } from '@/store/features/shopping/shoppingSlice';
 import { mockOrders } from '@/data/mock/content';
+import type { AdminOrderOverrides } from '@/data/mock/admin-orders';
+import { ADMIN_ORDER_UPDATED_EVENT, readAdminOrderOverrides } from '@/lib/admin-orders';
 import { mockProducts } from '@/data/mock/products';
 import { formatToman } from '@/lib/format';
 
@@ -155,6 +157,7 @@ export function AccountDashboard({ locale }: { locale: 'fa' | 'en' }) {
   const [orderFilter, setOrderFilter] = useState<'all' | 'active' | 'delivered' | 'returned' | 'cancelled'>('all');
   const [orderPage, setOrderPage] = useState(0);
   const [notice, setNotice] = useState('');
+  const [adminOrderOverrides, setAdminOrderOverrides] = useState<AdminOrderOverrides>({});
 
   useEffect(() => {
     const localizedInitial: Profile = { ...INITIAL_PROFILE, firstName: fa ? 'کاربر' : 'NOORÉVA', lastName: fa ? 'نوروا' : 'Guest' };
@@ -165,8 +168,16 @@ export function AccountDashboard({ locale }: { locale: 'fa' | 'en' }) {
     setAddresses(readStorage<SavedAddress[]>(ADDRESS_KEY, []));
     setSavedForLater(readStorage<string[]>(LATER_KEY, []));
     setWalletBalance(readStorage<number>(WALLET_KEY, 2500000));
+    const syncOrderOverrides = () => setAdminOrderOverrides(readAdminOrderOverrides());
+    syncOrderOverrides();
+    window.addEventListener(ADMIN_ORDER_UPDATED_EVENT, syncOrderOverrides);
+    window.addEventListener('storage', syncOrderOverrides);
     const hash = window.location.hash.replace('#', '') as DashboardTab;
     if (['overview', 'orders', 'later', 'wishlist', 'addresses', 'profile'].includes(hash)) setTab(hash);
+    return () => {
+      window.removeEventListener(ADMIN_ORDER_UPDATED_EVENT, syncOrderOverrides);
+      window.removeEventListener('storage', syncOrderOverrides);
+    };
   }, []);
 
   const setSavedIds = (next: string[]) => { setSavedForLater(next); window.localStorage.setItem(LATER_KEY, JSON.stringify(next)); };
@@ -206,11 +217,15 @@ export function AccountDashboard({ locale }: { locale: 'fa' | 'en' }) {
     setWalletMessage(fa ? 'موجودی نمایشی به‌روزرسانی شد؛ پرداخت واقعی انجام نشده است.' : 'Demo balance updated. No real payment was processed.'); setTopUpOpen(false);
   };
 
-  const activeOrders = mockOrders.filter((order) => order.status === 'در انتظار پرداخت' || order.status === 'در حال پردازش' || order.status === 'ارسال شده');
-  const deliveredOrders = mockOrders.filter((order) => order.status === 'تکمیل شده');
-  const returnedOrders = mockOrders.filter((order) => order.status === 'مرجوع شده');
-  const cancelledOrders = mockOrders.filter((order) => order.status === 'لغو شده');
-  const filteredOrders = orderFilter === 'active' ? activeOrders : orderFilter === 'delivered' ? deliveredOrders : orderFilter === 'returned' ? returnedOrders : orderFilter === 'cancelled' ? cancelledOrders : mockOrders;
+  const accountOrders = useMemo(() => mockOrders.map((order) => ({
+    ...order,
+    status: adminOrderOverrides[order.id]?.status ?? order.status
+  })), [adminOrderOverrides]);
+  const activeOrders = accountOrders.filter((order) => order.status === 'در انتظار پرداخت' || order.status === 'در حال پردازش' || order.status === 'ارسال شده');
+  const deliveredOrders = accountOrders.filter((order) => order.status === 'تکمیل شده');
+  const returnedOrders = accountOrders.filter((order) => order.status === 'مرجوع شده');
+  const cancelledOrders = accountOrders.filter((order) => order.status === 'لغو شده');
+  const filteredOrders = orderFilter === 'active' ? activeOrders : orderFilter === 'delivered' ? deliveredOrders : orderFilter === 'returned' ? returnedOrders : orderFilter === 'cancelled' ? cancelledOrders : accountOrders;
   const ordersPerPage = 4;
   const visibleOrders = filteredOrders.slice(orderPage * ordersPerPage, (orderPage + 1) * ordersPerPage);
   const fullName = `${profile.firstName} ${profile.lastName}`.trim() || (fa ? 'کاربر نوروا' : 'NOORÉVA Guest');
@@ -254,7 +269,7 @@ export function AccountDashboard({ locale }: { locale: 'fa' | 'en' }) {
         </section>
         <nav className="dashboard-nav-list">
           <span className="dashboard-nav-caption">{fa ? 'حساب و خرید' : 'ACCOUNT & SHOPPING'}</span>
-          {navItems.map((item) => { const Icon = item.icon; return <button key={item.id} type="button" className={tab === item.id ? 'is-active' : ''} onClick={() => openTab(item.id)}><Icon size={17}/><span>{fa ? item.label : item.en}</span>{item.id === 'orders' && <small>{mockOrders.length.toLocaleString(fa ? 'fa-IR' : 'en-US')}</small>}{item.id === 'wishlist' && wished.length > 0 && <small>{wished.length.toLocaleString(fa ? 'fa-IR' : 'en-US')}</small>}<ChevronLeft size={14} className="dashboard-nav-arrow"/></button>; })}
+          {navItems.map((item) => { const Icon = item.icon; return <button key={item.id} type="button" className={tab === item.id ? 'is-active' : ''} onClick={() => openTab(item.id)}><Icon size={17}/><span>{fa ? item.label : item.en}</span>{item.id === 'orders' && <small>{accountOrders.length.toLocaleString(fa ? 'fa-IR' : 'en-US')}</small>}{item.id === 'wishlist' && wished.length > 0 && <small>{wished.length.toLocaleString(fa ? 'fa-IR' : 'en-US')}</small>}<ChevronLeft size={14} className="dashboard-nav-arrow"/></button>; })}
         </nav>
         <div className="dashboard-sidebar-bottom"><div><ShieldCheck size={15}/><span>{fa ? 'اطلاعاتت فقط در این نسخهٔ نمایشی نگهداری می‌شود.' : 'Your data is stored locally in this demo.'}</span></div><Link href={`/${locale}/login`}><LogOut size={16}/>{fa ? 'خروج از حساب' : 'Sign out'}<ChevronLeft size={14}/></Link></div>
       </aside>
@@ -270,7 +285,7 @@ export function AccountDashboard({ locale }: { locale: 'fa' | 'en' }) {
             <button type="button" onClick={() => { setOrderFilter('returned'); openTab('orders'); }} className="dashboard-stat-card stat-returned"><span><RefreshCw size={18}/>{fa ? 'مرجوع‌شده' : 'Returned'}</span><strong>{returnedOrders.length.toLocaleString(fa ? 'fa-IR' : 'en-US')}</strong><small>{fa ? 'سفارش مرجوع‌شده' : 'Returned orders'}</small></button>
           </div>
           <section className="dashboard-panel dashboard-orders-preview"><div className="dashboard-panel-heading"><div><span className="dashboard-panel-index">01 / ORDERS</span><h3>{fa ? 'آخرین سفارش‌ها' : 'Recent orders'}</h3><p>{fa ? 'آخرین تغییرات وضعیت سفارش‌هایت' : 'A quick look at your latest order updates'}</p></div><button type="button" onClick={() => openTab('orders')}>{fa ? 'مدیریت همه سفارش‌ها' : 'Manage all orders'}<ArrowUpRight size={15}/></button></div>
-            <div className="dashboard-orders-list">{mockOrders.slice(0, 3).map((order) => <div className="dashboard-order-row" key={order.id}><div className="dashboard-order-icon"><Package size={18}/></div><div className="dashboard-order-primary"><strong>{fa ? `سفارش ${order.id}` : `Order ${order.id}`}</strong><small><CalendarDays size={12}/>{order.date} <i/> {order.items.toLocaleString(fa ? 'fa-IR' : 'en-US')} {fa ? 'قلم' : 'items'}</small></div><span className={`dashboard-status ${orderStatusClass(order.status)}`}>{formatStatus(order.status)}</span><strong className="dashboard-order-total">{formatToman(order.total, locale)}</strong><button type="button" className="dashboard-row-arrow" onClick={() => openTab('orders')} aria-label={fa ? 'جزئیات سفارش' : 'Order details'}><ChevronLeft size={17}/></button></div>)}</div>
+            <div className="dashboard-orders-list">{accountOrders.slice(0, 3).map((order) => <div className="dashboard-order-row" key={order.id}><div className="dashboard-order-icon"><Package size={18}/></div><div className="dashboard-order-primary"><strong>{fa ? `سفارش ${order.id}` : `Order ${order.id}`}</strong><small><CalendarDays size={12}/>{order.date} <i/> {order.items.toLocaleString(fa ? 'fa-IR' : 'en-US')} {fa ? 'قلم' : 'items'}</small></div><span className={`dashboard-status ${orderStatusClass(order.status)}`}>{formatStatus(order.status)}</span><strong className="dashboard-order-total">{formatToman(order.total, locale)}</strong><button type="button" className="dashboard-row-arrow" onClick={() => openTab('orders')} aria-label={fa ? 'جزئیات سفارش' : 'Order details'}><ChevronLeft size={17}/></button></div>)}</div>
           </section>
           <section className="dashboard-panel dashboard-later-preview"><div className="dashboard-panel-heading"><div><span className="dashboard-panel-index">02 / SAVED FOR LATER</span><h3>{fa ? 'خریدهایی برای بعداً' : 'Saved for later'}</h3><p>{fa ? 'قطعه‌هایی که دوست داری در فرصت مناسب به آن‌ها برگردی.' : 'Pieces you would like to come back to when the time is right.'}</p></div><button type="button" onClick={() => openTab('later')}>{fa ? 'مشاهده فهرست' : 'Open list'}<ArrowUpRight size={15}/></button></div>
             {laterProducts.length ? <div className="dashboard-mini-products">{laterProducts.slice(0, 3).map((product) => <ProductMiniCard key={product.id} product={product} locale={locale} action={() => { if (product.variants[0]) dispatch(addToCart({ productId: product.id, variantId: product.variants[0].id, quantity: 1 })); setNotice(fa ? 'محصول به سبد خرید اضافه شد.' : 'Added to your bag.'); }} actionLabel={fa ? 'افزودن به سبد' : 'Add to bag'} secondary={fa ? 'حذف' : 'Remove'} onSecondary={() => setSavedIds(savedForLater.filter((id) => id !== product.id))}/>)}</div> : <div className="dashboard-empty-inline"><Bookmark size={22}/><span>{fa ? 'هنوز محصولی برای خرید بعدی ذخیره نکرده‌ای.' : 'You have not saved any pieces for later yet.'}</span><button type="button" onClick={() => openTab('wishlist')}>{fa ? 'انتخاب از علاقه‌مندی‌ها' : 'Choose from wishlist'}<ChevronLeft size={14}/></button></div>}
@@ -278,7 +293,7 @@ export function AccountDashboard({ locale }: { locale: 'fa' | 'en' }) {
           {notice && <div className="dashboard-inline-success"><CheckCircle2 size={15}/>{notice}<button onClick={() => setNotice('')}><X size={14}/></button></div>}
         </div>}
 
-        {tab === 'orders' && <div className="dashboard-tab-content"><div className="dashboard-filter-tabs">{([{ id: 'all', fa: 'همه سفارش‌ها', en: 'All orders' }, { id: 'active', fa: 'در حال انجام', en: 'In progress' }, { id: 'delivered', fa: 'تحویل‌شده', en: 'Delivered' }, { id: 'returned', fa: 'مرجوع‌شده', en: 'Returned' }, { id: 'cancelled', fa: 'لغوشده', en: 'Cancelled' }] as const).map((filter) => <button type="button" key={filter.id} className={orderFilter === filter.id ? 'is-active' : ''} onClick={() => { setOrderFilter(filter.id); setOrderPage(0); }}>{fa ? filter.fa : filter.en}<span>{(filter.id === 'all' ? mockOrders : filter.id === 'active' ? activeOrders : filter.id === 'delivered' ? deliveredOrders : filter.id === 'returned' ? returnedOrders : cancelledOrders).length}</span></button>)}</div>
+        {tab === 'orders' && <div className="dashboard-tab-content"><div className="dashboard-filter-tabs">{([{ id: 'all', fa: 'همه سفارش‌ها', en: 'All orders' }, { id: 'active', fa: 'در حال انجام', en: 'In progress' }, { id: 'delivered', fa: 'تحویل‌شده', en: 'Delivered' }, { id: 'returned', fa: 'مرجوع‌شده', en: 'Returned' }, { id: 'cancelled', fa: 'لغوشده', en: 'Cancelled' }] as const).map((filter) => <button type="button" key={filter.id} className={orderFilter === filter.id ? 'is-active' : ''} onClick={() => { setOrderFilter(filter.id); setOrderPage(0); }}>{fa ? filter.fa : filter.en}<span>{(filter.id === 'all' ? accountOrders : filter.id === 'active' ? activeOrders : filter.id === 'delivered' ? deliveredOrders : filter.id === 'returned' ? returnedOrders : cancelledOrders).length}</span></button>)}</div>
           <div className="dashboard-panel dashboard-full-orders">{visibleOrders.length ? visibleOrders.map((order) => <article className="dashboard-order-detail" key={order.id}><div className="dashboard-order-detail-head"><div className="dashboard-order-icon"><Package size={18}/></div><div><strong>{fa ? `سفارش ${order.id}` : `Order ${order.id}`}</strong><small>{fa ? 'ثبت در' : 'Placed on'} {order.date} · {order.items} {fa ? 'قلم' : 'items'}</small></div><span className={`dashboard-status ${orderStatusClass(order.status)}`}>{formatStatus(order.status)}</span></div><div className="dashboard-order-detail-foot"><span>{fa ? 'مبلغ سفارش' : 'Order total'} <strong>{formatToman(order.total, locale)}</strong></span><span className="dashboard-order-ref">NOORÉVA / {order.id}</span></div></article>) : <div className="dashboard-empty-state"><Package size={28}/><strong>{fa ? 'سفارشی در این دسته وجود ندارد.' : 'No orders in this category yet.'}</strong></div>}
             {filteredOrders.length > ordersPerPage && <div className="dashboard-pagination"><button type="button" disabled={orderPage === 0} onClick={() => setOrderPage((page) => Math.max(0, page - 1))}><ChevronRight size={15}/>{fa ? 'قبلی' : 'Previous'}</button><span>{(orderPage + 1).toLocaleString(fa ? 'fa-IR' : 'en-US')} / {Math.ceil(filteredOrders.length / ordersPerPage).toLocaleString(fa ? 'fa-IR' : 'en-US')}</span><button type="button" disabled={(orderPage + 1) * ordersPerPage >= filteredOrders.length} onClick={() => setOrderPage((page) => page + 1)}>{fa ? 'بعدی' : 'Next'}<ChevronLeft size={15}/></button></div>}
           </div><p className="dashboard-demo-note"><CircleHelp size={14}/>{fa ? 'سفارش‌ها در این نسخه داده‌های نمونه‌اند و به حساب واقعی متصل نیستند.' : 'Orders shown here are sample data and are not connected to a live account.'}</p></div>}

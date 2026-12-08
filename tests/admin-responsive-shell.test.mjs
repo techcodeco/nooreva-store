@@ -8,9 +8,9 @@ const [pkg, shell, css, changelog, notes] = await Promise.all([
   read('../src/components/admin/admin-shell.tsx'),
   read('../src/app/globals.css'),
   read('../CHANGELOG.md'),
-  read('../RELEASE-NOTES-4.6.60-FA.md')
+  read('../RELEASE-NOTES-4.6.61-FA.md')
 ]);
-const responsiveCss = css.slice(css.lastIndexOf('/* NOORÉVA 4.6.60'));
+const responsiveCss = css.slice(css.lastIndexOf('/* NOORÉVA 4.6.61'));
 
 test('mobile admin navigation is a viewport-fixed drawer anchored to the logical start edge', () => {
   assert.match(responsiveCss, /@media \(max-width: 900px\)/);
@@ -55,8 +55,8 @@ test('admin content, tables, dialogs and product editor remain bounded from 350p
 });
 
 test('release metadata is synchronized for the responsive admin shell', () => {
-  assert.equal(pkg.version, '4.6.60');
-  assert.match(changelog, /^## 4\.6\.60/m);
+  assert.equal(pkg.version, '4.6.65');
+  assert.match(changelog, /^## 4\.6\.61/m);
   assert.match(notes, /Drawer/);
   assert.match(notes, /۳۵۰/);
 });

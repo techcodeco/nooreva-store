@@ -56,6 +56,15 @@ test('address book supports multiple addresses, postal codes and map coordinates
   assert.match(dashboard, /longitude|lng:/i);
 });
 
+test('order status changes from admin are reflected in the customer order history', () => {
+  const dashboard = read('src/components/storefront/account-dashboard.tsx');
+  assert.match(dashboard, /readAdminOrderOverrides/);
+  assert.match(dashboard, /ADMIN_ORDER_UPDATED_EVENT/);
+  assert.match(dashboard, /const accountOrders = useMemo/);
+  assert.match(dashboard, /adminOrderOverrides\[order\.id\]\?\.status \?\? order\.status/);
+  assert.match(dashboard, /const cancelledOrders = accountOrders\.filter/);
+});
+
 test('dashboard private data is declared as browser demo data, not a live backend integration', () => {
   const dashboard = read('src/components/storefront/account-dashboard.tsx');
   assert.match(dashboard, /localStorage\.setItem\(ADDRESS_KEY/);
@@ -64,6 +73,6 @@ test('dashboard private data is declared as browser demo data, not a live backen
 });
 
 test('release version and changelog are updated', () => {
-  assert.equal(pkg.version, '4.6.60');
+  assert.equal(pkg.version, '4.6.65');
   assert.match(read('CHANGELOG.md'), /## 4\.6\.23/);
 });

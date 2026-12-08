@@ -20,6 +20,7 @@ export function ProductsTable({ locale }: { locale: Locale }) {
   const [page, setPage] = useState(1);
   const pageSize = 5;
   const [confirm, setConfirm] = useState<string | null>(null);
+  const [pendingStatusChange, setPendingStatusChange] = useState<{ productId: string; productTitle: string; status: Product['status'] } | null>(null);
   const [stockProduct, setStockProduct] = useState<Product | null>(null);
   const [stockDraft, setStockDraft] = useState<Record<string, number>>({});
 
@@ -38,6 +39,18 @@ export function ProductsTable({ locale }: { locale: Locale }) {
   const openStockEditor = (product: Product) => {
     setStockProduct(product);
     setStockDraft(Object.fromEntries(product.variants.map((variant) => [variant.id, variant.stock])));
+  };
+
+  const statusLabel = (status: Product['status']) => ({
+    published: fa ? 'منتشرشده' : 'Published',
+    draft: fa ? 'پیش‌نویس' : 'Draft',
+    'out-of-stock': fa ? 'ناموجود' : 'Out of stock',
+  })[status];
+
+  const savePendingStatus = () => {
+    if (!pendingStatusChange) return;
+    dispatch(productStatusChanged({ id: pendingStatusChange.productId, status: pendingStatusChange.status }));
+    setPendingStatusChange(null);
   };
 
   const saveStock = () => {
@@ -73,7 +86,7 @@ export function ProductsTable({ locale }: { locale: Locale }) {
                 <td><button className="stock-manage-button" onClick={() => openStockEditor(product)}><Boxes size={14}/><strong>{totalStock.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')}</strong><small>{fa ? 'مدیریت رنگ‌ها' : 'Manage variants'}</small></button></td>
                 <td><span className="table-stat"><Eye size={14}/>{product.views.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')}</span></td>
                 <td><span className="table-stat"><MessageSquare size={14}/>{product.comments}</span></td>
-                <td><CustomSelect ariaLabel={fa ? `وضعیت ${product.title.fa}` : `${product.title.en} status`} value={product.status} className="admin-status-select" onChange={(value) => dispatch(productStatusChanged({ id: product.id, status: value as Product['status'] }))} options={[{value:'published',label:fa?'منتشرشده':'Published'},{value:'draft',label:fa?'پیش‌نویس':'Draft'},{value:'out-of-stock',label:fa?'ناموجود':'Out of stock'}]}/></td>
+                <td><CustomSelect ariaLabel={fa ? `تغییر وضعیت ${product.title.fa}` : `Change ${product.title.en} status`} value={product.status} className={`admin-status-select status-${product.status}`} menuMinWidth={152} onChange={(value) => { const nextStatus = value as Product['status']; if (nextStatus !== product.status) setPendingStatusChange({ productId: product.id, productTitle: product.title[locale], status: nextStatus }); }} options={[{value:'published',label:fa?'منتشرشده':'Published'},{value:'draft',label:fa?'پیش‌نویس':'Draft'},{value:'out-of-stock',label:fa?'ناموجود':'Out of stock'}]}/></td>
                 <td><div className="row-actions"><Link href={`/${locale}/admin/products/${product.id}/edit`} aria-label={fa ? 'ویرایش' : 'Edit'}><Pencil size={15}/></Link><button onClick={() => setConfirm(product.id)} aria-label={fa ? 'حذف' : 'Delete'}><Trash2 size={15}/></button><Link href={`/${locale}/product/${product.slug}`} target="_blank" aria-label={fa ? 'مشاهده' : 'View'}><ExternalLink size={15}/></Link></div></td>
               </tr>;
             })}
@@ -92,6 +105,7 @@ export function ProductsTable({ locale }: { locale: Locale }) {
         </section>
       </div>}
 
+      {pendingStatusChange && <div className="dialog-backdrop" role="presentation"><section className="confirm-dialog product-status-confirm" role="alertdialog" aria-modal="true" aria-labelledby="product-status-confirm-title"><h3 id="product-status-confirm-title">{fa ? 'تأیید تغییر وضعیت محصول' : 'Confirm product status change'}</h3><p>{fa ? `آیا می‌خواهید وضعیت «${pendingStatusChange.productTitle}» را به «${statusLabel(pendingStatusChange.status)}» تغییر دهید؟` : `Change “${pendingStatusChange.productTitle}” to “${statusLabel(pendingStatusChange.status)}”?`}</p><div><button className="button button-outline" onClick={() => setPendingStatusChange(null)}>{fa ? 'انصراف' : 'Cancel'}</button><button className="button button-dark" onClick={savePendingStatus}>{fa ? 'بله، تغییر بده' : 'Confirm change'}</button></div></section></div>}
       {confirm && <div className="dialog-backdrop"><div className="confirm-dialog"><h3>{fa ? 'حذف محصول؟' : 'Delete product?'}</h3><p>{fa ? 'این عملیات فقط در داده نمایشی همین نشست انجام می‌شود.' : 'This only affects demo state in this session.'}</p><div><button className="button button-outline" onClick={() => setConfirm(null)}>{fa ? 'انصراف' : 'Cancel'}</button><button className="button button-danger" onClick={() => { dispatch(productRemoved(confirm)); setConfirm(null); }}>{fa ? 'حذف' : 'Delete'}</button></div></div></div>}
     </div>
   );

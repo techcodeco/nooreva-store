@@ -7,9 +7,10 @@ import {
   LayoutDashboard, Package, ShoppingCart, Users, Tags, Shapes,
   MessageSquare, TicketPercent, FileText, CircleHelp, Sparkles,
   Images, Settings, ExternalLink, PanelRightClose, PanelRightOpen,
-  Search, Bell, ChevronLeft, X, ShieldCheck
+  Search, Bell, ChevronLeft, X, ShieldCheck, Languages
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
+import { ThemeToggle } from '@/components/layout/theme-toggle';
 
 type AdminIcon = typeof LayoutDashboard;
 type NavItem = { href: string; fa: string; en: string; icon: AdminIcon };
@@ -51,6 +52,7 @@ export function AdminShell({ locale, children }: { locale: 'fa' | 'en'; children
   const [mobileOpen, setMobileOpen] = useState(false);
   const fa = locale === 'fa';
   const currentPath = pathname.replace(/^\/(fa|en)/, '') || '/admin';
+  const alternateLocale = fa ? 'en' : 'fa';
   const activeItem = useMemo(() => {
     const all = groups.flatMap((group) => group.items);
     return all
@@ -123,6 +125,8 @@ export function AdminShell({ locale, children }: { locale: 'fa' | 'en'; children
           <div className="admin-top-actions">
             <label className="admin-search"><Search size={15}/><input placeholder={fa ? 'جست‌وجو در پنل...' : 'Search admin...'}/></label>
             <button className="icon-button" aria-label={fa ? 'اعلان‌ها' : 'Notifications'}><Bell size={17}/><i className="notification-dot"/></button>
+            <Link href={`/${alternateLocale}${currentPath}`} className="admin-language-switch" aria-label={fa ? 'تغییر زبان به انگلیسی' : 'Switch language to Persian'} title={fa ? 'English' : 'فارسی'}><Languages size={15}/><span>{alternateLocale.toUpperCase()}</span></Link>
+            <ThemeToggle locale={locale}/>
             <span className="admin-top-avatar">N</span>
           </div>
         </header>

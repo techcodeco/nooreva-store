@@ -35,7 +35,7 @@ test('Virtual Try-On backdrop is below the header in geometry and stacking order
 
 test('release metadata stays synchronized after the performance update', () => {
   const pkg = JSON.parse(read('package.json'));
-  assert.equal(pkg.version, '4.6.60');
+  assert.equal(pkg.version, '4.6.65');
   assert.match(read('CHANGELOG.md'), /## 4\.6\.36 — Compact purchase actions and header-safe Virtual Try-On/);
   assert.match(read('RELEASE-NOTES-4.6.36-FA.md'), /۴۲ پیکسل/);
 });

@@ -56,7 +56,7 @@ export function ModernHome({ locale, products }: { locale: Locale; products: Pro
   const fa = locale === 'fa';
   const [shapeIndex, setShapeIndex] = useState(0);
   const [activeTab, setActiveTab] = useState<'all' | 'sun' | 'optical' | 'new'>('all');
-  const eyewear = useMemo(() => products.filter((p) => p.category === 'eyewear'), [products]);
+  const eyewear = useMemo(() => products.filter((p) => (p.categoryType ?? p.category) === 'eyewear'), [products]);
   const shownProducts = useMemo(() => {
     const source = activeTab === 'all' ? eyewear : activeTab === 'sun' ? eyewear.filter((p) => (p.lensColors?.length ?? 0) > 0) : activeTab === 'optical' ? eyewear.filter((p) => (p.specs.lensFeatures ?? []).includes('Prescription ready')) : [...eyewear].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
     return (source.length ? source : eyewear).slice(0, 4);

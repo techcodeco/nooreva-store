@@ -35,7 +35,7 @@ export default async function AccessoriesPage({ searchParams }: {
     else paginationParams.set(key, value);
   }
   const products = mockProducts.filter((product) =>
-    product.status === 'published' && (product.category === 'accessory' || product.category === 'lens-care'),
+    product.status === 'published' && ((product.categoryType ?? product.category) === 'accessory' || (product.categoryType ?? product.category) === 'lens-care'),
   );
 
   return (

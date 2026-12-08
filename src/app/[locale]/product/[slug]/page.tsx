@@ -3,6 +3,9 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getLocale } from 'next-intl/server';
 import { mockProducts } from '@/data/mock/products';
+import { orderOnlyProducts } from '@/data/mock/order-only-products';
+
+const routableProducts = [...mockProducts, ...orderOnlyProducts];
 import { ProductDetailExperience } from '@/components/storefront/product-detail-experience';
 import { ProductCard } from '@/components/storefront/product-card';
 import { ProductReviews } from '@/components/storefront/product-reviews';
@@ -12,12 +15,12 @@ import { localizeAudience, localizeColor, localizeFaceShape, localizeFrameShape,
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://noreva.example';
 
 export async function generateStaticParams() {
-  return mockProducts.filter((product) => product.status === 'published').map((product) => ({ slug: product.slug }));
+  return routableProducts.filter((product) => product.status === 'published').map((product) => ({ slug: product.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const product = mockProducts.find((item) => item.slug === slug && item.status === 'published');
+  const product = routableProducts.find((item) => item.slug === slug && item.status === 'published');
   if (!product) return { title: 'Product not found', robots: { index: false, follow: false } };
   const locale = (await getLocale()) as Locale;
   const otherLocale = locale === 'fa' ? 'en' : 'fa';
@@ -43,14 +46,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const product = mockProducts.find((item) => item.slug === slug && item.status === 'published');
+  const product = routableProducts.find((item) => item.slug === slug && item.status === 'published');
   if (!product) notFound();
   const locale = (await getLocale()) as Locale;
   const fa = locale === 'fa';
   const title = product.title[locale];
   const related = mockProducts.filter((item) => item.id !== product.id && item.category === product.category && item.status === 'published').slice(0, 3);
-  const collectionHref = product.category === 'contact-lens' ? `/${locale}/contact-lenses` : product.category === 'accessory' || product.category === 'lens-care' ? `/${locale}/accessories` : `/${locale}/eyewear`;
-  const collectionLabel = product.category === 'contact-lens' ? (fa ? 'لنزهای تماسی' : 'Contact lenses') : product.category === 'accessory' || product.category === 'lens-care' ? (fa ? 'اکسسوری و مراقبت' : 'Accessories & care') : (fa ? 'عینک‌ها' : 'Eyewear');
+  const collectionHref = (product.categoryType ?? product.category) === 'contact-lens' ? `/${locale}/contact-lenses` : (product.categoryType ?? product.category) === 'accessory' || (product.categoryType ?? product.category) === 'lens-care' ? `/${locale}/accessories` : `/${locale}/eyewear`;
+  const collectionLabel = (product.categoryType ?? product.category) === 'contact-lens' ? (fa ? 'لنزهای تماسی' : 'Contact lenses') : (product.categoryType ?? product.category) === 'accessory' || (product.categoryType ?? product.category) === 'lens-care' ? (fa ? 'اکسسوری و مراقبت' : 'Accessories & care') : (fa ? 'عینک‌ها' : 'Eyewear');
   const stock = product.variants.reduce((sum, variant) => sum + variant.stock, 0);
   const productJsonLd = {
     '@context': 'https://schema.org',
@@ -89,7 +92,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <div className="product-fit-notes">
         <span>{fa ? 'مناسب برای' : 'Designed for'}</span>
         <strong>{localizeAudience(product.audience, locale)}</strong>
-        {product.category === 'eyewear' && <small>{fa ? 'فرم‌های پیشنهادی صورت: ' : 'Suggested face shapes: '}{product.suitableFaceShapes.length ? product.suitableFaceShapes.map((shape) => localizeFaceShape(shape, locale)).join(' · ') : (fa ? 'بدون محدودیت تعریف‌شده' : 'Not specified')}</small>}
+        {(product.categoryType ?? product.category) === 'eyewear' && <small>{fa ? 'فرم‌های پیشنهادی صورت: ' : 'Suggested face shapes: '}{product.suitableFaceShapes.length ? product.suitableFaceShapes.map((shape) => localizeFaceShape(shape, locale)).join(' · ') : (fa ? 'بدون محدودیت تعریف‌شده' : 'Not specified')}</small>}
       </div>
       <div className="product-specs">
         <h3>{fa ? 'مشخصات فنی' : 'Specifications'}</h3>

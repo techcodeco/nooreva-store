@@ -1,10 +1,11 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { Check, Eye, ImagePlus, Plus, Save, Trash2, UploadCloud, X } from 'lucide-react';
 import type { AccessoryType, Audience, FaceShape, Product, ProductCategory, ProductSpecs, ProductVariant } from '@/types';
+import { ADMIN_CATEGORIES_UPDATED_EVENT, DEFAULT_ADMIN_CATEGORIES, inferProductCategoryType, readAdminCategories, type AdminCategory } from '@/lib/admin-categories';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { productAdded, productUpdated, productSelectors } from '@/store/features/products/productsSlice';
 import { mockBrands } from '@/data/mock/content';
@@ -51,14 +52,17 @@ function numericValue(value: string) {
   return Number.isFinite(parsed) && parsed > 0 ? parsed : undefined;
 }
 
-function categoryLabel(category: ProductCategory, fa: boolean) {
-  const labels: Record<ProductCategory, { fa: string; en: string }> = {
+function categoryLabel(category: ProductCategory, fa: boolean, categories: AdminCategory[]) {
+  const match = categories.find((item) => item.code === category);
+  if (match) return fa ? match.nameFa : match.nameEn;
+  const type = inferProductCategoryType(category);
+  const labels = {
     eyewear: { fa: 'عینک و فریم', en: 'Eyewear & frames' },
     'contact-lens': { fa: 'لنز تماسی', en: 'Contact lenses' },
     accessory: { fa: 'لوازم جانبی', en: 'Accessories' },
     'lens-care': { fa: 'مراقبت از لنز', en: 'Lens care' }
   };
-  return labels[category][fa ? 'fa' : 'en'];
+  return labels[type][fa ? 'fa' : 'en'];
 }
 
 export function ProductEditor({ locale, productId }: { locale: 'fa' | 'en'; productId?: string }) {
@@ -77,7 +81,18 @@ export function ProductEditor({ locale, productId }: { locale: 'fa' | 'en'; prod
   const [featuresFa, setFeaturesFa] = useState(existing?.features.fa.join('\n') ?? '');
   const [featuresEn, setFeaturesEn] = useState(existing?.features.en.join('\n') ?? '');
 
+  const [categories, setCategories] = useState<AdminCategory[]>(DEFAULT_ADMIN_CATEGORIES);
   const [category, setCategory] = useState<ProductCategory>(existing?.category ?? 'eyewear');
+  useEffect(() => {
+    const syncCategories = () => setCategories(readAdminCategories());
+    syncCategories();
+    window.addEventListener(ADMIN_CATEGORIES_UPDATED_EVENT, syncCategories);
+    window.addEventListener('storage', syncCategories);
+    return () => {
+      window.removeEventListener(ADMIN_CATEGORIES_UPDATED_EVENT, syncCategories);
+      window.removeEventListener('storage', syncCategories);
+    };
+  }, []);
   const [brandId, setBrandId] = useState(existing?.brandId ?? 'rayban');
   const [audience, setAudience] = useState<Audience>(existing?.audience ?? 'unisex');
   const [accessoryType, setAccessoryType] = useState<AccessoryType>(existing?.accessoryType ?? 'frame-case');
@@ -109,6 +124,8 @@ export function ProductEditor({ locale, productId }: { locale: 'fa' | 'en'; prod
   const [preview, setPreview] = useState(false);
   const [error, setError] = useState('');
   const [activeLang, setActiveLang] = useState<'fa' | 'en'>('fa');
+  const [status, setStatus] = useState<Product['status']>(existing?.status ?? 'draft');
+  const [pendingStatus, setPendingStatus] = useState<Product['status'] | null>(null);
 
   const [eyewearSpecs, setEyewearSpecs] = useState({
     lensWidth: String(existing?.specs.lensWidth ?? ''),
@@ -146,10 +163,12 @@ export function ProductEditor({ locale, productId }: { locale: 'fa' | 'en'; prod
   const contentFa = Boolean(titleFa.trim() && descFa.trim() && featuresFa.trim());
   const contentEn = Boolean(titleEn.trim() && descEn.trim() && featuresEn.trim());
   const contentValid = contentFa || contentEn;
-  const isEyewear = category === 'eyewear';
-  const isContactLens = category === 'contact-lens';
-  const isAccessory = category === 'accessory';
-  const isLensCare = category === 'lens-care';
+  const categoryDefinition = categories.find((item) => item.code === category);
+  const categoryType = categoryDefinition?.type ?? inferProductCategoryType(category);
+  const isEyewear = categoryType === 'eyewear';
+  const isContactLens = categoryType === 'contact-lens';
+  const isAccessory = categoryType === 'accessory';
+  const isLensCare = categoryType === 'lens-care';
 
   const updateVariant = (id: string, patch: Partial<ProductVariant>) => {
     setVariants((current) => current.map((variant) => variant.id === id ? { ...variant, ...patch } : variant));
@@ -197,7 +216,7 @@ export function ProductEditor({ locale, productId }: { locale: 'fa' | 'en'; prod
   };
 
   const categorySpecs: ProductSpecs = useMemo(() => {
-    if (category === 'eyewear') {
+    if (categoryType === 'eyewear') {
       return {
         lensWidth: numericValue(eyewearSpecs.lensWidth),
         lensHeight: numericValue(eyewearSpecs.lensHeight),
@@ -211,7 +230,7 @@ export function ProductEditor({ locale, productId }: { locale: 'fa' | 'en'; prod
         lensFeatures: lensFeatures.split(',').map((item) => item.trim()).filter(Boolean)
       };
     }
-    if (category === 'contact-lens') {
+    if (categoryType === 'contact-lens') {
       return {
         lensType: contactSpecs.lensType.trim() || undefined,
         diameter: numericValue(contactSpecs.diameter),
@@ -232,7 +251,7 @@ export function ProductEditor({ locale, productId }: { locale: 'fa' | 'en'; prod
       volume: generalSpecs.volume.trim() || undefined,
       usage: generalSpecs.usage.trim() || undefined
     };
-  }, [category, eyewearSpecs, contactSpecs, generalSpecs, lensFeatures]);
+  }, [categoryType, eyewearSpecs, contactSpecs, generalSpecs, lensFeatures]);
 
   const onSave = (publish = false) => {
     setError('');
@@ -259,7 +278,8 @@ export function ProductEditor({ locale, productId }: { locale: 'fa' | 'en'; prod
       description: { fa: descFa || descEn, en: descEn || descFa },
       features: { fa: featuresFa.split('\n').filter(Boolean), en: featuresEn.split('\n').filter(Boolean) },
       category,
-      accessoryType: category === 'accessory' || category === 'lens-care' ? accessoryType : undefined,
+      categoryType,
+      accessoryType: categoryType === 'accessory' || categoryType === 'lens-care' ? accessoryType : undefined,
       brandId,
       brandName: brand?.name ?? 'NOORÉVA',
       audience,
@@ -276,7 +296,7 @@ export function ProductEditor({ locale, productId }: { locale: 'fa' | 'en'; prod
       reviewCount: existing?.reviewCount ?? 0,
       views: existing?.views ?? 0,
       comments: existing?.comments ?? 0,
-      status: publish ? 'published' : (existing?.status ?? 'draft'),
+      status: publish ? 'published' : (existing ? status : 'draft'),
       featured: existing?.featured ?? false,
       createdAt: existing?.createdAt ?? new Date().toISOString().slice(0, 10),
       images: [mainImage || '/images/products/nooreva-studio.webp'],
@@ -295,12 +315,13 @@ export function ProductEditor({ locale, productId }: { locale: 'fa' | 'en'; prod
     router.push(`/${locale}/admin/products`);
   };
 
-  const categoryOptions = [
-    { value: 'eyewear', label: fa ? 'عینک و فریم' : 'Eyewear & frames' },
-    { value: 'contact-lens', label: fa ? 'لنز تماسی' : 'Contact lenses' },
-    { value: 'accessory', label: fa ? 'لوازم جانبی' : 'Accessories' },
-    { value: 'lens-care', label: fa ? 'مراقبت از لنز' : 'Lens care' }
+  const categoryOptions = categories.map((item) => ({ value: item.code, label: fa ? item.nameFa : item.nameEn }));
+  const productStatusOptions = [
+    { value: 'published', label: fa ? 'منتشرشده' : 'Published' },
+    { value: 'draft', label: fa ? 'پیش‌نویس' : 'Draft' },
+    { value: 'out-of-stock', label: fa ? 'ناموجود' : 'Out of stock' },
   ];
+  const productStatusLabel = (value: Product['status']) => productStatusOptions.find((option) => option.value === value)?.label ?? value;
 
   const variantHeading = isEyewear
     ? (fa ? 'رنگ‌های فریم' : 'Frame colors')
@@ -386,7 +407,7 @@ export function ProductEditor({ locale, productId }: { locale: 'fa' | 'en'; prod
         <div className="product-pricing-panel">
           <div className="product-pricing-heading">
             <div><span className="section-kicker">PRICING</span><h3>{fa ? 'قیمت و تخفیف' : 'Price & discount'}</h3></div>
-            <span className="pricing-category-pill">{categoryLabel(category, fa)}</span>
+            <span className="pricing-category-pill">{categoryLabel(category, fa, categories)}</span>
           </div>
           <div className="form-grid product-pricing-fields">
             <label>
@@ -412,6 +433,11 @@ export function ProductEditor({ locale, productId }: { locale: 'fa' | 'en'; prod
             {normalizedDiscount > 0 && <div className="pricing-savings"><span>{fa ? `صرفه‌جویی ${normalizedDiscount}٪` : `You save ${normalizedDiscount}%`}</span><strong>{formatToman(discountAmount, locale)}</strong></div>}
           </div>
         </div>
+
+        {existing && <section className="product-status-editor" aria-labelledby="product-status-editor-title">
+          <div className="product-status-editor-copy"><span className="section-kicker">PRODUCT VISIBILITY</span><h3 id="product-status-editor-title">{fa ? 'وضعیت انتشار محصول' : 'Product status'}</h3><p>{fa ? 'برای تغییر وضعیت، گزینه را انتخاب و تأیید کن؛ سپس تغییرات محصول را ذخیره کن.' : 'Choose and confirm a status, then save the product changes.'}</p></div>
+          <CustomSelect ariaLabel={fa ? 'وضعیت محصول' : 'Product status'} value={status} className={`admin-status-select status-${status}`} menuMinWidth={152} onChange={(value) => { const nextStatus = value as Product['status']; if (nextStatus !== status) setPendingStatus(nextStatus); }} options={productStatusOptions}/>
+        </section>}
 
         {(isEyewear || isContactLens) && <div className="form-grid product-audience-fields">
           <div className="editor-select-field">
@@ -584,10 +610,12 @@ export function ProductEditor({ locale, productId }: { locale: 'fa' | 'en'; prod
         {error && <div className="error-note" role="alert">{error}</div>}
         <div className="editor-footer-actions">
           <button type="button" className="button button-outline" onClick={() => setPreview(true)}><Eye size={16}/>{fa ? 'پیش‌نمایش' : 'Preview'}</button>
-          <button type="button" className="button button-outline" onClick={() => onSave(false)}><Save size={16}/>{fa ? 'ذخیره پیش‌نویس' : 'Save draft'}</button>
+          <button type="button" className="button button-outline" onClick={() => onSave(false)}><Save size={16}/>{existing ? (fa ? 'ذخیره تغییرات' : 'Save changes') : (fa ? 'ذخیره پیش‌نویس' : 'Save draft')}</button>
           <button type="button" className="button button-dark" onClick={() => onSave(true)}><Check size={16}/>{fa ? 'انتشار محصول' : 'Publish product'}</button>
         </div>
       </section>
+
+      {pendingStatus && <div className="dialog-backdrop" role="presentation"><section className="confirm-dialog product-status-confirm" role="alertdialog" aria-modal="true" aria-labelledby="editor-status-confirm-title"><h3 id="editor-status-confirm-title">{fa ? 'تأیید تغییر وضعیت محصول' : 'Confirm product status change'}</h3><p>{fa ? `آیا می‌خواهید وضعیت «${titleFa || titleEn || 'این محصول'}» را به «${productStatusLabel(pendingStatus)}» تغییر دهید؟` : `Change “${titleEn || titleFa || 'this product'}” to “${productStatusLabel(pendingStatus)}”?`}</p><div><button type="button" className="button button-outline" onClick={() => setPendingStatus(null)}>{fa ? 'انصراف' : 'Cancel'}</button><button type="button" className="button button-dark" onClick={() => { setStatus(pendingStatus); setPendingStatus(null); }}>{fa ? 'بله، تغییر بده' : 'Confirm change'}</button></div></section></div>}
 
       {preview && <div className="dialog-backdrop">
         <div className="product-preview-dialog" role="dialog" aria-modal="true" aria-labelledby="product-preview-title">
@@ -596,7 +624,7 @@ export function ProductEditor({ locale, productId }: { locale: 'fa' | 'en'; prod
           <div className="preview-product-content">
             <div className="preview-image-block">{mainImage ? <Image src={mainImage} alt="Product preview" width={720} height={460} unoptimized/> : <div className="placeholder-preview"><ImagePlus size={28}/>{fa ? 'تصویر اصلی محصول' : 'Main image'}</div>}</div>
             <div>
-              <span className="section-kicker">{categoryLabel(category, fa)} · {mockBrands.find((brand) => brand.id === brandId)?.name}</span>
+              <span className="section-kicker">{categoryLabel(category, fa, categories)} · {mockBrands.find((brand) => brand.id === brandId)?.name}</span>
               <h2>{(activeLang === 'fa' ? titleFa : titleEn) || titleFa || titleEn || 'Product title'}</h2>
               <p>{(activeLang === 'fa' ? descFa : descEn) || descFa || descEn || 'Product description'}</p>
               <div className="preview-price-line">

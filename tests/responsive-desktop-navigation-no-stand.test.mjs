@@ -49,5 +49,5 @@ test('stand page, navigation entry, homepage section and components are removed'
 });
 
 test('release version is synchronized', () => {
-  assert.equal(pkg.version, '4.6.60');
+  assert.equal(pkg.version, '4.6.65');
 });

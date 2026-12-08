@@ -18,11 +18,12 @@ interface CustomSelectProps {
   placeholder?: string;
   disabled?: boolean;
   className?: string;
+  menuMinWidth?: number;
 }
 
 interface MenuPosition { top: number; left: number; width: number; maxHeight: number; direction: 'rtl' | 'ltr'; }
 
-export function CustomSelect({ value, options, onChange, ariaLabel, placeholder, disabled = false, className = '' }: CustomSelectProps) {
+export function CustomSelect({ value, options, onChange, ariaLabel, placeholder, disabled = false, className = '', menuMinWidth = 0 }: CustomSelectProps) {
   const id = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -41,12 +42,16 @@ export function CustomSelect({ value, options, onChange, ariaLabel, placeholder,
       const below = window.innerHeight - rect.bottom - 14;
       const openAbove = below < 170 && rect.top > 190;
       const maxHeight = Math.max(120, Math.min(280, openAbove ? rect.top - 18 : below));
+      const direction = document.documentElement.dir === 'rtl' ? 'rtl' : 'ltr';
+      const availableWidth = Math.max(0, window.innerWidth - 16);
+      const width = Math.min(Math.max(rect.width, menuMinWidth), availableWidth);
+      const preferredLeft = direction === 'rtl' ? rect.right - width : rect.left;
       setMenuPosition({
         top: openAbove ? Math.max(8, rect.top - maxHeight - 7) : rect.bottom + 7,
-        left: Math.max(8, Math.min(rect.left, window.innerWidth - rect.width - 8)),
-        width: Math.min(rect.width, window.innerWidth - 16),
+        left: Math.max(8, Math.min(preferredLeft, window.innerWidth - width - 8)),
+        width,
         maxHeight,
-        direction: document.documentElement.dir === 'rtl' ? 'rtl' : 'ltr',
+        direction,
       });
     };
     const onPointerDown = (event: PointerEvent) => {
@@ -69,7 +74,7 @@ export function CustomSelect({ value, options, onChange, ariaLabel, placeholder,
       document.removeEventListener('scroll', updatePosition, true);
       window.removeEventListener('resize', updatePosition);
     };
-  }, [open]);
+  }, [open, menuMinWidth]);
 
   useEffect(() => {
     if (open) optionRefs.current[activeIndex]?.focus();

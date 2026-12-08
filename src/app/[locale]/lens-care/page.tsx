@@ -12,5 +12,5 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function LensCarePage() {
   const locale = (await getLocale()) as 'fa' | 'en';
-  return <div className="page-wrap"><PageIntro locale={locale} kind="lens-care"/><ProductGrid products={mockProducts.filter((product) => product.status === 'published' && product.category === 'lens-care')} locale={locale} filterable/></div>;
+  return <div className="page-wrap"><PageIntro locale={locale} kind="lens-care"/><ProductGrid products={mockProducts.filter((product) => product.status === 'published' && (product.categoryType ?? product.category) === 'lens-care')} locale={locale} filterable/></div>;
 }

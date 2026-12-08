@@ -24,7 +24,7 @@ export default async function EyewearPage({ params, searchParams }: { params: Pr
     else paginationParams.set(key, value);
   }
   const safeLocale = locale === 'en' ? 'en' : 'fa';
-  const products = mockProducts.filter((product) => product.status === 'published' && product.category === 'eyewear');
+  const products = mockProducts.filter((product) => product.status === 'published' && (product.categoryType ?? product.category) === 'eyewear');
 
   return (
     <div className="page-wrap eyewear-page">

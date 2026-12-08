@@ -59,7 +59,7 @@ export function ProductGrid({ products, locale, filterable = false, animateOnScr
     const filtered = products.filter((product) => {
       const haystack = `${product.title[locale]} ${product.brandName} ${product.subtitle[locale]}`.toLowerCase();
       return haystack.includes(query.toLowerCase()) &&
-        (filterProfile === 'generic' ? (category === 'all' || product.category === category) : true) &&
+        (filterProfile === 'generic' ? (category === 'all' || (product.categoryType ?? product.category) === category) : true) &&
         (filterProfile !== 'accessories' || accessoryType === 'all' || product.accessoryType === accessoryType) &&
         (filterProfile !== 'eyewear' || shape === 'all' || product.suitableFaceShapes.includes(shape as never)) &&
         (filterProfile !== 'eyewear' || frame === 'all' || product.frameShape === frame) &&

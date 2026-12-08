@@ -35,7 +35,7 @@ export default async function ContactLensesPage({ searchParams }: {
     if (Array.isArray(value)) value.forEach((entry) => paginationParams.append(key, entry));
     else paginationParams.set(key, value);
   }
-  const products = mockProducts.filter((product) => product.status === 'published' && product.category === 'contact-lens');
+  const products = mockProducts.filter((product) => product.status === 'published' && (product.categoryType ?? product.category) === 'contact-lens');
 
   return (
     <div className="page-wrap contact-lenses-page">

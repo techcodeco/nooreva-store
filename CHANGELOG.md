@@ -1,3 +1,26 @@
+## 4.6.64 — Product status workflow and analytics chart granularity
+- Restyled the product table status control as a compact order-style coloured pill: green for published, blue for draft and red for out of stock. Selecting a different value now requires an explicit confirmation before the status is committed.
+- Added the same confirmed status control to the product editor; the selected status is included when the product changes are saved.
+- Removed the category-type selector from the category create/edit dialog. New category types are inferred from the English category code, while existing category types are preserved during edits.
+- Refined dashboard chart buckets: 7 daily bars for the week, 6 five-day bars for the month, 6 fifteen-day bars for the quarter and 12 monthly bars for the year. Updated annual monthly samples so their total matches the KPI.
+- Added regression tests for status confirmation, editor persistence, category-type inference and chart bar counts.
+
+## 4.6.63
+
+- Added dashboard reporting period selector for last week, last month, last 3 months and last year, with period-specific sample KPIs and traffic charts.
+- Added language and theme controls to the admin top bar.
+- Added color-coded inline product status selectors (published, draft and out of stock).
+- Moved order status save action beside its selector and added confirmation before committing every status change.
+- Added lifetime purchase value and wallet balance to the customer table.
+- Added brand short-description field and bilingual category names, category type and validated lowercase English category code. Product editor now uses the category registry and stores its code in `category`.
+- The admin dashboard and catalog data remain demo-only and are not connected to a backend.
+
+## 4.6.61
+- Added a dedicated admin detail and management page for every order.
+- Added buyer and recipient contact details, full shipping address, postal code, items, payment breakdown, timeline and internal notes.
+- Moved order status management into the detail page and persisted demo overrides in browser storage.
+- Added responsive order-detail layouts and contained line-item table scrolling.
+
 ## 4.6.60
 - Rebuilt the admin responsive shell for widths from 350px upward.
 - Replaced the broken tablet/mobile sidebar flow with a fixed, direction-aware drawer and full-screen backdrop.
@@ -387,3 +410,15 @@
 - Kept desktop supporting labels at a readable 12px floor and primary body copy at 14–15px; retained only deliberately compact decorative counters at smaller sizes.
 - Scoped the changes to viewports from 901px upward so mobile and tablet typography remain unchanged.
 - Added regression coverage for desktop font-size floors and responsive scope.
+
+## 4.6.62
+- Changed order status editing to a draft-only selection with an explicit save action at the bottom of the order detail page.
+- Added a second confirmation step before cancelling an order; cancelled orders remain in the customer's order history with a cancelled status.
+- Reordered buyer contact details so the phone number is shown before email and made the order placement date/time label explicit.
+- Added direct product-detail links for every demo order line and visual variant color swatches.
+- Added order-linked demo product detail records for items not otherwise present in the public catalogue; these records do not appear in catalogue grids.
+
+## 4.6.65 — Fixed-width product status menus
+- Added a consistent 152px minimum width to product status dropdown menus in both the products table and product editor, preventing longer status labels from overflowing narrow triggers.
+- Aligned wider dropdown menus to the trigger's right edge in RTL and left edge in LTR, while clamping them inside the viewport.
+- Added regression coverage for table/editor status menu sizing and RTL alignment.

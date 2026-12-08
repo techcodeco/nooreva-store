@@ -67,7 +67,7 @@ test('admin workspace has responsive rules down to 320px without clipping core c
 });
 
 test('release metadata is synchronized for admin product pricing and category-aware form', async () => {
-  assert.equal(pkg.version, '4.6.60');
+  assert.equal(pkg.version, '4.6.65');
   assert.match(await read('../CHANGELOG.md'), /^## 4\.6\.59/m);
   assert.match(await read('../RELEASE-NOTES-4.6.59-FA.md'), /قیمت نهایی/);
   assert.match(await read('../RELEASE-NOTES-4.6.59-FA.md'), /واکنش‌گرایی/);

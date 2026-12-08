@@ -1,5 +1,6 @@
 export type Locale = 'fa' | 'en';
-export type ProductCategory = 'eyewear' | 'contact-lens' | 'accessory' | 'lens-care';
+export type ProductCategory = string;
+export type ProductCategoryType = 'eyewear' | 'contact-lens' | 'accessory' | 'lens-care';
 export type AccessoryType = 'frame-case' | 'eyewear-cleaning' | 'lens-storage';
 export type FaceShape = 'rounded-rectangle' | 'rectangle' | 'round' | 'square' | 'inverted-triangle' | 'heart' | 'diamond' | 'triangle' | 'oval' | 'oblong'; // oblong is retained for legacy catalogue entries
 export type Audience = 'women' | 'men' | 'unisex';
@@ -39,7 +40,10 @@ export interface Product {
   description: LocalizedText;
   seo?: { title: LocalizedText; description: LocalizedText };
   features: { fa: string[]; en: string[] };
+  /** Category code selected from the admin category registry. */
   category: ProductCategory;
+  /** Broad product type used to render the appropriate specification fields. */
+  categoryType?: ProductCategoryType;
   accessoryType?: AccessoryType;
   brandId: string;
   brandName: string;

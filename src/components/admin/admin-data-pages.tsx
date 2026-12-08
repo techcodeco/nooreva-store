@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
 import { mockOrders, mockBrands } from '@/data/mock/content';
 import { formatToman } from '@/lib/format';
 import type { Locale } from '@/types';
@@ -11,6 +12,8 @@ import {
 } from 'lucide-react';
 import { CustomSelect } from '@/components/ui/custom-select';
 import { AdminPagination } from '@/components/admin/admin-pagination';
+import { ADMIN_ORDER_UPDATED_EVENT, readAdminOrderOverrides } from '@/lib/admin-orders';
+import { ADMIN_CATEGORIES_UPDATED_EVENT, DEFAULT_ADMIN_CATEGORIES, inferProductCategoryType, readAdminCategories, writeAdminCategories, type AdminCategory, type ProductCategoryType } from '@/lib/admin-categories';
 
 const PAGE_SIZE = 5;
 
@@ -20,6 +23,24 @@ export function OrdersAdmin({ locale }: { locale: Locale }) {
   const [statusFilter, setStatusFilter] = useState('all');
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
+
+  useEffect(() => {
+    const syncOrderStatuses = () => {
+      const overrides = readAdminOrderOverrides();
+      setOrders((current) => current.map((order) => ({
+        ...order,
+        status: overrides[order.id]?.status ?? order.status
+      })));
+    };
+    syncOrderStatuses();
+    window.addEventListener(ADMIN_ORDER_UPDATED_EVENT, syncOrderStatuses);
+    window.addEventListener('storage', syncOrderStatuses);
+    return () => {
+      window.removeEventListener(ADMIN_ORDER_UPDATED_EVENT, syncOrderStatuses);
+      window.removeEventListener('storage', syncOrderStatuses);
+    };
+  }, []);
+
   const filteredOrders = useMemo(() => orders.filter((order) =>
     (statusFilter === 'all' || order.status === statusFilter) &&
     `${order.id} ${order.customer}`.toLowerCase().includes(query.toLowerCase())
@@ -41,11 +62,12 @@ export function OrdersAdmin({ locale }: { locale: Locale }) {
         </div>
         <div className="responsive-table">
           <table className="data-table">
-            <thead><tr><th>{fa ? 'سفارش' : 'Order'}</th><th>{fa ? 'مشتری' : 'Customer'}</th><th>{fa ? 'تاریخ' : 'Date'}</th><th>{fa ? 'تعداد' : 'Items'}</th><th>{fa ? 'مبلغ' : 'Total'}</th><th>{fa ? 'وضعیت' : 'Status'}</th></tr></thead>
+            <thead><tr><th>{fa ? 'سفارش' : 'Order'}</th><th>{fa ? 'مشتری' : 'Customer'}</th><th>{fa ? 'تاریخ' : 'Date'}</th><th>{fa ? 'تعداد' : 'Items'}</th><th>{fa ? 'مبلغ' : 'Total'}</th><th>{fa ? 'وضعیت' : 'Status'}</th><th>{fa ? 'مدیریت' : 'Manage'}</th></tr></thead>
             <tbody>{visibleOrders.map((order) => (
               <tr key={order.id}>
-                <td><strong>{order.id}</strong></td><td>{order.customer}</td><td>{order.date}</td><td>{order.items}</td><td>{formatToman(order.total, locale)}</td>
-                <td><CustomSelect ariaLabel={fa ? `وضعیت سفارش ${order.id}` : `Order ${order.id} status`} className="admin-status-select" value={order.status} onChange={(value) => setOrders((current) => current.map((item) => item.id === order.id ? { ...item, status: value as typeof item.status } : item))} options={statuses.map((status, index) => ({ value: status, label: fa ? status : englishStatuses[index] }))}/></td>
+                <td><Link className="admin-order-id-link" href={`/${locale}/admin/orders/${order.id}`} dir="ltr">{order.id}</Link></td><td>{order.customer}</td><td>{order.date}</td><td>{order.items}</td><td>{formatToman(order.total, locale)}</td>
+                <td><span className={`admin-order-status-pill ${order.status === 'تکمیل شده' ? 'is-complete' : order.status === 'لغو شده' || order.status === 'مرجوع شده' ? 'is-cancelled' : order.status === 'ارسال شده' ? 'is-shipped' : 'is-progress'}`}>{fa ? order.status : englishStatuses[statuses.indexOf(order.status)]}</span></td>
+                <td><Link className="admin-order-manage-link" href={`/${locale}/admin/orders/${order.id}`}><Eye size={14}/>{fa ? 'مشاهده و مدیریت' : 'View & manage'}</Link></td>
               </tr>
             ))}</tbody>
           </table>
@@ -57,16 +79,16 @@ export function OrdersAdmin({ locale }: { locale: Locale }) {
   );
 }
 
-type UserRow = [string, string, string, string, string, string];
+type UserRow = [string, string, string, string, string, string, string];
 const demoUsers: UserRow[] = [
-  ['U-1001', 'آرزو محمدی', 'arzu@example.com', 'زن', '۱۴۰۵/۰۸/۲۱', '۱۲,۴۰۰,۰۰۰'],
-  ['U-1002', 'محمد رضایی', 'm.rezaei@example.com', 'مرد', '۱۴۰۵/۰۸/۱۹', '۸,۹۵۰,۰۰۰'],
-  ['U-1003', 'سارا کریمی', 'sara@example.com', 'زن', '۱۴۰۵/۰۸/۱۸', '۱,۴۵۰,۰۰۰'],
-  ['U-1004', 'پارسا احمدی', 'parsa@example.com', 'مرد', '۱۴۰۵/۰۸/۱۷', '۹,۸۵۰,۰۰۰'],
-  ['U-1005', 'نیلوفر حسینی', 'niloofar@example.com', 'زن', '۱۴۰۵/۰۸/۱۵', '۲,۲۵۰,۰۰۰'],
-  ['U-1006', 'سیاوش رحیمی', 'siavash@example.com', 'مرد', '۱۴۰۵/۰۸/۱۳', '۴,۷۵۰,۰۰۰'],
-  ['U-1007', 'الهام موسوی', 'elham@example.com', 'زن', '۱۴۰۵/۰۸/۱۰', '۶,۳۰۰,۰۰۰'],
-  ['U-1008', 'کیان نادری', 'kian@example.com', 'مرد', '۱۴۰۵/۰۸/۰۸', '۳,۸۲۰,۰۰۰']
+  ['U-1001', 'آرزو محمدی', 'arzu@example.com', 'زن', '۱۴۰۵/۰۸/۲۱', '۱۲,۴۰۰,۰۰۰', '۱,۲۵۰,۰۰۰'],
+  ['U-1002', 'محمد رضایی', 'm.rezaei@example.com', 'مرد', '۱۴۰۵/۰۸/۱۹', '۸,۹۵۰,۰۰۰', '۰'],
+  ['U-1003', 'سارا کریمی', 'sara@example.com', 'زن', '۱۴۰۵/۰۸/۱۸', '۱,۴۵۰,۰۰۰', '۳۲۰,۰۰۰'],
+  ['U-1004', 'پارسا احمدی', 'parsa@example.com', 'مرد', '۱۴۰۵/۰۸/۱۷', '۹,۸۵۰,۰۰۰', '۲,۰۰۰,۰۰۰'],
+  ['U-1005', 'نیلوفر حسینی', 'niloofar@example.com', 'زن', '۱۴۰۵/۰۸/۱۵', '۲,۲۵۰,۰۰۰', '۵۰۰,۰۰۰'],
+  ['U-1006', 'سیاوش رحیمی', 'siavash@example.com', 'مرد', '۱۴۰۵/۰۸/۱۳', '۴,۷۵۰,۰۰۰', '۱۰۰,۰۰۰'],
+  ['U-1007', 'الهام موسوی', 'elham@example.com', 'زن', '۱۴۰۵/۰۸/۱۰', '۶,۳۰۰,۰۰۰', '۸۵۰,۰۰۰'],
+  ['U-1008', 'کیان نادری', 'kian@example.com', 'مرد', '۱۴۰۵/۰۸/۰۸', '۳,۸۲۰,۰۰۰', '۲۴۰,۰۰۰']
 ];
 
 export function UsersAdmin({ locale }: { locale: Locale }) {
@@ -84,8 +106,8 @@ export function UsersAdmin({ locale }: { locale: Locale }) {
       </div>
       <div className="admin-card table-card">
         <div className="table-toolbar"><label className="admin-search"><Search size={15}/><input value={query} onChange={(event) => { setQuery(event.target.value); setPage(1); }} placeholder={fa ? 'جست‌وجوی کاربر' : 'Search customers'}/></label></div>
-        <div className="responsive-table"><table className="data-table">
-          <thead><tr><th>ID</th><th>{fa ? 'نام' : 'Name'}</th><th>Email</th><th>{fa ? 'جنسیت' : 'Gender'}</th><th>{fa ? 'عضویت' : 'Joined'}</th><th>{fa ? 'مجموع خرید' : 'Lifetime value'}</th></tr></thead>
+        <div className="responsive-table admin-users-table"><table className="data-table">
+          <thead><tr><th>ID</th><th>{fa ? 'نام' : 'Name'}</th><th>Email</th><th>{fa ? 'جنسیت' : 'Gender'}</th><th>{fa ? 'عضویت' : 'Joined'}</th><th>{fa ? 'مجموع خرید' : 'Lifetime value'}</th><th>{fa ? 'موجودی کیف پول' : 'Wallet balance'}</th></tr></thead>
           <tbody>{visibleUsers.map((user) => <tr key={user[0]}>{user.map((value, index) => <td key={`${user[0]}-${index}`}>{value}</td>)}</tr>)}</tbody>
         </table></div>
         {users.length === 0 && <div className="empty-state"><Search/><p>{fa ? 'کاربری پیدا نشد.' : 'No customers found.'}</p></div>}
@@ -95,45 +117,164 @@ export function UsersAdmin({ locale }: { locale: Locale }) {
   );
 }
 
-type CatalogRow = { id: string; name: string; description: string; count: number };
+type CatalogRow = {
+  id: string;
+  name: string;
+  description: string;
+  count: number;
+  nameFa?: string;
+  nameEn?: string;
+  code?: string;
+  type?: ProductCategoryType;
+};
+
+function categoryRowsFromRegistry(categories: AdminCategory[], locale: Locale): CatalogRow[] {
+  return categories.map((item) => ({
+    id: item.id,
+    name: locale === 'fa' ? item.nameFa : item.nameEn,
+    description: `${item.code} · ${item.type}`,
+    count: item.productCount,
+    nameFa: item.nameFa,
+    nameEn: item.nameEn,
+    code: item.code,
+    type: item.type,
+  }));
+}
+
 export function BrandsAdmin({ locale, kind = 'brands' }: { locale: Locale; kind?: 'brands' | 'categories' }) {
   const fa = locale === 'fa';
   const [items, setItems] = useState<CatalogRow[]>(() => kind === 'brands'
     ? mockBrands.map((item) => ({ id: item.id, name: item.name, description: item.description[locale], count: item.productCount }))
-    : ['عینک آفتابی', 'فریم طبی', 'لنز تماسی', 'لوازم جانبی', 'مراقبت از لنز'].map((name, index) => ({ id: `cat-${index}`, name, description: 'دسته‌بندی نمونه فروشگاه', count: 8 - index })));
+    : categoryRowsFromRegistry(DEFAULT_ADMIN_CATEGORIES, locale));
   const [editing, setEditing] = useState<string | null>(null);
-  const [newName, setNewName] = useState('');
+  const [brandName, setBrandName] = useState('');
+  const [brandDescription, setBrandDescription] = useState('');
+  const [categoryNameFa, setCategoryNameFa] = useState('');
+  const [categoryNameEn, setCategoryNameEn] = useState('');
+  const [categoryCode, setCategoryCode] = useState('');
+  const [formError, setFormError] = useState('');
   const [page, setPage] = useState(1);
-  const title = kind === 'brands' ? (fa ? 'مدیریت برندها' : 'Brand management') : (fa ? 'مدیریت دسته‌بندی‌ها' : 'Category management');
+  const isBrand = kind === 'brands';
+  const title = isBrand ? (fa ? 'مدیریت برندها' : 'Brand management') : (fa ? 'مدیریت دسته‌بندی‌ها' : 'Category management');
   const visibleItems = items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+
+  useEffect(() => {
+    if (kind !== 'categories') return;
+    const sync = () => setItems(categoryRowsFromRegistry(readAdminCategories(), locale));
+    sync();
+    window.addEventListener(ADMIN_CATEGORIES_UPDATED_EVENT, sync);
+    window.addEventListener('storage', sync);
+    return () => {
+      window.removeEventListener(ADMIN_CATEGORIES_UPDATED_EVENT, sync);
+      window.removeEventListener('storage', sync);
+    };
+  }, [kind, locale]);
 
   useEffect(() => {
     const totalPages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
     if (page > totalPages) setPage(totalPages);
   }, [items.length, page]);
 
+  const openEditor = (item?: CatalogRow) => {
+    setEditing(item?.id ?? 'new');
+    setBrandName(item?.name ?? '');
+    setBrandDescription(item?.description ?? '');
+    setCategoryNameFa(item?.nameFa ?? '');
+    setCategoryNameEn(item?.nameEn ?? '');
+    setCategoryCode(item?.code ?? '');
+    setFormError('');
+  };
+
+  const saveItem = () => {
+    if (isBrand) {
+      if (!brandName.trim() || !brandDescription.trim()) {
+        setFormError(fa ? 'نام برند و توضیح کوتاه آن را وارد کن.' : 'Enter both the brand name and its short description.');
+        return;
+      }
+      const next = editing === 'new'
+        ? [{ id: `brand-${Date.now()}`, name: brandName.trim(), description: brandDescription.trim(), count: 0 }, ...items]
+        : items.map((item) => item.id === editing ? { ...item, name: brandName.trim(), description: brandDescription.trim() } : item);
+      setItems(next);
+      setPage(1);
+      setEditing(null);
+      return;
+    }
+
+    const code = categoryCode.trim().toLowerCase();
+    if (!categoryNameFa.trim() || !categoryNameEn.trim()) {
+      setFormError(fa ? 'نام دسته‌بندی را به فارسی و انگلیسی وارد کن.' : 'Enter the category name in both Persian and English.');
+      return;
+    }
+    if (!/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(code)) {
+      setFormError(fa ? 'کد باید انگلیسی، با حروف کوچک و بدون فاصله باشد؛ مانند contact-lens.' : 'Use a lowercase English category code with hyphens, such as contact-lens.');
+      return;
+    }
+    if (items.some((item) => item.code === code && item.id !== editing)) {
+      setFormError(fa ? 'این کد دسته‌بندی قبلاً استفاده شده است.' : 'This category code is already in use.');
+      return;
+    }
+    const next = editing === 'new'
+      ? [{ id: `category-${Date.now()}`, name: fa ? categoryNameFa.trim() : categoryNameEn.trim(), description: `${code} · ${inferProductCategoryType(code)}`, count: 0, nameFa: categoryNameFa.trim(), nameEn: categoryNameEn.trim(), code, type: inferProductCategoryType(code) }, ...items]
+      : items.map((item) => item.id === editing ? { ...item, name: fa ? categoryNameFa.trim() : categoryNameEn.trim(), description: `${code} · ${inferProductCategoryType(code)}`, nameFa: categoryNameFa.trim(), nameEn: categoryNameEn.trim(), code, type: inferProductCategoryType(code) } : item);
+    setItems(next);
+    writeAdminCategories(next.map((item) => ({
+      id: item.id,
+      nameFa: item.nameFa ?? item.name,
+      nameEn: item.nameEn ?? item.name,
+      code: item.code ?? item.id,
+      type: item.type ?? 'eyewear',
+      productCount: item.count,
+    })));
+    setPage(1);
+    setEditing(null);
+  };
+
+  const removeItem = (id: string) => {
+    const next = items.filter((item) => item.id !== id);
+    setItems(next);
+    if (!isBrand) writeAdminCategories(next.map((item) => ({
+      id: item.id,
+      nameFa: item.nameFa ?? item.name,
+      nameEn: item.nameEn ?? item.name,
+      code: item.code ?? item.id,
+      type: item.type ?? 'eyewear',
+      productCount: item.count,
+    })));
+  };
+
   return (
     <div>
       <div className="admin-page-heading">
         <div><span className="section-kicker">CATALOG / {kind.toUpperCase()}</span><h1>{title}</h1><p>{fa ? 'مدیریت نام‌ها، توضیحات و ساختار کاتالوگ.' : 'Manage catalog names, descriptions and structure.'}</p></div>
-        <button className="button button-dark" onClick={() => { setEditing('new'); setNewName(''); }}><Plus size={16}/>{fa ? 'افزودن مورد' : 'Add item'}</button>
+        <button className="button button-dark" onClick={() => openEditor()}><Plus size={16}/>{fa ? (isBrand ? 'افزودن برند' : 'افزودن دسته‌بندی') : (isBrand ? 'Add brand' : 'Add category')}</button>
       </div>
       <div className="admin-card resource-list">
         {visibleItems.map((item) => (
           <div className="resource-row" key={item.id}>
-            <div className="resource-index">{kind === 'brands' ? <Tag size={18}/> : <Shapes size={18}/>}</div>
-            <div className="resource-copy"><strong>{item.name}</strong><p>{item.description}</p><small>{item.count} {fa ? 'محصول' : 'products'}</small></div>
-            <div className="row-actions"><button onClick={() => { setEditing(item.id); setNewName(item.name); }} aria-label={fa ? `ویرایش ${item.name}` : `Edit ${item.name}`}><Pencil size={15}/></button><button onClick={() => setItems((current) => current.filter((entry) => entry.id !== item.id))} aria-label={fa ? `حذف ${item.name}` : `Delete ${item.name}`}><Trash2 size={15}/></button></div>
+            <div className="resource-index">{isBrand ? <Tag size={18}/> : <Shapes size={18}/>}</div>
+            <div className="resource-copy"><strong>{item.name}</strong><p>{item.description}</p><small>{isBrand ? `${item.count} ${fa ? 'محصول' : 'products'}` : `${fa ? 'کد دسته‌بندی' : 'Category code'}: ${item.code} · ${item.count} ${fa ? 'محصول' : 'products'}`}</small></div>
+            <div className="row-actions"><button onClick={() => openEditor(item)} aria-label={fa ? `ویرایش ${item.name}` : `Edit ${item.name}`}><Pencil size={15}/></button><button onClick={() => removeItem(item.id)} aria-label={fa ? `حذف ${item.name}` : `Delete ${item.name}`}><Trash2 size={15}/></button></div>
           </div>
         ))}
         {items.length === 0 && <div className="empty-state"><Shapes/><p>{fa ? 'موردی برای نمایش وجود ندارد.' : 'No items to display.'}</p></div>}
         <AdminPagination locale={locale} page={page} pageSize={PAGE_SIZE} totalItems={items.length} onPageChange={setPage}/>
       </div>
       {editing && <div className="dialog-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setEditing(null); }}>
-        <section className="admin-form-dialog" role="dialog" aria-modal="true" aria-label={fa ? 'ویرایش مورد کاتالوگ' : 'Edit catalog item'}>
-          <h2>{fa ? 'نام مورد' : 'Item name'}</h2>
-          <input value={newName} onChange={(event) => setNewName(event.target.value)}/>
-          <div className="dialog-actions"><button className="button button-outline" onClick={() => setEditing(null)}>{fa ? 'انصراف' : 'Cancel'}</button><button className="button button-dark" onClick={() => { if (newName.trim()) { if (editing === 'new') setItems((current) => [{ id: `${kind}-${Date.now()}`, name: newName.trim(), description: '', count: 0 }, ...current]); else setItems((current) => current.map((item) => item.id === editing ? { ...item, name: newName.trim() } : item)); setPage(1); } setEditing(null); }}><Save size={15}/>{fa ? 'ذخیره' : 'Save'}</button></div>
+        <section className="admin-form-dialog catalog-editor-dialog" role="dialog" aria-modal="true" aria-label={fa ? (isBrand ? 'ویرایش برند' : 'ویرایش دسته‌بندی') : (isBrand ? 'Edit brand' : 'Edit category')}>
+          <header><div><span className="section-kicker">NOORÉVA / CATALOG</span><h2>{editing === 'new' ? (fa ? 'افزودن مورد جدید' : 'Add new item') : (fa ? 'ویرایش مورد' : 'Edit item')}</h2></div><button className="icon-button" onClick={() => setEditing(null)} aria-label={fa ? 'بستن' : 'Close'}><X size={17}/></button></header>
+          <div className="form-grid">
+            {isBrand ? <>
+              <label className="span-2">{fa ? 'نام برند' : 'Brand name'}<input value={brandName} onChange={(event) => setBrandName(event.target.value)} placeholder="Ray-Ban"/></label>
+              <label className="span-2">{fa ? 'توضیح کوتاه برند' : 'Short brand description'}<textarea rows={3} value={brandDescription} onChange={(event) => setBrandDescription(event.target.value)} placeholder={fa ? 'معرفی کوتاه برند...' : 'A short brand introduction...'}/></label>
+            </> : <>
+              <label className="span-2">نام دسته‌بندی (فارسی)<input required value={categoryNameFa} onChange={(event) => setCategoryNameFa(event.target.value)} placeholder="عینک آفتابی"/></label>
+              <label className="span-2">Category name (English)<input required dir="ltr" value={categoryNameEn} onChange={(event) => setCategoryNameEn(event.target.value)} placeholder="Sunglasses"/></label>
+              <label className="span-2">{fa ? 'کد انگلیسی دسته‌بندی' : 'English category code'}<input required dir="ltr" value={categoryCode} onChange={(event) => setCategoryCode(event.target.value.toLowerCase().replace(/\s+/g, '-'))} placeholder="sunglasses"/><small className="muted">{fa ? 'فقط حروف کوچک انگلیسی، عدد و خط تیره؛ این مقدار در فیلد category محصول ذخیره می‌شود.' : 'Lowercase English letters, numbers and hyphens only. This value is stored in each product’s category field.'}</small></label>
+            </>}
+          </div>
+          {formError && <p className="error-note" role="alert">{formError}</p>}
+          <div className="dialog-actions"><button className="button button-outline" onClick={() => setEditing(null)}>{fa ? 'انصراف' : 'Cancel'}</button><button className="button button-dark" onClick={saveItem}><Save size={15}/>{fa ? 'ذخیره' : 'Save'}</button></div>
+          <small className="muted">{fa ? 'اطلاعات در حافظهٔ نمایشی مرورگر ذخیره می‌شود و هنوز به سرور متصل نیست.' : 'This demo stores the category registry in browser storage; it is not connected to a server.'}</small>
         </section>
       </div>}
     </div>
